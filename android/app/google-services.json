@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "103924224720",
+    "project_id": "mood-64866",
+    "storage_bucket": "mood-64866.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:103924224720:android:0d5adef5115f6145ce44d5",
+        "android_client_info": {
+          "package_name": "com.mood.mood_tracker"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "103924224720-sbjhn6t6bcbuecq7po81a0a28654cqhg.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwIXw_9KDYJxSKF3E3yqKe34Z4ziNa9Qg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "103924224720-sbjhn6t6bcbuecq7po81a0a28654cqhg.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,101 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:mood_tracker/components/custom_button.dart';
+import 'package:mood_tracker/constants/light_mode.dart';
+import 'package:mood_tracker/pages/setup/components/indicator.dart';
+import 'package:mood_tracker/pages/setup/personalizing.dart';
+import 'package:mood_tracker/pages/setup/step1.dart';
+import 'package:mood_tracker/pages/setup/step2.dart';
+import 'package:mood_tracker/pages/setup/step3.dart';
+import 'package:mood_tracker/pages/setup/step4.dart';
+import 'package:mood_tracker/pages/setup/step5.dart';
+import 'package:mood_tracker/pages/setup/step6.dart';
+import 'package:mood_tracker/pages/setup/step7.dart';
+import 'package:mood_tracker/pages/setup/step8.dart';
+
+class Setup extends StatefulWidget {
+  const Setup({super.key});
+
+  @override
+  State<Setup> createState() => _SetupState();
+}
+
+class _SetupState extends State<Setup> {
+  int currentPage = 8;
+  int age = 25;
+  int hour = 8;
+  int minute = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: currentPage < 8
+          ? AppBar(
+              backgroundColor: Colors.transparent,
+              centerTitle: true,
+              title: Indicator(
+                page: currentPage,
+              ),
+              actions: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 24),
+                  child: Text(
+                    "${currentPage + 1} / 8",
+                    style: GoogleFonts.urbanist(
+                        fontSize: 14.sp, fontWeight: FontWeight.w600),
+                  ),
+                )
+              ],
+              leading: Padding(
+                padding: const EdgeInsets.only(left: 15),
+                child: IconButton(
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: () => {},
+                ),
+              ),
+            )
+          : AppBar(
+              backgroundColor: Colors.transparent,
+            ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.only(left: 24, right: 24, top: 20),
+        child: [
+          Step1(),
+          Step2(),
+          Step3(
+            age: age,
+            onChange: (value) => setState(() {
+              age = value;
+            }),
+          ),
+          Step4(),
+          Step5(),
+          Step6(),
+          Step7(
+            hour: hour,
+            minute: minute,
+            onChangeHour: (val) => setState(() {
+              hour = val;
+            }),
+            onChangeMinute: (val) => setState(() {
+              minute = val;
+            }),
+          ),
+          Step8(),
+          Personalizing()
+        ][currentPage],
+      ),
+      bottomNavigationBar: currentPage < 8
+          ? Container(
+              padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
+              child: CustomButton(
+                text: currentPage == 7 ? "Finish" : "Continue",
+                bgColor: LightMode.main,
+                color: Colors.white,
+              ),
+            )
+          : const SizedBox(),
+    );
+  }
+}
