@@ -67,7 +67,7 @@ class MoodListItem extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: EdgeInsets.symmetric(vertical: 10),
+            padding: const EdgeInsets.symmetric(vertical: 10),
             child: Divider(
               color: Colors.black.withOpacity(0.1),
             ),
@@ -77,7 +77,7 @@ class MoodListItem extends StatelessWidget {
             child: Wrap(
               spacing: 8.sp,
               runSpacing: 8.sp,
-              children: <Widget>[
+              children: const <Widget>[
                 ActivityItem(
                   text: "😌 Calm",
                 ),

@@ -52,7 +52,7 @@ class _HomeState extends State<Home> {
           itemCount: 1,
           padding: const EdgeInsets.only(left: 24, right: 24, top: 10),
           itemBuilder: (content, index) {
-            return Column(
+            return const Column(
               children: <Widget>[
                 SubscriptionBanner(),
                 Padding(
@@ -63,7 +63,7 @@ class _HomeState extends State<Home> {
               ],
             );
           }),
-          floatingActionButton: AddMoodButton(),
+          floatingActionButton: const AddMoodButton(),
           
     );
   }

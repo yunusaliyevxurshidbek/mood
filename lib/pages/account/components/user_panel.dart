@@ -38,14 +38,14 @@ class UserPanel extends StatelessWidget {
                     "Andrew Ainsley",
                     style: GoogleFonts.urbanist(
                         fontSize: 14.sp,
-                        color: Color(0xff212121),
+                        color: const Color(0xff212121),
                         fontWeight: FontWeight.w600),
                   ),
                   Text(
                     "andrew.ainsley@yourdomain.com",
                     style: GoogleFonts.urbanist(
                         fontSize: 10.sp,
-                        color: Color(0xff616161),
+                        color: const Color(0xff616161),
                         fontWeight: FontWeight.w600),
                   ),
                 ],

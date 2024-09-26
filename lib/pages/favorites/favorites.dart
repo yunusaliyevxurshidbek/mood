@@ -40,7 +40,7 @@ class Favorites extends StatelessWidget {
           )
         ],
       ),
-      body: SingleChildScrollView(
+      body: const SingleChildScrollView(
         padding: EdgeInsets.symmetric(vertical: 8, horizontal: 24),
         child: Column(
           children: <Widget>[MoodListItem()],

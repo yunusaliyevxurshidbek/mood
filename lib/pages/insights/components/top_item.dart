@@ -28,7 +28,7 @@ class TopItem extends StatelessWidget {
             child: Row(
               children: <Widget>[
                 Padding(
-                  padding: EdgeInsets.only(right: 8),
+                  padding: const EdgeInsets.only(right: 8),
                   child: SvgPicture.asset(
                     image,
                     height: 28,
@@ -48,7 +48,7 @@ class TopItem extends StatelessWidget {
             subtitle,
             style: GoogleFonts.urbanist(
                 fontSize: 8.sp,
-                color: Color(0xff616161),
+                color: const Color(0xff616161),
                 fontWeight: FontWeight.w600),
           ),
         ],

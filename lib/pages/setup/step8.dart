@@ -37,7 +37,7 @@ class Step8State extends State<Step8> {
                     "We’d love to know how you found us.",
                     textAlign: TextAlign.center,
                     style: GoogleFonts.urbanist(
-                        color: Color(0xff616161),
+                        color: const Color(0xff616161),
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w500),
                   ),
@@ -70,7 +70,7 @@ class Step8State extends State<Step8> {
                                     social.name,
                                     textAlign: TextAlign.center,
                                     style: GoogleFonts.urbanist(
-                                        color: Color(0xff212121),
+                                        color: const Color(0xff212121),
                                         fontSize: 16.sp,
                                         fontWeight: FontWeight.w600),
                                   ),

@@ -21,7 +21,7 @@ class Indicator extends StatelessWidget {
         height: 12,
         decoration: BoxDecoration(
           boxShadow: <BoxShadow>[BoxShadow(
-            offset: Offset(1, 1),
+            offset: const Offset(1, 1),
             blurRadius: 3,
             spreadRadius: 0,
             color: Colors.black.withOpacity(0.1)

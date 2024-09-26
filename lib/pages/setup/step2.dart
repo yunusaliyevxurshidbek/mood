@@ -74,7 +74,7 @@ class Step2 extends StatelessWidget {
                         decoration: BoxDecoration(
                             color: Colors.transparent,
                             border:
-                                Border.all(width: 1, color: Color(0xffeeeeee)),
+                                Border.all(width: 1, color: const Color(0xffeeeeee)),
                             borderRadius: BorderRadius.circular(124)),
                         alignment: Alignment.center,
                         child: SvgPicture.asset(
@@ -86,7 +86,7 @@ class Step2 extends StatelessWidget {
                         "Female",
                         textAlign: TextAlign.center,
                         style: GoogleFonts.urbanist(
-                            color: Color(0xff212121),
+                            color: const Color(0xff212121),
                             fontSize: 24.sp,
                             fontWeight: FontWeight.w500),
                       ),
@@ -94,18 +94,18 @@ class Step2 extends StatelessWidget {
                   )
                 ],
               ),
-              Padding(padding: EdgeInsets.only(top: 50), child: InkWell(
+              Padding(padding: const EdgeInsets.only(top: 50), child: InkWell(
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 24),
                   decoration: BoxDecoration(
-                    border: Border.all(width: 1, color: Color(0xffe0e0e0)),
+                    border: Border.all(width: 1, color: const Color(0xffe0e0e0)),
                     borderRadius: BorderRadius.circular(100)
                   ),
                   child: Text(
                         "Prefer not to say",
                         textAlign: TextAlign.center,
                         style: GoogleFonts.urbanist(
-                            color: Color(0xff212121),
+                            color: const Color(0xff212121),
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w700),
                       ),

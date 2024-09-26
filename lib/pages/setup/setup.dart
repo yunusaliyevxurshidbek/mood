@@ -59,19 +59,19 @@ class _SetupState extends State<Setup> {
               backgroundColor: Colors.transparent,
             ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.only(left: 24, right: 24, top: 20),
+        padding: const EdgeInsets.only(left: 24, right: 24, top: 20),
         child: [
-          Step1(),
-          Step2(),
+          const Step1(),
+          const Step2(),
           Step3(
             age: age,
             onChange: (value) => setState(() {
               age = value;
             }),
           ),
-          Step4(),
-          Step5(),
-          Step6(),
+          const Step4(),
+          const Step5(),
+          const Step6(),
           Step7(
             hour: hour,
             minute: minute,
@@ -82,8 +82,8 @@ class _SetupState extends State<Setup> {
               minute = val;
             }),
           ),
-          Step8(),
-          Personalizing()
+          const Step8(),
+          const Personalizing()
         ][currentPage],
       ),
       bottomNavigationBar: currentPage < 8

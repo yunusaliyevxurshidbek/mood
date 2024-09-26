@@ -40,7 +40,7 @@ class Step5State extends State<Step5> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: StreamBuilder(
                       stream: _firestoreServices.getImojis(),
                       builder: (context, snapshot) {

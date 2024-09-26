@@ -95,7 +95,7 @@ class MoodChart extends StatelessWidget {
                 decoration: BoxDecoration(
                     color: const Color(0xffF5F5F5),
                     borderRadius: BorderRadius.circular(6)),
-                child: Row(
+                child: const Row(
                   children: <Widget>[],
                 ),
               )

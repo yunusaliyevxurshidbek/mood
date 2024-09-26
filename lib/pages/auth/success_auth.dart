@@ -82,7 +82,7 @@ class SuccessAuth extends StatelessWidget {
       ),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
-        child: CustomButton(
+        child: const CustomButton(
           text: "Go to Homepage",
           bgColor: LightMode.main,
           color: Colors.white,

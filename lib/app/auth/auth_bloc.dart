@@ -7,7 +7,7 @@ part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc() : super(AuthInitial()) {
-    final storage = new FlutterSecureStorage();
+    final storage = const FlutterSecureStorage();
 
     on<AuthCheck>((event, emit) async {
       emit(AuthLoading());

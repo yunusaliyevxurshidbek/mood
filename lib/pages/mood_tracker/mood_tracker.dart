@@ -23,7 +23,7 @@ class _MoodTrackerState extends State<MoodTracker> {
               onPressed: () {},
               icon: Icon(
                 Icons.close,
-                color: Color(0xff212121),
+                color: const Color(0xff212121),
                 size: 28.sp,
               )),
           centerTitle: true,
@@ -35,10 +35,10 @@ class _MoodTrackerState extends State<MoodTracker> {
                     fontSize: 14.sp, fontWeight: FontWeight.w600),
               ),
               Padding(
-                padding: EdgeInsets.only(left: 8, right: 20),
+                padding: const EdgeInsets.only(left: 8, right: 20),
                 child: SvgPicture.asset("assets/icons/calendar.svg",
                     colorFilter:
-                        ColorFilter.mode(Color(0xff212121), BlendMode.srcIn)),
+                        const ColorFilter.mode(Color(0xff212121), BlendMode.srcIn)),
               ),
               Text(
                 "09:41",
@@ -46,10 +46,10 @@ class _MoodTrackerState extends State<MoodTracker> {
                     fontSize: 14.sp, fontWeight: FontWeight.w600),
               ),
               Padding(
-                padding: EdgeInsets.only(left: 8),
+                padding: const EdgeInsets.only(left: 8),
                 child: SvgPicture.asset("assets/icons/clock.svg",
                     colorFilter:
-                        ColorFilter.mode(Color(0xff212121), BlendMode.srcIn)),
+                        const ColorFilter.mode(Color(0xff212121), BlendMode.srcIn)),
               ),
             ],
           ),
@@ -82,13 +82,13 @@ class _MoodTrackerState extends State<MoodTracker> {
                     style: GoogleFonts.urbanist(
                         fontSize: 24.sp, fontWeight: FontWeight.w700),
                   ),
-                  Tracker()
+                  const Tracker()
                 ],
               ),
             )),
         bottomNavigationBar: Container(
           padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
-          child: CustomButton(
+          child: const CustomButton(
             text: "I Feel Bad!",
             bgColor: LightMode.main,
             color: Colors.white,

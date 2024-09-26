@@ -50,13 +50,13 @@ class _ForgetPasswordState extends State<ForgetPassword> {
             const SizedBox(
               height: 15,
             ),
-            EmailInput(title: "Your Registered Email",),
+            const EmailInput(title: "Your Registered Email",),
           ],
         ),
       ),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
-        child: CustomButton(
+        child: const CustomButton(
           text: "Send OTP Code",
           bgColor: LightMode.main,
           color: Colors.white,

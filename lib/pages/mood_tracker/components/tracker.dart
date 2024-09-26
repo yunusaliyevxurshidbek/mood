@@ -23,19 +23,19 @@ class TrackerState extends State<Tracker> {
       height: 0.5.sw + 20,
       child: Stack(
         children: <Widget>[
-          Positioned(bottom: 20, left: 0, child: Mood1()),
-          Positioned(
+          const Positioned(bottom: 20, left: 0, child: Mood1()),
+          const Positioned(
             left: 33,
-            child: Mood2(),
             bottom: 80,
+            child: Mood2(),
           ),
-          Positioned(left: 0.5.sw - 86, bottom: 115, child: Mood3()),
-          Positioned(
+          Positioned(left: 0.5.sw - 86, bottom: 115, child: const Mood3()),
+          const Positioned(
             right: 33,
-            child: Mood4(),
             bottom: 79,
+            child: Mood4(),
           ),
-          Positioned(bottom: 20, right: 0, child: Mood5()),
+          const Positioned(bottom: 20, right: 0, child: Mood5()),
           Positioned(
               bottom: 30,
               left: 0,
@@ -60,7 +60,7 @@ class TrackerState extends State<Tracker> {
                 width: 60,
                 height: 60,
                 decoration: BoxDecoration(
-                    color: Color(0xffBDBDBD),
+                    color: const Color(0xffBDBDBD),
                     borderRadius: BorderRadius.circular(60)),
               ),
             ),

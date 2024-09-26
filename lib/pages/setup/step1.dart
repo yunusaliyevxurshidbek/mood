@@ -28,7 +28,7 @@ class Step1 extends StatelessWidget {
                   fontSize: 14.sp, fontWeight: FontWeight.w500),
             ),
           ),
-          CustomInput()
+          const CustomInput()
         ],
       ),
     );

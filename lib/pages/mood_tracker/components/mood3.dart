@@ -39,7 +39,7 @@ class Mood3 extends StatelessWidget {
 class MyShapePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    Paint paint = Paint()..color = Color(0xFFFFC02D); // Set the fill color
+    Paint paint = Paint()..color = const Color(0xFFFFC02D); // Set the fill color
 
     Path path = Path()
       ..moveTo(119.293, 9.3488)

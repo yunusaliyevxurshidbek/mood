@@ -55,11 +55,11 @@ class _SignUpState extends State<SignUp> {
             const SizedBox(
               height: 15,
             ),
-            EmailInput(),
+            const EmailInput(),
             const SizedBox(
               height: 15,
             ),
-            PasswordInput(),
+            const PasswordInput(),
             const SizedBox(
               height: 15,
             ),
@@ -191,7 +191,7 @@ class _SignUpState extends State<SignUp> {
       ),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
-        child: CustomButton(
+        child: const CustomButton(
           text: "Sign In",
           bgColor: LightMode.main,
           color: Colors.white,

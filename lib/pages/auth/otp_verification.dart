@@ -115,7 +115,7 @@ class _OtpVerificationState extends State<OtpVerification> {
       ),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
-        child: CustomButton(
+        child: const CustomButton(
           text: "Confirm OTP Code",
           bgColor: LightMode.main,
           color: Colors.white,

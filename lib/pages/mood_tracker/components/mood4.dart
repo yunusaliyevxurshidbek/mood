@@ -12,7 +12,7 @@ class Mood4 extends StatelessWidget {
       child: Stack(
         children: <Widget>[
           CustomPaint(
-            size: Size(124, 121), // Set the desired width and height
+            size: const Size(124, 121), // Set the desired width and height
             painter: MyShapePainter(),
           ),
           Positioned(
@@ -39,7 +39,7 @@ class Mood4 extends StatelessWidget {
 class MyShapePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    Paint paint = Paint()..color = Color(0xFF8BC255); // Set the fill color
+    Paint paint = Paint()..color = const Color(0xFF8BC255); // Set the fill color
 
     Path path = Path()
       ..moveTo(123.202, 70.1563)

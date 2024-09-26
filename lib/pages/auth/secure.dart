@@ -50,17 +50,17 @@ class _SecureState extends State<Secure> {
             const SizedBox(
               height: 15,
             ),
-            PasswordInput(text: "New Password",),
+            const PasswordInput(text: "New Password",),
             const SizedBox(
               height: 15,
             ),
-            PasswordInput(text: "Confirm New Password",),
+            const PasswordInput(text: "Confirm New Password",),
           ],
         ),
       ),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
-        child: CustomButton(
+        child: const CustomButton(
           text: "Save New Password",
           bgColor: LightMode.main,
           color: Colors.white,

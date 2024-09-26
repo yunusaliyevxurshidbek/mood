@@ -51,7 +51,7 @@ class _InsightsState extends State<Insights> {
           )
         ],
       ),
-      body: SingleChildScrollView(
+      body: const SingleChildScrollView(
         padding: EdgeInsets.symmetric(vertical: 8, horizontal: 24),
         child: Column(
           children: <Widget>[

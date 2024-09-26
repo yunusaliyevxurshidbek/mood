@@ -21,16 +21,10 @@ class Splash extends StatefulWidget {
 class _SplashState extends State<Splash> {
   final PageController pageController =
       PageController(initialPage: 0, keepPage: true);
-  final _key = PageStorageKey('pageStorageKey');
   int currentPage = 0;
 
   @override
   void initState() {
-    // pageController.addListener(() {
-    //   setState(() {
-    //     currentPage = pageController.page!;
-    //   });
-    // });
     super.initState();
   }
 
@@ -49,14 +43,21 @@ class _SplashState extends State<Splash> {
         ),
         body: Stack(
           children: <Widget>[
-            Positioned(
-                bottom: 0,
+               Positioned(
+                bottom: 0.5.sh,
                 child: ClipShadowPath(
                   shadow: Shadow(
                       blurRadius: 24.0,
                       color: LightMode.black1.withOpacity(0.12)),
                   clipper: CustomContainer(),
                   child: Container(
+                    width: 1.sw,
+                    height: 60,
+                    color: Color(0xFFFFFFFF),
+                  ),)),
+            Positioned(
+                bottom: 0,
+                child: Container(
                     height: 0.5.sh,
                     width: 1.sw,
                     padding: const EdgeInsets.only(top: 70),
@@ -70,23 +71,22 @@ class _SplashState extends State<Splash> {
                       children: [
                         Flexible(
                             flex: 1,
-                            child: PageView.builder(
-                                key: _key,
-                                //controller: pageController,
+                            child: PageView(
+                                controller: pageController,
                                 onPageChanged: (index) {
                                   setState(() {
                                     currentPage = index;
                                   });
                                 },
-                                itemCount: splashTitles.length,
-                                itemBuilder: (context, index) {
+                                children: splashTitles.map((item) {
+                                  int index = splashTitles.indexOf(item);
                                   return Padding(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 24),
                                     child: Column(
                                       children: <Widget>[
                                         Text(
-                                          splashTitles[index],
+                                          item,
                                           textAlign: TextAlign.center,
                                           style: GoogleFonts.urbanist(
                                             fontWeight: FontWeight.w600,
@@ -111,7 +111,8 @@ class _SplashState extends State<Splash> {
                                       ],
                                     ),
                                   );
-                                })),
+                                }).toList(),
+                            )),
                         Flexible(
                             fit: FlexFit.loose,
                             child: Padding(
@@ -129,7 +130,7 @@ class _SplashState extends State<Splash> {
                       ],
                     ),
                   ),
-                ))
+                )
           ],
         ),
         extendBody: true,
@@ -163,11 +164,14 @@ class _SplashState extends State<Splash> {
                     CustomButton(
                       text: "Continue",
                       onClick: () {
-                        if (currentPage < 2) {
-                          setState(() {
-                            currentPage = currentPage + 1;
-                          });
-                        }
+                        setState(() {
+                          currentPage++;
+                        });
+                        pageController.animateToPage(
+                          currentPage,
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOut,
+                        );
                       },
                       width: 0.5.sw - 30,
                       bgColor: LightMode.main,

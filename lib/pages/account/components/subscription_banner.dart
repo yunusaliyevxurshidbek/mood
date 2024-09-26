@@ -31,7 +31,7 @@ class SubscriptionBanner extends StatelessWidget {
                   "Upgrade Plan Now!",
                   style: GoogleFonts.urbanist(
                       fontSize: 14.sp,
-                      color: Color(0xffFFFFFF),
+                      color: const Color(0xffFFFFFF),
                       fontWeight: FontWeight.w600),
                 ),
                 Padding(
@@ -40,7 +40,7 @@ class SubscriptionBanner extends StatelessWidget {
                     "Enjoy all the benefits and explore more possibilities",
                     style: GoogleFonts.urbanist(
                         fontSize: 8.sp,
-                        color: Color(0xffFFFFFF),
+                        color: const Color(0xffFFFFFF),
                         fontWeight: FontWeight.w600),
                   ),
                 ),

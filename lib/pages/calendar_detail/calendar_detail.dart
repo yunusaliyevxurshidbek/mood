@@ -16,7 +16,7 @@ class CalendarDetail extends StatelessWidget {
             onPressed: () {},
             icon: Icon(
               Icons.close,
-              color: Color(0xff212121),
+              color: const Color(0xff212121),
               size: 28.sp,
             )),
         centerTitle: true,
@@ -26,7 +26,7 @@ class CalendarDetail extends StatelessWidget {
               fontSize: 20.sp, fontWeight: FontWeight.w600),
         ),
       ),
-      body: SingleChildScrollView(
+      body: const SingleChildScrollView(
         padding: EdgeInsets.symmetric(vertical: 20, horizontal: 24),
         child: Column(
           children: <Widget>[MoodListItem()],
