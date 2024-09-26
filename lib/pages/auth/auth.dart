@@ -13,6 +13,7 @@ class Auth extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xffFFFFFF),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
       ),
@@ -33,16 +34,18 @@ class Auth extends StatelessWidget {
                 Text(
                   "Let's Get Started!",
                   style: GoogleFonts.urbanist(
-                      color: Colors.black,
-                      fontSize: 24.sp,
-                      fontWeight: FontWeight.w600),
+                      color: const Color(0xff212121),
+                      fontSize: 32.sp,
+                      height: 1.4,
+                      fontWeight: FontWeight.bold),
                 ),
                 Text(
                   "Let's dive into your account",
                   style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14.sp,
-                    color: Colors.black.withOpacity(0.5),
+                    fontWeight: FontWeight.w400,
+                    fontSize: 18.sp,
+                    height: 1.4,
+                    color: const Color(0xff616161),
                   ),
                 )
               ],
@@ -110,24 +113,32 @@ class Auth extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             InkWell(
+              onTap: () {
+                context.push("/privacy");
+              },
               child: Text(
                 "Privacy Policy",
                 style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w500,
-                    color: Colors.black.withOpacity(0.5),
-                    fontSize: 12.sp),
+                    fontWeight: FontWeight.w400,
+                    color: const Color(0xff616161),
+                    height: 1.6,
+                    fontSize: 14.sp),
               ),
             ),
             const SizedBox(
               width: 15,
             ),
             InkWell(
+              onTap: () {
+                context.push("/terms");
+              },
               child: Text(
                 "Term of Service",
                 style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w500,
-                    color: Colors.black.withOpacity(0.5),
-                    fontSize: 12.sp),
+                    fontWeight: FontWeight.w400,
+                    color: const Color(0xff616161),
+                    height: 1.6,
+                    fontSize: 14.sp),
               ),
             )
           ],

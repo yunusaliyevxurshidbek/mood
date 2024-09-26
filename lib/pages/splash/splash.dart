@@ -53,14 +53,14 @@ class _SplashState extends State<Splash> {
                   child: Container(
                     width: 1.sw,
                     height: 60,
-                    color: Color(0xFFFFFFFF),
+                    color: const Color(0xFFFFFFFF),
                   ),)),
             Positioned(
                 bottom: 0,
                 child: Container(
                     height: 0.5.sh,
                     width: 1.sw,
-                    padding: const EdgeInsets.only(top: 70),
+                    padding: const EdgeInsets.only(top: 20),
                     decoration: const BoxDecoration(
                       color: Color(0xFFFFFFFF),
                     ),
@@ -71,27 +71,28 @@ class _SplashState extends State<Splash> {
                       children: [
                         Flexible(
                             flex: 1,
-                            child: PageView(
+                            child: PageView.builder(
                                 controller: pageController,
                                 onPageChanged: (index) {
                                   setState(() {
                                     currentPage = index;
                                   });
                                 },
-                                children: splashTitles.map((item) {
-                                  int index = splashTitles.indexOf(item);
+                                itemCount: splashTitles.length,
+                                itemBuilder: (context, index) {
                                   return Padding(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 24),
                                     child: Column(
                                       children: <Widget>[
                                         Text(
-                                          item,
+                                          splashTitles[index],
                                           textAlign: TextAlign.center,
                                           style: GoogleFonts.urbanist(
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 24.sp,
-                                            color: Colors.black,
+                                            fontWeight: FontWeight.bold,
+                                            height: 1.4,
+                                            fontSize: 32.sp,
+                                            color: const Color(0xff212121),
                                           ),
                                         ),
                                         Padding(
@@ -101,17 +102,18 @@ class _SplashState extends State<Splash> {
                                             splashDescriptions[index],
                                             textAlign: TextAlign.center,
                                             style: GoogleFonts.urbanist(
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w400,
+                                              height: 1.6,
+                                              fontSize: 18.sp,
                                               color:
-                                                  Colors.black.withOpacity(0.5),
+                                                  Color(0xff616161),
                                             ),
                                           ),
                                         )
                                       ],
                                     ),
                                   );
-                                }).toList(),
+                                },
                             )),
                         Flexible(
                             fit: FlexFit.loose,

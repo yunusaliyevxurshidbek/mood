@@ -10,6 +10,8 @@ import 'package:mood_tracker/pages/auth/sign_in.dart';
 import 'package:mood_tracker/pages/auth/sign_up.dart';
 import 'package:mood_tracker/pages/calendar_detail/calendar_detail.dart';
 import 'package:mood_tracker/pages/help/help.dart';
+import 'package:mood_tracker/pages/help/privacy.dart';
+import 'package:mood_tracker/pages/help/terms.dart';
 import 'package:mood_tracker/pages/loader/loader.dart';
 import 'package:mood_tracker/pages/main/main.dart';
 import 'package:mood_tracker/pages/manage_activities/manage_activities.dart';
@@ -134,6 +136,16 @@ final router = GoRouter(
       name: 'profile',
       path: '/profile',
       builder: (context, state) => const PersonalInfo(),
+    ),
+    GoRoute(
+      name: 'privacy',
+      path: '/privacy',
+      builder: (context, state) => const Privacy(),
+    ),
+    GoRoute(
+      name: 'terms',
+      path: '/terms',
+      builder: (context, state) => const Terms(),
     ),
   ],
 );

@@ -41,9 +41,10 @@ class CustomButton extends StatelessWidget {
             child: Text(
               text,
               style: GoogleFonts.urbanist(
-                  color: color ?? Colors.black,
-                  fontSize: textSize ?? 14.sp,
-                  fontWeight: FontWeight.w600),
+                  color: color ?? const Color(0xff212121),
+                  fontSize: textSize ?? 16.sp,
+                  height: 1.6,
+                  fontWeight: FontWeight.bold),
             ),
           ),
         ));

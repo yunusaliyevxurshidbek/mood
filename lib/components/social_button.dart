@@ -65,9 +65,9 @@ class SocialButton extends StatelessWidget {
                               text!,
                               textAlign: TextAlign.center,
                               style: GoogleFonts.urbanist(
-                                  color: color ?? Colors.black,
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w600),
+                                  color: color ?? Color(0xff212121),
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ))
                   ],
