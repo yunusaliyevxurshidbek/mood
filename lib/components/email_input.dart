@@ -4,9 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class EmailInput extends StatelessWidget {
-  const EmailInput({super.key, this.title});
+  const EmailInput({super.key, this.title, required this.onChanged});
 
   final String? title;
+  final Function(String) onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +28,7 @@ class EmailInput extends StatelessWidget {
               borderRadius: BorderRadius.circular(10)),
           child: TextField(
             textAlignVertical: TextAlignVertical.center,
+            onChanged: onChanged,
             decoration: InputDecoration(
                 prefixIcon: Padding(
                   padding:

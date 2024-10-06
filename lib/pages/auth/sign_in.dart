@@ -17,6 +17,8 @@ class SignIn extends StatefulWidget {
 
 class _SignInState extends State<SignIn> {
   bool isChecked = false;
+  String email = "";
+  String password = "";
 
   @override
   Widget build(BuildContext context) {
@@ -55,11 +57,23 @@ class _SignInState extends State<SignIn> {
             const SizedBox(
               height: 15,
             ),
-            const EmailInput(),
+            EmailInput(
+              onChanged: (text) {
+                setState(() {
+                  email = text;
+                });
+              },
+            ),
             const SizedBox(
               height: 15,
             ),
-            const PasswordInput(),
+            PasswordInput(
+              onChanged: (text) {
+                setState(() {
+                  password = text;
+                });
+              },
+            ),
             const SizedBox(
               height: 15,
             ),

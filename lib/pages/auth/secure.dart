@@ -50,11 +50,14 @@ class _SecureState extends State<Secure> {
             const SizedBox(
               height: 15,
             ),
-            const PasswordInput(text: "New Password",),
+            PasswordInput(
+              text: "New Password",
+              onChanged: (text) {},
+            ),
             const SizedBox(
               height: 15,
             ),
-            const PasswordInput(text: "Confirm New Password",),
+            PasswordInput(text: "Confirm New Password", onChanged: (text) {}),
           ],
         ),
       ),

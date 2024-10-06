@@ -50,7 +50,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
             const SizedBox(
               height: 15,
             ),
-            const EmailInput(title: "Your Registered Email",),
+            EmailInput(title: "Your Registered Email", onChanged: (text) {}),
           ],
         ),
       ),

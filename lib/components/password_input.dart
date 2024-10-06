@@ -4,9 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class PasswordInput extends StatelessWidget {
-  const PasswordInput({super.key, this.text});
+  const PasswordInput({super.key, this.text, required this.onChanged});
 
   final String? text;
+  final Function(String) onChanged;
 
   @override
   Widget build(BuildContext context) {

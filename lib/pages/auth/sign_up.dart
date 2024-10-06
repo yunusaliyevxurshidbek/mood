@@ -17,6 +17,8 @@ class SignUp extends StatefulWidget {
 
 class _SignUpState extends State<SignUp> {
   bool isChecked = false;
+  String email = "";
+  String password = "";
 
   @override
   Widget build(BuildContext context) {
@@ -55,11 +57,23 @@ class _SignUpState extends State<SignUp> {
             const SizedBox(
               height: 15,
             ),
-            const EmailInput(),
+            EmailInput(
+              onChanged: (text) {
+                setState(() {
+                  email = text;
+                });
+              },
+            ),
             const SizedBox(
               height: 15,
             ),
-            const PasswordInput(),
+            PasswordInput(
+              onChanged: (text) {
+                setState(() {
+                  password = text;
+                });
+              },
+            ),
             const SizedBox(
               height: 15,
             ),
@@ -99,6 +113,9 @@ class _SignUpState extends State<SignUp> {
                 Material(
                     color: Colors.transparent,
                     child: InkWell(
+                      onTap: () {
+                        context.push("/terms");
+                      },
                       child: Text(
                         "Terms & Conditions.",
                         style: GoogleFonts.urbanist(
@@ -118,12 +135,14 @@ class _SignUpState extends State<SignUp> {
                 Text(
                   "Already have an account? ",
                   style: GoogleFonts.urbanist(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500),
+                      fontSize: 14.sp, fontWeight: FontWeight.w500),
                 ),
                 Material(
                     color: Colors.transparent,
                     child: InkWell(
+                      onTap: () {
+                        context.push("/sign_in");
+                      },
                       child: Text(
                         "Sign in",
                         style: GoogleFonts.urbanist(
