@@ -106,7 +106,7 @@ class _SplashState extends State<Splash> {
                                               height: 1.6,
                                               fontSize: 18.sp,
                                               color:
-                                                  Color(0xff616161),
+                                                  const Color(0xff616161),
                                             ),
                                           ),
                                         )

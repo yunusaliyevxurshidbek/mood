@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mood_tracker/constants/menus.dart';
 
 class Help extends StatelessWidget {
   const Help({super.key});
@@ -28,6 +29,28 @@ class Help extends StatelessWidget {
               context.pop();
             },
           ),
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+        child: Column(
+          children: [
+            Expanded(
+                child: Container(
+              width: 1.sw,
+              decoration: BoxDecoration(
+                color: const Color(0xffffffff),
+                borderRadius: BorderRadius.circular(8)
+              ),
+              padding: const EdgeInsets.all(16),
+              child: ListView.builder(
+                itemCount: helpMenus.length,
+                itemBuilder: (context, index) {
+                  return Container();
+                },
+              ),
+            ))
+          ],
         ),
       ),
     );
