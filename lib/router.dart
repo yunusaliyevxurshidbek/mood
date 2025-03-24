@@ -25,7 +25,7 @@ import 'package:mood_tracker/pages/splash/splash.dart';
 import 'package:mood_tracker/pages/subscription/subscription.dart';
 
 final router = GoRouter(
-  initialLocation: '/',
+  initialLocation: "/",
   routes: [
     GoRoute(
       name: 'main',

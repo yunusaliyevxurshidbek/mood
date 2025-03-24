@@ -125,8 +125,7 @@ class _SplashState extends State<Splash> {
                                   effect: const WormEffect(
                                       dotWidth: 10,
                                       dotHeight: 10,
-                                      activeDotColor: LightMode
-                                          .main), // your preferred effect
+                                      activeDotColor: LightMode.main), // your preferred effect
                                   onDotClicked: (index) {}),
                             ))
                       ],

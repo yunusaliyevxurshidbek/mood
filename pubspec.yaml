@@ -9,24 +9,39 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_screenutil: ^5.9.3
-  loading_animation_widget: ^1.2.1
-  in_app_purchase: ^3.2.0
-  google_fonts: ^6.2.1
-  smooth_page_indicator: ^1.2.0+3
-  flutter_svg: ^2.0.10+1
-  flutter_otp_text_field: ^1.1.3+2
-  go_router: ^14.2.3
-  flutter_native_splash: ^2.4.0
+
+  # Firebase
   firebase_core: ^3.3.0
   firebase_auth: ^5.1.4
-  flutter_bloc: ^8.1.6
-  flutter_secure_storage: ^9.2.2
-  google_sign_in: ^6.2.1
   cloud_firestore: ^5.2.1
-  percent_indicator: ^4.2.3
-  intl: ^0.19.0
+
+  # Authentication:
+  google_sign_in: ^6.2.1
   flutter_facebook_auth: ^7.1.1
+  flutter_secure_storage: ^9.2.2
+
+  # Navigation:
+  go_router: ^14.2.3
+
+  #  UI/animations:
+  flutter_screenutil: ^5.9.3
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10+1
+  loading_animation_widget: ^1.2.1
+  smooth_page_indicator: ^1.2.0+3
+  percent_indicator: ^4.2.3
+  confetti: ^0.8.0
+
+  # state_management
+  flutter_bloc: ^8.1.6
+
+  # 💰 In-App Purchase
+  in_app_purchase: ^3.2.0
+
+  # extra_packages:
+  flutter_native_splash: ^2.4.0
+  flutter_otp_text_field: ^1.1.3+2
+  intl: ^0.19.0
 
 dev_dependencies:
   flutter_test:

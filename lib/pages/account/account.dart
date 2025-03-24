@@ -21,6 +21,7 @@ class _AccountState extends State<Account> {
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
       appBar: AppBar(
+        surfaceTintColor: const Color(0xffF5F5F5),
         backgroundColor: const Color(0xffF5F5F5),
         leading: Padding(
           padding: const EdgeInsets.only(left: 20, top: 10, bottom: 5),

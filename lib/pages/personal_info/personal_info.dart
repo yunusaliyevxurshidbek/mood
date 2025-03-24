@@ -1,33 +1,56 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mood_tracker/pages/personal_info/widget/personal_info_widget.dart';
 
-class PersonalInfo extends StatelessWidget {
+class PersonalInfo extends StatefulWidget {
   const PersonalInfo({super.key});
+
+  @override
+  State<PersonalInfo> createState() => _PersonalInfoState();
+}
+
+class _PersonalInfoState extends State<PersonalInfo> {
+
+  callAccountPage() {
+    Navigator.pop(context);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF5F5F5),
+      backgroundColor: const Color(0xFFFFFFFF),
       appBar: AppBar(
-        backgroundColor: const Color(0xffF5F5F5),
+        backgroundColor: Color(0xFFFFFFFF),
+        surfaceTintColor: Color(0xFFFFFFFF),
         title: Text(
           "Personal Info",
           style: GoogleFonts.urbanist(
-              fontSize: 18.sp,
-              color: Colors.black,
-              fontWeight: FontWeight.w600),
+              fontSize: 24.sp,
+              color: const Color(0xff212121),
+              height: 1.4,
+              fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 15),
-          child: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () {
-              context.pop();
+          padding: const EdgeInsets.only(left: 24, top: 15, bottom: 15),
+          child: GestureDetector(
+            onTap: () {
+              callAccountPage();
             },
+            child: SvgPicture.asset(
+              "assets/icons/arrow_left_long.svg",
+              height: 28,
+              width: 28,
+            ),
           ),
+        ),
+      ),
+      body: const SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24,vertical: 8),
+          child: PersonalInfoWidget(),
         ),
       ),
     );
