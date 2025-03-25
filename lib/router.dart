@@ -80,7 +80,7 @@ final router = GoRouter(
     GoRoute(
       name: 'favorites',
       path: '/favorites',
-      builder: (context, state) => const Favorites(),
+      builder: (context, state) =>  Favorites(),
     ),
     GoRoute(
       name: 'gallery',

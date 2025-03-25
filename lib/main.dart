@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mood_tracker/app/auth/auth_bloc.dart';
+import 'package:mood_tracker/constants/app_colors.dart';
 import 'package:mood_tracker/firebase_options.dart';
 import 'package:mood_tracker/router.dart';
 
@@ -30,7 +31,12 @@ class MainApp extends StatelessWidget {
           splitScreenMode: true,
           builder: (_, child) {
             return MaterialApp.router(
-                routerConfig: router, debugShowCheckedModeBanner: false);
+              routerConfig: router,
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.light,
+              darkTheme: AppTheme.dark,
+              themeMode: ThemeMode.light,
+            );
           }),
     );
   }

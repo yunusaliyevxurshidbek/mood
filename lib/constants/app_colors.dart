@@ -1,48 +1,46 @@
 import 'package:flutter/material.dart';
 
+class AppTheme {
+  static ThemeData light = ThemeData(
+    useMaterial3: true,
+    colorScheme: _lightColorScheme,
+    fontFamily: "Poppins",
+  );
+
+  static ThemeData dark = ThemeData(
+    useMaterial3: true,
+    colorScheme: _darkColorScheme,
+    fontFamily: "Poppins",
+  );
+}
+
+extension ContextExtensions on BuildContext {
+  ColorScheme get colors => Theme.of(this).colorScheme;
+}
+
+
+
 //! for background: onSecondary
 //! for body containers: onPrimary
-
 
 extension CustomColorScheme on ColorScheme {
   Color get greyScale => const Color(0xFF424242);
   Color get greyScale700 => const Color(0xFF616161);
   Color get dividerLight => const Color(0xFFEEEEEE);
   Color get component => const Color(0xFF9E9E9E);
-  Color get surface => const Color(0xFFFF981F);
   Color get greyScale600 => const Color(0xFF757575);
   Color get textLight => const Color(0xFFBDBDBD);
   Color get alert => const Color(0xFFF75555);
   Color get blue => const Color(0xFF1A96F0);
   Color get darkBlue => const Color(0xFF1578C0);
   Color get border => const Color(0xFFE0E0E0);
-  Color? get grey200 =>  Colors.grey[200];
-
-}
-extension ContextExtensions on BuildContext {
-  ColorScheme get ccolors => Theme.of(this).colorScheme;
+  Color? get grey200 => Colors.grey[200];
 }
 
 
-class AppTheme {
-  AppTheme._();
-
-  static ThemeData light = ThemeData(
-    useMaterial3: true,
-    colorScheme: lightColorScheme,
-    fontFamily: "Poppins",
-  );
-
-  static ThemeData dark = ThemeData(
-    useMaterial3: true,
-    colorScheme: darkColorScheme,
-    fontFamily: "Poppins",
-  );
-}
-
-ColorScheme lightColorScheme = const ColorScheme(
+final ColorScheme _lightColorScheme = const ColorScheme(
   brightness: Brightness.light,
-  primary: Color(0xFFff699c),
+  primary: Color(0xFF81B44F),
   secondary: Color(0xFFFFF3F7),
   onPrimary: Color(0xFFFFFFFF),
   primaryContainer: Color(0xFFD0E4FF),
@@ -90,11 +88,9 @@ ColorScheme lightColorScheme = const ColorScheme(
   surfaceTint: Color(0xFF004881),
 );
 
-/// Dark [ColorScheme] made with FlexColorScheme v8.1.0.
-/// Requires Flutter 3.22.0 or later.
-ColorScheme darkColorScheme = const ColorScheme(
+final ColorScheme _darkColorScheme = const ColorScheme(
   brightness: Brightness.dark,
-  primary: Color(0xFFff699c),
+  primary: Color(0xFF81B44F),
   onPrimary: Color(0xFF000000),
   primaryContainer: Color(0xFF00325B),
   onPrimaryContainer: Color(0xFFFFFFFF),
@@ -141,3 +137,4 @@ ColorScheme darkColorScheme = const ColorScheme(
   inversePrimary: Color(0xFF4A5A6B),
   surfaceTint: Color(0xFF9FC9FF),
 );
+

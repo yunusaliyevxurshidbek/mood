@@ -35,13 +35,20 @@ dependencies:
   # state_management
   flutter_bloc: ^8.1.6
 
-  # 💰 In-App Purchase
+  # In-App Purchase
   in_app_purchase: ^3.2.0
 
   # extra_packages:
   flutter_native_splash: ^2.4.0
   flutter_otp_text_field: ^1.1.3+2
+
+
+  # date_formatter:
   intl: ^0.19.0
+
+  # menu_bar:
+  popover: ^0.3.1
+
 
 dev_dependencies:
   flutter_test:
