@@ -35,7 +35,10 @@ extension CustomColorScheme on ColorScheme {
   Color get darkBlue => const Color(0xFF1578C0);
   Color get border => const Color(0xFFE0E0E0);
   Color? get grey200 => Colors.grey[200];
+  Color? get grey300 => Colors.grey[300];
+
 }
+
 
 
 final ColorScheme _lightColorScheme = const ColorScheme(

@@ -49,6 +49,9 @@ dependencies:
   # menu_bar:
   popover: ^0.3.1
 
+  # audio:
+  audioplayers: ^6.2.0
+
 
 dev_dependencies:
   flutter_test:
@@ -75,3 +78,4 @@ flutter:
     - assets/fonts/
     - assets/icons/
     - assets/pack/
+    - assets/ringtones/
