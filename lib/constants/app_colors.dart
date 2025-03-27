@@ -36,7 +36,7 @@ extension CustomColorScheme on ColorScheme {
   Color get border => const Color(0xFFE0E0E0);
   Color? get grey200 => Colors.grey[200];
   Color? get grey300 => Colors.grey[300];
-
+  Color? get orange => const Color(0xFFFF981F);
 }
 
 

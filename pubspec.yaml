@@ -15,6 +15,9 @@ dependencies:
   firebase_auth: ^5.1.4
   cloud_firestore: ^5.2.1
 
+  # Services:
+  logger: ^2.5.0
+
   # Authentication:
   google_sign_in: ^6.2.1
   flutter_facebook_auth: ^7.1.1
@@ -51,6 +54,8 @@ dependencies:
 
   # audio:
   audioplayers: ^6.2.0
+
+
 
 
 dev_dependencies:
