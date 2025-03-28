@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mood_tracker/constants/app_colors.dart';
+import 'package:mood_tracker/pages/account_security/widget/account_security_widget.dart';
 
 class AccountSecurity extends StatelessWidget {
   const AccountSecurity({super.key});
@@ -9,14 +11,15 @@ class AccountSecurity extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF5F5F5),
+      backgroundColor: context.colors.onSecondary,
       appBar: AppBar(
-        backgroundColor: const Color(0xffF5F5F5),
+        surfaceTintColor: context.colors.onSecondary,
+        backgroundColor: context.colors.onSecondary,
         title: Text(
           "Account & Security",
           style: GoogleFonts.urbanist(
-              fontSize: 18.sp,
-              color: Colors.black,
+              fontSize: 24.sp,
+              color: context.colors.scrim,
               fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
@@ -30,6 +33,10 @@ class AccountSecurity extends StatelessWidget {
           ),
         ),
       ),
+      body: const Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24,vertical: 8.0),
+        child: AccountSecurityWidget(),
+      ) ,
     );
   }
 }

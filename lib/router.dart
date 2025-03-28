@@ -9,9 +9,9 @@ import 'package:mood_tracker/pages/auth/forget_password.dart';
 import 'package:mood_tracker/pages/auth/sign_in.dart';
 import 'package:mood_tracker/pages/auth/sign_up.dart';
 import 'package:mood_tracker/pages/calendar_detail/calendar_detail.dart';
-import 'package:mood_tracker/pages/help/help.dart';
-import 'package:mood_tracker/pages/help/privacy.dart';
-import 'package:mood_tracker/pages/help/terms.dart';
+import 'package:mood_tracker/pages/help/menus/privacy_plicy.dart';
+import 'package:mood_tracker/pages/help/menus/terms_service.dart';
+import 'package:mood_tracker/pages/help/support.dart';
 import 'package:mood_tracker/pages/loader/loader.dart';
 import 'package:mood_tracker/pages/main/main.dart';
 import 'package:mood_tracker/pages/manage_activities/manage_activities.dart';
@@ -125,12 +125,12 @@ final router = GoRouter(
     GoRoute(
       name: 'apperance',
       path: '/apperance',
-      builder: (context, state) => const Appearance(),
+      builder: (context, state) => const AppAppearance(),
     ),
     GoRoute(
       name: 'help',
       path: '/help',
-      builder: (context, state) => const Help(),
+      builder: (context, state) => const Support(),
     ),
     GoRoute(
       name: 'profile',
@@ -140,12 +140,12 @@ final router = GoRouter(
     GoRoute(
       name: 'privacy',
       path: '/privacy',
-      builder: (context, state) => const Privacy(),
+      builder: (context, state) => const PrivacyPolicy(),
     ),
     GoRoute(
       name: 'terms',
       path: '/terms',
-      builder: (context, state) => const Terms(),
+      builder: (context, state) => const TermsService(),
     ),
   ],
 );
