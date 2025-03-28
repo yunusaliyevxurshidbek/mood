@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mood_tracker/constants/app_colors.dart';
+import 'package:mood_tracker/pages/preferences/widget/preferences_widget.dart';
 
 class Preferences extends StatelessWidget {
   const Preferences({super.key});
@@ -15,8 +17,8 @@ class Preferences extends StatelessWidget {
         title: Text(
           "Preferences",
           style: GoogleFonts.urbanist(
-              fontSize: 18.sp,
-              color: Colors.black,
+              fontSize: 24.sp,
+              color: context.colors.scrim,
               fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
@@ -29,6 +31,10 @@ class Preferences extends StatelessWidget {
             },
           ),
         ),
+      ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24,vertical: 8),
+        child: PreferencesWidget(),
       ),
     );
   }
