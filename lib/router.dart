@@ -100,7 +100,7 @@ final router = GoRouter(
     GoRoute(
       name: 'manage_activities',
       path: '/manage_activities',
-      builder: (context, state) => const ManageActivities(),
+      builder: (context, state) =>  ManageActivities(),
     ),
     GoRoute(
       name: 'preferences',
