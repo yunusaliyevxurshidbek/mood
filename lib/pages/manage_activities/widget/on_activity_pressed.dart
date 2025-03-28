@@ -8,6 +8,7 @@ import 'package:mood_tracker/pages/manage_activities/widget/bottom_sheet.dart';
 import 'package:mood_tracker/pages/manage_activities/widget/edit_menu.dart';
 
 import '../../../data/datasources/local/activity_pressed_list.dart';
+import 'activity_pressed_edit_menu.dart';
 
 class OnActivityPressed extends StatelessWidget {
   OnActivityPressed({super.key});
@@ -99,7 +100,7 @@ class OnActivityPressed extends StatelessWidget {
                   ),),
 
                   const Spacer(),
-                  ActivitiesEditMenu(context),
+                  ActivityPressedEditMenu(context),
 
                 ],
               ),

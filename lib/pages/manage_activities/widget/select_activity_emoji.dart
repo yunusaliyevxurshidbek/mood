@@ -1,148 +1,198 @@
-import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/constants/app_colors.dart';
+import '../../../data/datasources/local/select_activity_emoji_list.dart';
+import '../../../services/log_service.dart';
 
-class EmojiPickerDemo extends StatefulWidget {
-  const EmojiPickerDemo({super.key});
+class EmojiSelectionScreen extends StatefulWidget {
+  const EmojiSelectionScreen({super.key});
 
   @override
-  State<EmojiPickerDemo> createState() => _EmojiPickerDemoState();
+  State<EmojiSelectionScreen> createState() => _EmojiSelectionScreenState();
 }
 
-class _EmojiPickerDemoState extends State<EmojiPickerDemo> {
-  final TextEditingController _textController = TextEditingController();
-  bool _emojiPickerVisible = false;
+class _EmojiSelectionScreenState extends State<EmojiSelectionScreen> {
+
+  int? selectedEmojiIndex;
+  int selectedCategoryIndex = 0;
+  String searchQuery = '';
+  final TextEditingController _searchController = TextEditingController();
+
+  List<String> get filteredEmojis {
+    final category = emojiCategories[selectedCategoryIndex];
+    if (searchQuery.isEmpty) {
+      return category.emojis;
+    }
+    return category.emojis.where((emoji) {
+      return emoji.contains(searchQuery);
+    }).toList();
+  }
 
   @override
   void dispose() {
-    _textController.dispose();
+    _searchController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.colors.onPrimary,
       appBar: AppBar(
-        title: Text('Select Activity Emoji',style: GoogleFonts.urbanist(
-          fontWeight:FontWeight.w700,
-          color:context.colors.scrim,
-          fontSize:24.sp,
+        backgroundColor: context.colors.onPrimary,
+        surfaceTintColor: context.colors.onPrimary,
+        title:  Text('Select Activity Emoji',style: GoogleFonts.urbanist(
+          fontWeight: FontWeight.w700,
+          fontSize: 24.sp,
+          color: context.colors.scrim
         ),),
         centerTitle: true,
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: Center(
-              child: TextField(
-                controller: _textController,
-                decoration: const InputDecoration(
-                  hintText: 'Type a message...',
-                  border: InputBorder.none,
-                  contentPadding: EdgeInsets.all(16),
-                ),
-              ),
-            ),
-          ),
-          _buildEmojiPicker(),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          setState(() {
-            _emojiPickerVisible = !_emojiPickerVisible;
-          });
-        },
-        child: Icon(_emojiPickerVisible ? Icons.keyboard : Icons.emoji_emotions),
-      ),
-    );
-  }
-
-  Widget _buildEmojiPicker() {
-    return Offstage(
-      offstage: !_emojiPickerVisible,
-      child: SizedBox(
-        height: 350, // Custom height
-        child: EmojiPicker(
-          onEmojiSelected: (category, emoji) {
-            _textController.text += emoji.emoji;
-          },
-          config: const Config(
-            height: 350,
-            checkPlatformCompatibility: true,
-            emojiViewConfig: EmojiViewConfig(
-              columns: 8,
-              emojiSizeMax: 36.0,
-              backgroundColor: Colors.white,
-              verticalSpacing: 8,
-              horizontalSpacing: 8,
-              gridPadding: EdgeInsets.all(8),
-              recentsLimit: 30,
-              replaceEmojiOnLimitExceed: true,
-              noRecents: Text(
-                'No Recent Emojis',
-                style: TextStyle(
-                  fontSize: 18,
-                  color: Colors.grey,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              loadingIndicator: CircularProgressIndicator(),
-              buttonMode: ButtonMode.CUPERTINO,
-            ),
-            skinToneConfig: SkinToneConfig(
-              // enableSkinTones: true,
-              dialogBackgroundColor: Colors.white,
-              indicatorColor: Colors.blueGrey,
-            ),
-            categoryViewConfig: CategoryViewConfig(
-              tabBarHeight: 52.0,
-              tabIndicatorAnimDuration: Duration(milliseconds: 200),
-              initCategory: Category.SMILEYS,
-              recentTabBehavior: RecentTabBehavior.POPULAR,
-              extraTab: CategoryExtraTab.BACKSPACE,
-              backgroundColor: Colors.white,
-              indicatorColor: Colors.blue,
-              iconColor: Colors.grey,
-              iconColorSelected: Colors.blue,
-              backspaceColor: Colors.red,
-              categoryIcons: CategoryIcons(
-                recentIcon: Icons.history,
-                smileyIcon: Icons.emoji_emotions,
-                animalIcon: Icons.pets,
-                foodIcon: Icons.fastfood,
-                travelIcon: Icons.flight,
-                activityIcon: Icons.sports_soccer,
-                objectIcon: Icons.lightbulb,
-                symbolIcon: Icons.heart_broken,
-                flagIcon: Icons.flag,
-              ),
-            ),
-            bottomActionBarConfig: BottomActionBarConfig(
-              showBackspaceButton: true,
-              showSearchViewButton: true,
-              backgroundColor: Colors.blue,
-              buttonIconColor: Colors.white,
-              // inputTextStyle:  TextStyle(
-              //   color: Colors.white,
-              //   fontSize: 16,
-              // ),
-              // hintTextStyle: TextStyle(
-              //   color: Colors.white70,
-              //   fontSize: 16,
-              // ),
-            ),
-            searchViewConfig: SearchViewConfig(
-              backgroundColor: Colors.white,
-              // buttonColor: Colors.blue,
-              buttonIconColor: Colors.white,
-              hintText: 'Search emojis...',
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 16),
+          child: InkWell(
+            onTap: () {
+              Navigator.pop(context);
+            },
+            child: Container(
+              padding: EdgeInsets.all(10),
+                child: SvgPicture.asset("assets/icons/remove.svg")
             ),
           ),
         ),
       ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 16),
+        child: Column(
+          spacing: 15,
+          children: [
+
+            // search_field:
+            Container(
+              alignment: Alignment.centerLeft,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10.r),
+                color: context.colors.onSecondary,
+              ),
+              child: TextField(
+                controller: _searchController,
+                decoration: InputDecoration(
+                  hintText: 'Search emojis...',
+                  hintStyle: GoogleFonts.urbanist(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w400,
+                    color: context.colors.textLight,
+                  ),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: SvgPicture.asset(
+                      "assets/icons/search.svg",
+                      color: context.colors.textLight,
+
+                    ),
+                  ),
+                  prefixIconConstraints: BoxConstraints(
+                    minWidth: 40,
+                    minHeight: 40,
+                  ),
+                  contentPadding: EdgeInsets.symmetric(vertical: 12),
+                  border: InputBorder.none,
+                ),
+                onChanged: (value) {
+                  setState(() {
+                    searchQuery = value;
+                  });
+                },
+              ),
+            ),
+
+            // filter_buttons:
+            Container(
+              height: 50,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: emojiCategories.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: ChoiceChip(
+                      label: Text(emojiCategories[index].name,style: GoogleFonts.urbanist(
+                        color: selectedCategoryIndex == index
+                            ? context.colors.onPrimary
+                            : context.colors.scrim,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 18.sp,
+                      ),),
+                      selected: selectedCategoryIndex == index,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(100),
+                        side: BorderSide(color: context.colors.border, width: 1),
+                      ),
+                      backgroundColor: context.colors.onPrimary,
+                      selectedColor: context.colors.primary,
+                      showCheckmark: false,
+                      onSelected: (selected) {
+                        setState(() {
+                          selectedCategoryIndex = index;
+                          _searchController.clear();
+                          searchQuery = '';
+                        });
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
+
+
+            Expanded(
+              child: GridView.builder(
+                padding: const EdgeInsets.all(8),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 6,
+                  mainAxisSpacing: 8,
+                  crossAxisSpacing: 8,
+                ),
+                itemCount: filteredEmojis.length,
+                itemBuilder: (context, index) {
+                  bool isSelected = selectedEmojiIndex == index;
+
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        selectedEmojiIndex = index;
+                      });
+                      LogService.i('Selected emoji: ${filteredEmojis[index]}');
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8.r),
+                        color: isSelected
+                            ? context.colors.grey200
+                            : Colors.transparent,
+                      ),
+                      child: Center(
+                        child: Text(
+                          filteredEmojis[index],
+                          style: const TextStyle(fontSize: 24),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
+}
+
+class EmojiCategory {
+  final String name;
+  final List<String> emojis;
+
+  EmojiCategory({required this.name, required this.emojis});
 }

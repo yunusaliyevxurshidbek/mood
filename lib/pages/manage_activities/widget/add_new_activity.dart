@@ -41,7 +41,7 @@ class AddNewActivity extends StatelessWidget {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => EmojiPickerDemo()),
+                MaterialPageRoute(builder: (context) => EmojiSelectionScreen()),
               );
             },
             child: Container(
