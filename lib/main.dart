@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mood_tracker/app/auth/auth_bloc.dart';
+import 'package:mood_tracker/app/splash/splash_bloc.dart';
 import 'package:mood_tracker/constants/app_colors.dart';
 import 'package:mood_tracker/firebase_options.dart';
 import 'package:mood_tracker/router.dart';
@@ -23,6 +24,9 @@ class MainApp extends StatelessWidget {
       providers: [
         BlocProvider<AuthBloc>(
           create: (BuildContext context) => AuthBloc(),
+        ),
+        BlocProvider<SplashBloc>(
+          create: (BuildContext context) => SplashBloc(),
         ),
       ],
       child: ScreenUtilInit(
