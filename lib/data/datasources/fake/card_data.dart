@@ -1,5 +1,6 @@
 
-import '../../../models/card_model.dart';
+
+import '../../models/card_model.dart';
 
 class CardData {
   static final List<CardInfo> cards = [
