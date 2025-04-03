@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
-
 import '../../../core/constants/light_mode.dart';
 
 class Personalizing extends StatefulWidget {
@@ -13,6 +13,14 @@ class Personalizing extends StatefulWidget {
 }
 
 class _PersonalizingState extends State<Personalizing> {
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(seconds: 3), () {
+      context.push("/");
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(

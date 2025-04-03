@@ -5,8 +5,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/constants/light_mode.dart';
 
-class Step7 extends StatefulWidget {
-  const Step7(
+class ReminderTime extends StatefulWidget {
+  const ReminderTime(
       {super.key,
       required this.hour,
       required this.minute,
@@ -19,10 +19,10 @@ class Step7 extends StatefulWidget {
   final Function(int) onChangeMinute;
 
   @override
-  State<Step7> createState() => Step7State();
+  State<ReminderTime> createState() => ReminderTimeState();
 }
 
-class Step7State extends State<Step7> {
+class ReminderTimeState extends State<ReminderTime> {
   late FixedExtentScrollController controller;
   late FixedExtentScrollController controller2;
 
@@ -80,10 +80,10 @@ class Step7State extends State<Step7> {
                   onSelectedItemChanged: (int index) {
                     widget.onChangeHour(index);
                   },
-                  children: List<Widget>.generate(23, (i) {
+                  children: List<Widget>.generate(24, (i) {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: <Widget>[
                         Text(
                           "$i",
@@ -112,15 +112,12 @@ class Step7State extends State<Step7> {
                   }).toList(),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Text(":",
-                    style: GoogleFonts.urbanist(
-                        height: 1.5,
-                        color: LightMode.main,
-                        fontSize: 32.sp,
-                        fontWeight: FontWeight.bold)),
-              ),
+              Text(":",
+                  style: GoogleFonts.urbanist(
+                      height: 1.5,
+                      color: LightMode.main,
+                      fontSize: 32.sp,
+                      fontWeight: FontWeight.bold)),
               SizedBox(
                 height: 0.5.sh,
                 width: 0.3.sw,
@@ -131,10 +128,10 @@ class Step7State extends State<Step7> {
                   onSelectedItemChanged: (int index) {
                     widget.onChangeMinute(index);
                   },
-                  children: List<Widget>.generate(59, (i) {
+                  children: List<Widget>.generate(60, (i) {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: <Widget>[
                         Text(
                           "$i",
@@ -165,16 +162,13 @@ class Step7State extends State<Step7> {
               )
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 30),
-            child: Text(
-              "You can always change this later.",
-              textAlign: TextAlign.center,
-              style: GoogleFonts.urbanist(
-                  color: const Color(0xff616161),
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w500),
-            ),
+          Text(
+            "You can always change this later.",
+            textAlign: TextAlign.center,
+            style: GoogleFonts.urbanist(
+                color: const Color(0xff616161),
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w500),
           ),
         ],
       ),

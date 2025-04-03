@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mood_tracker/core/constants/app_colors.dart';
 import '../../../core/constants/light_mode.dart';
 import '../../../data/helpers/firestore_services.dart';
 
-class Step6 extends StatefulWidget {
-  const Step6({super.key});
+class RecordType extends StatefulWidget {
+  const RecordType({super.key});
 
   @override
-  State<Step6> createState() => Step6State();
+  State<RecordType> createState() => RecordTypeState();
 }
 
-class Step6State extends State<Step6> {
+class RecordTypeState extends State<RecordType> {
   final FirestoreServices _firestoreServices = FirestoreServices();
+  String? selectedActivityId;
 
   @override
   Widget build(BuildContext context) {
@@ -41,15 +43,28 @@ class Step6State extends State<Step6> {
                 ),
                 if (snapshot.hasData)
                   Column(
-                    children: snapshot.data!.map((activity) {
-                      return Container(
+                    children: snapshot.data!.map<Widget>((activity) {
+                      bool isSelected = activity.id == selectedActivityId;
+
+                      return GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            selectedActivityId = activity.id;
+                          });
+                        },
+                        child: Container(
                           width: 1.sw - 48,
                           padding: const EdgeInsets.symmetric(
                               vertical: 16, horizontal: 20),
                           decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                  width: 2.5, color: LightMode.main)),
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
+                              width: 1,
+                              color: isSelected
+                                  ? context.colors.primary
+                                  : context.colors.dividerLight,
+                            ),
+                          ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -71,7 +86,7 @@ class Step6State extends State<Step6> {
                                         if (snapshot.hasData) {
                                           return Container(
                                             padding:
-                                                const EdgeInsets.only(top: 8),
+                                            const EdgeInsets.only(top: 8),
                                             child: Text(
                                               snapshot.data!
                                                   .map((data) => data.name)
@@ -88,16 +103,19 @@ class Step6State extends State<Step6> {
                                       })
                                 ],
                               ),
-                              Padding(
-                                padding: const EdgeInsets.only(left: 8),
-                                child: Icon(
-                                  Icons.check,
-                                  size: 32.sp,
-                                  color: LightMode.main,
-                                ),
-                              )
+                              if (isSelected)
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 8),
+                                  child: Icon(
+                                    Icons.check,
+                                    size: 32.sp,
+                                    color: context.colors.primary,
+                                  ),
+                                )
                             ],
-                          ));
+                          ),
+                        ),
+                      );
                     }).toList(),
                   )
               ],

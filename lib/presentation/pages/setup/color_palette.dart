@@ -2,18 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-
+import 'package:mood_tracker/core/constants/app_colors.dart';
 import '../../../data/helpers/firestore_services.dart';
 
-class Step5 extends StatefulWidget {
-  const Step5({super.key});
+class ColorPalette extends StatefulWidget {
+  const ColorPalette({super.key});
 
   @override
-  State<Step5> createState() => Step5State();
+  State<ColorPalette> createState() => ColorPaletteState();
 }
 
-class Step5State extends State<Step5> {
+class ColorPaletteState extends State<ColorPalette> {
   final FirestoreServices _firestoreServices = FirestoreServices();
+  String? selectedColorId;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +54,7 @@ class Step5State extends State<Step5> {
                                 if (snapshot.hasData) {
                                   return Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                       children: snapshot.data!.map((data) {
                                         return SvgPicture.string(
                                           data.svg,
@@ -76,14 +77,31 @@ class Step5State extends State<Step5> {
                 ),
                 if (snapshot.hasData)
                   Column(
-                    children: snapshot.data!.map((color) {
-                      return Container(
-                        width: 1.sw - 48,
-                        height: 0.12.sw + 47,
-                        margin: const EdgeInsets.only(bottom: 15),
-                        child: Stack(
-                          children: <Widget>[
-                            Positioned(
+                    children: snapshot.data!.map<Widget>((color) {
+                      bool isSelected = color.id == selectedColorId;
+
+                      return GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            selectedColorId = color.id;
+                          });
+                        },
+                        child: Container(
+                          width: 1.sw - 48,
+                          height: 0.12.sw + 47,
+                          margin: const EdgeInsets.only(bottom: 15),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
+                              width: 2,
+                              color: isSelected
+                                  ? context.colors.primary
+                                  : const Color(0xffeeeeee),
+                            ),
+                          ),
+                          child: Stack(
+                            children: <Widget>[
+                              Positioned(
                                 left: 0,
                                 right: 0,
                                 top: 5,
@@ -92,11 +110,6 @@ class Step5State extends State<Step5> {
                                   height: 0.12.sw + 42,
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 20, horizontal: 24),
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(
-                                          width: 1,
-                                          color: const Color(0xffeeeeee))),
                                   child: StreamBuilder(
                                       stream: _firestoreServices
                                           .getColorItems(color.id),
@@ -104,42 +117,45 @@ class Step5State extends State<Step5> {
                                         if (snapshot.hasData) {
                                           return Row(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children:
-                                                  snapshot.data!.map((data) {
+                                              MainAxisAlignment.spaceBetween,
+                                              children: snapshot.data!.map((data) {
                                                 return Container(
                                                   width: 0.12.sw,
                                                   height: 0.12.sw,
                                                   decoration: BoxDecoration(
-                                                      color: Color(int.parse(
-                                                          "0xff${data.hex}")),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              0.12.sw)),
+                                                    color: Color(int.parse(
+                                                        "0xff${data.hex}")),
+                                                    borderRadius:
+                                                    BorderRadius.circular(
+                                                        0.12.sw),
+                                                  ),
                                                 );
                                               }).toList());
                                         }
                                         return const SizedBox();
                                       }),
-                                )),
-                            if (color.isPerimium)
-                              Positioned(
+                                ),
+                              ),
+                              if (color.isPerimium)
+                                Positioned(
                                   top: 0,
                                   right: 0,
                                   child: Container(
                                     width: 28,
                                     height: 28,
                                     decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(28),
-                                        color: const Color(0xffFF981F)),
+                                      borderRadius: BorderRadius.circular(28),
+                                      color: const Color(0xffFF981F),
+                                    ),
                                     padding: const EdgeInsets.all(4),
                                     child: SvgPicture.asset(
                                       "assets/icons/premium.svg",
                                       height: 15,
                                     ),
-                                  ))
-                          ],
+                                  ),
+                                )
+                            ],
+                          ),
                         ),
                       );
                     }).toList(),

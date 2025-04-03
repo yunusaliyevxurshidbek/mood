@@ -2,10 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mood_tracker/core/constants/app_colors.dart';
 import '../../../core/constants/light_mode.dart';
 
-class Step2 extends StatelessWidget {
-  const Step2({super.key});
+class Gender extends StatefulWidget {
+  const Gender({super.key});
+
+  @override
+  State<Gender> createState() => _GenderState();
+}
+
+class _GenderState extends State<Gender> {
+  String? selectedGender;
+
+  void _selectGender(String gender) {
+    setState(() {
+      selectedGender = gender;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,77 +54,118 @@ class Step2 extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: <Widget>[
-                  Column(
-                    children: <Widget>[
-                      Container(
-                        width: 124,
-                        height: 124,
-                        margin: const EdgeInsets.only(bottom: 20),
-                        decoration: BoxDecoration(
-                            color: LightMode.main,
-                            borderRadius: BorderRadius.circular(124)),
-                        alignment: Alignment.center,
-                        child: SvgPicture.asset(
-                          "assets/icons/man_icon.svg",
-                          width: 60,
+                  GestureDetector(
+                    onTap: () => _selectGender("Male"),
+                    child: Column(
+                      children: <Widget>[
+                        Container(
+                          width: 124,
+                          height: 124,
+                          margin: const EdgeInsets.only(bottom: 20),
+                          decoration: BoxDecoration(
+                            color: selectedGender == "Male"
+                                ? LightMode.main
+                                : Colors.transparent,
+                            border: Border.all(
+                                width: 1,
+                                color: selectedGender == "Male"
+                                    ? Colors.transparent
+                                    : const Color(0xffeeeeee)),
+                            borderRadius: BorderRadius.circular(124),
+                          ),
+                          alignment: Alignment.center,
+                          child: SvgPicture.asset(
+                            "assets/icons/man_icon.svg",
+                            color: selectedGender == "Male"
+                            ? context.colors.onPrimary
+                            : context.colors.scrim,
+                            width: 60,
+                          ),
                         ),
-                      ),
-                      Text(
-                        "Male",
-                        textAlign: TextAlign.center,
-                        style: GoogleFonts.urbanist(
-                            color: LightMode.main,
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.w500),
-                      ),
-                    ],
+                        Text(
+                          "Male",
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.urbanist(
+                              color: selectedGender == "Male"
+                                  ? LightMode.main
+                                  : const Color(0xff212121),
+                              fontSize: 24.sp,
+                              fontWeight: FontWeight.w500),
+                        ),
+                      ],
+                    ),
                   ),
-                  Column(
-                    children: <Widget>[
-                      Container(
-                        width: 124,
-                        height: 124,
-                        margin: const EdgeInsets.only(bottom: 20),
-                        decoration: BoxDecoration(
-                            color: Colors.transparent,
-                            border:
-                                Border.all(width: 1, color: const Color(0xffeeeeee)),
-                            borderRadius: BorderRadius.circular(124)),
-                        alignment: Alignment.center,
-                        child: SvgPicture.asset(
-                          "assets/icons/woman_icon.svg",
-                          width: 60,
+                  GestureDetector(
+                    onTap: () => _selectGender("Female"),
+                    child: Column(
+                      children: <Widget>[
+                        Container(
+                          width: 124,
+                          height: 124,
+                          margin: const EdgeInsets.only(bottom: 20),
+                          decoration: BoxDecoration(
+                            color: selectedGender == "Female"
+                                ? LightMode.main
+                                : Colors.transparent,
+                            border: Border.all(
+                                width: 1,
+                                color: selectedGender == "Female"
+                                    ? Colors.transparent
+                                    : const Color(0xffeeeeee)),
+                            borderRadius: BorderRadius.circular(124),
+                          ),
+                          alignment: Alignment.center,
+                          child: SvgPicture.asset(
+                            "assets/icons/woman_icon.svg",
+                            color: selectedGender == "Female"
+                                ? context.colors.onPrimary
+                                : context.colors.scrim,
+                            width: 60,
+                          ),
                         ),
-                      ),
-                      Text(
-                        "Female",
-                        textAlign: TextAlign.center,
-                        style: GoogleFonts.urbanist(
-                            color: const Color(0xff212121),
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.w500),
-                      ),
-                    ],
-                  )
+                        Text(
+                          "Female",
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.urbanist(
+                              color: selectedGender == "Female"
+                                  ? LightMode.main
+                                  : const Color(0xff212121),
+                              fontSize: 24.sp,
+                              fontWeight: FontWeight.w500),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
-              Padding(padding: const EdgeInsets.only(top: 50), child: InkWell(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 24),
-                  decoration: BoxDecoration(
-                    border: Border.all(width: 1, color: const Color(0xffe0e0e0)),
-                    borderRadius: BorderRadius.circular(100)
+              Padding(
+                padding: const EdgeInsets.only(top: 50),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(100),
+                  onTap: () => _selectGender("Prefer not to say"),
+                  child: Container(
+                    padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 24),
+                    decoration: BoxDecoration(
+                        border: Border.all(width: 1, color: const Color(0xffe0e0e0)),
+                        borderRadius: BorderRadius.circular(100),
+                      color: selectedGender == "Prefer not to say"
+                          ? context.colors.primary
+                          : context.colors.onPrimary
+                    ),
+                    child: Text(
+                      "Prefer not to say",
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.urbanist(
+                          color: selectedGender == "Prefer not to say"
+                              ? context.colors.onPrimary
+                              : context.colors.scrim,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w700),
+                    ),
                   ),
-                  child: Text(
-                        "Prefer not to say",
-                        textAlign: TextAlign.center,
-                        style: GoogleFonts.urbanist(
-                            color: const Color(0xff212121),
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w700),
-                      ),
                 ),
-              ),)
+              )
             ],
           )
         ],
@@ -118,3 +173,4 @@ class Step2 extends StatelessWidget {
     );
   }
 }
+

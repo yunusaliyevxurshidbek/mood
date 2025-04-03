@@ -4,8 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../widgets/custom_input.dart';
 
-class Step1 extends StatelessWidget {
-  const Step1({super.key});
+class Name extends StatelessWidget {
+  const Name({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -23,57 +23,75 @@ class Setup extends StatefulWidget {
 }
 
 class _SetupState extends State<Setup> {
-  int currentPage = 7;
+  int currentPage = 0;
   int age = 25;
   int hour = 8;
   int minute = 0;
+
+  void _nextPage() {
+    if (currentPage <= 7) {
+      setState(() {
+        currentPage++;
+      });
+    }
+  }
+
+  void _previousPage() {
+    if (currentPage > 0) {
+      setState(() {
+        currentPage--;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: currentPage < 8
           ? AppBar(
-              backgroundColor: Colors.transparent,
-              centerTitle: true,
-              title: Indicator(
-                page: currentPage,
-              ),
-              actions: [
-                Padding(
-                  padding: const EdgeInsets.only(right: 24),
-                  child: Text(
-                    "${currentPage + 1} / 8",
-                    style: GoogleFonts.urbanist(
-                        fontSize: 14.sp, fontWeight: FontWeight.w600),
-                  ),
-                )
-              ],
-              leading: Padding(
-                padding: const EdgeInsets.only(left: 15),
-                child: IconButton(
-                  icon: const Icon(Icons.arrow_back),
-                  onPressed: () => {},
-                ),
-              ),
-            )
-          : AppBar(
-              backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        backgroundColor: Colors.transparent,
+        centerTitle: true,
+        title: Indicator(
+          page: currentPage,
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 24),
+            child: Text(
+              "${currentPage + 1} / 8",
+              style: GoogleFonts.urbanist(
+                  fontSize: 14.sp, fontWeight: FontWeight.w600),
             ),
+          )
+        ],
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 15),
+          child: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: _previousPage,
+          ),
+        ),
+      )
+          : AppBar(
+        surfaceTintColor: Colors.transparent,
+        backgroundColor: Colors.transparent,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.only(left: 24, right: 24, top: 20),
         child: [
-          const Step1(),
-          const Step2(),
-          Step3(
+          const Name(),
+          const Gender(),
+          Birthday(
             age: age,
             onChange: (value) => setState(() {
               age = value;
             }),
           ),
-          const Step4(),
-          const Step5(),
-          const Step6(),
-          Step7(
+          const EmojiTheme(),
+          const ColorPalette(),
+          const RecordType(),
+          ReminderTime(
             hour: hour,
             minute: minute,
             onChangeHour: (val) => setState(() {
@@ -83,20 +101,24 @@ class _SetupState extends State<Setup> {
               minute = val;
             }),
           ),
-          const Step8(),
+          const HearAbout(),
           const Personalizing()
         ][currentPage],
       ),
       bottomNavigationBar: currentPage < 8
           ? Container(
-              padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
-              child: CustomButton(
-                text: currentPage == 7 ? "Finish" : "Continue",
-                bgColor: LightMode.main,
-                color: Colors.white,
-              ),
-            )
+        padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
+        child: GestureDetector(
+          onTap: _nextPage,
+          child: CustomButton(
+            text: currentPage == 7 ? "Finish" : "Continue",
+            bgColor: LightMode.main,
+            color: Colors.white,
+          ),
+        ),
+      )
           : const SizedBox(),
     );
   }
 }
+
