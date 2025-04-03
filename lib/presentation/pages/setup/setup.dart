@@ -2,15 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/presentation/pages/setup/personalizing.dart';
-import 'package:mood_tracker/presentation/pages/setup/step1.dart';
-import 'package:mood_tracker/presentation/pages/setup/step2.dart';
-import 'package:mood_tracker/presentation/pages/setup/step3.dart';
-import 'package:mood_tracker/presentation/pages/setup/step4.dart';
-import 'package:mood_tracker/presentation/pages/setup/step5.dart';
-import 'package:mood_tracker/presentation/pages/setup/step6.dart';
-import 'package:mood_tracker/presentation/pages/setup/step7.dart';
-import 'package:mood_tracker/presentation/pages/setup/step8.dart';
-
+import 'package:mood_tracker/presentation/pages/setup/name.dart';
+import 'package:mood_tracker/presentation/pages/setup/gender.dart';
+import 'package:mood_tracker/presentation/pages/setup/birthday.dart';
+import 'package:mood_tracker/presentation/pages/setup/emoji_theme.dart';
+import 'package:mood_tracker/presentation/pages/setup/color_palette.dart';
+import 'package:mood_tracker/presentation/pages/setup/record_type.dart';
+import 'package:mood_tracker/presentation/pages/setup/reminder_time.dart';
+import 'package:mood_tracker/presentation/pages/setup/hear_about.dart';
 import '../../../core/constants/light_mode.dart';
 import '../../widgets/custom_button.dart';
 import 'components/indicator.dart';
@@ -24,7 +23,7 @@ class Setup extends StatefulWidget {
 }
 
 class _SetupState extends State<Setup> {
-  int currentPage = 8;
+  int currentPage = 7;
   int age = 25;
   int hour = 8;
   int minute = 0;

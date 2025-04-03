@@ -4,7 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class EmailInput extends StatelessWidget {
-  const EmailInput({super.key, this.title, required this.onChanged});
+  final TextEditingController? controller;
+  const EmailInput({super.key, this.title, required this.onChanged, this.controller});
 
   final String? title;
   final Function(String) onChanged;
@@ -27,6 +28,7 @@ class EmailInput extends StatelessWidget {
               color: const Color(0xffE5E5E5),
               borderRadius: BorderRadius.circular(10)),
           child: TextField(
+            controller: controller,
             textAlignVertical: TextAlignVertical.center,
             onChanged: onChanged,
             decoration: InputDecoration(

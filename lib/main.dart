@@ -3,9 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mood_tracker/presentation/blocs/auth/auth_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/sign_in/signin_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/sign_up/signup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/splash/splash_bloc.dart';
 import 'core/constants/app_colors.dart';
 import 'core/router.dart';
+import 'data/repositories/auth_repository_impl.dart';
 import 'firebase_options.dart';
 
 
@@ -29,6 +32,9 @@ class MainApp extends StatelessWidget {
         BlocProvider<SplashBloc>(
           create: (BuildContext context) => SplashBloc(),
         ),
+        BlocProvider(
+            create: (BuildContext context) => SignInBloc(authRepository: AuthRepositoryImpl()) ),
+
       ],
       child: ScreenUtilInit(
           designSize: const Size(430, 932),

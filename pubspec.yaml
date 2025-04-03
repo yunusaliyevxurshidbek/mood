@@ -20,7 +20,7 @@ dependencies:
 
   # Authentication:
   google_sign_in: ^6.2.1
-  flutter_facebook_auth: ^7.1.1
+  flutter_facebook_auth: ^6.0.2
   flutter_secure_storage: ^9.2.2
 
   # Navigation:
