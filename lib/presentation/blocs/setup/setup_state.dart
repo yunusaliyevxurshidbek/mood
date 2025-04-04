@@ -2,14 +2,17 @@ class SetupState {
   final int currentStep;
   final String? errorMessage;
   final String name;
-  final String birthday;
-  final String gender;
-  final double height;
-  final int period;
-  final bool cycleType;
-  final int cycleMin;
-  final int cycleMax;
-  final List<String> last;
+  final int age;
+  final String? emojiThemeId;
+  final String? colorPaletteId;
+  final String? recordTypeId;
+  final int? reminderHour;
+  final int? reminderMinute;
+  final String? socialId;
+  final String gender;    //! left
+
+
+
 
 
 
@@ -17,14 +20,15 @@ class SetupState {
     this.currentStep = 0,
     this.errorMessage,
     this.name = '',
-    this.birthday = "2000-01-01",
     this.gender = "male",
-    this.height = 160,
-    this.period = 4,
-    this.cycleType = true,
-    this.cycleMin = 27,
-    this.cycleMax = 29,
-    this.last = const [],
+    this.age = 25,
+    this.emojiThemeId = "",
+    this.colorPaletteId = "",
+    this.recordTypeId = "",
+    this.reminderHour = 0,
+    this.reminderMinute = 0,
+    this.socialId = "",
+
   });
 
 
@@ -32,28 +36,29 @@ class SetupState {
     int? currentStep,
     String? errorMessage,
     String? name,
-    String? birthday,
+    int? age,
     String? gender,
-    double? height,
-    int? period,
-    int? cycle,
-    bool? cycleType,
-    int? cycleMin,
-    int? cycleMax,
-    List<String>? last,
+    String? emojiThemeId,
+    String? colorPaletteId,
+    String? recordTypeId,
+    int? reminderHour,
+    int? reminderMinute,
+    String? socialId,
+
   }) {
     return SetupState(
       currentStep: currentStep ?? this.currentStep,
       errorMessage: errorMessage,
       name: name ?? this.name,
-      birthday: birthday ?? this.birthday,
+      age: age ?? this.age,
       gender: gender ?? this.gender,
-      height: height ?? this.height,
-      period: period ?? this.period,
-      cycleType: cycleType ?? this.cycleType,
-      cycleMin: cycleMin ?? this.cycleMin,
-      cycleMax: cycleMax ?? this.cycleMax,
-      last: last ?? this.last,
+      emojiThemeId: emojiThemeId ?? this.emojiThemeId,
+      colorPaletteId: colorPaletteId ?? this.colorPaletteId,
+      recordTypeId:recordTypeId ?? this.recordTypeId,
+      reminderHour: reminderHour ?? this.reminderHour,
+      reminderMinute: reminderHour ?? this.reminderMinute,
+      socialId: socialId ?? socialId,
+
     );
   }
 }

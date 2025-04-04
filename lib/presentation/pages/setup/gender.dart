@@ -1,28 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import '../../../core/constants/light_mode.dart';
+import '../../blocs/setup/setup_bloc.dart';
+import '../../blocs/setup/setup_event.dart';
 
-class Gender extends StatefulWidget {
+class Gender extends StatelessWidget {
   const Gender({super.key});
 
   @override
-  State<Gender> createState() => _GenderState();
-}
-
-class _GenderState extends State<Gender> {
-  String? selectedGender;
-
-  void _selectGender(String gender) {
-    setState(() {
-      selectedGender = gender;
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final selectedGender = context.read<SetupBloc>().state.gender;
+
+    void _selectGender(String gender) {
+      context.read<SetupBloc>().add(UpdateGender(gender));
+    }
     return Container(
       alignment: Alignment.topCenter,
       height: 0.6.sh,

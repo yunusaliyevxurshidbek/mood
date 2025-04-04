@@ -5,43 +5,46 @@ class NameChanged extends SetupEvent {
   NameChanged(this.name);
 }
 
-class BirthdayChanged extends SetupEvent {
-  final String birthday;
-  BirthdayChanged(this.birthday);
+class UpdateAge extends SetupEvent {
+  final int age;
+  UpdateAge(this.age);
 }
 
-class WeightChanged extends SetupEvent {
+
+class UpdateGender extends SetupEvent {
   final String gender;
-  WeightChanged(this.gender);
+  UpdateGender(this.gender);
 }
 
-class HeightChanged extends SetupEvent {
-  final double height;
-  HeightChanged(this.height);
+class UpdateEmojiTheme extends SetupEvent {
+  final String emojiThemeId;
+   UpdateEmojiTheme(this.emojiThemeId);
 }
 
-class PeriodChanged extends SetupEvent {
-  final int period;
-  PeriodChanged(this.period);
+class UpdateColorPalette extends SetupEvent {
+  final String colorPaletteId;
+  UpdateColorPalette(this.colorPaletteId);
+}
+class UpdateRecordType extends SetupEvent {
+  final String recordTypeId;
+  UpdateRecordType(this.recordTypeId);
+}
+class UpdateReminderHour extends SetupEvent {
+  final int hour;
+  UpdateReminderHour(this.hour);
+}
+
+class UpdateReminderMinute extends SetupEvent {
+  final int minute;
+  UpdateReminderMinute(this.minute);
+}
+class UpdateSocialId extends SetupEvent {
+  final String id;
+  UpdateSocialId(this.id);
 }
 
 
-class CycleTypeChanged extends SetupEvent {
-  final bool isRegular;
-  CycleTypeChanged(this.isRegular);
-}
 
-class CycleRangeChanged extends SetupEvent {
-  final int min;
-  final int max;
-  CycleRangeChanged(this.min, this.max);
-}
-
-
-class LastChanged extends SetupEvent {
-  final List<String> last;
-  LastChanged(this.last);
-}
 
 class ValidateStep extends SetupEvent {}
 

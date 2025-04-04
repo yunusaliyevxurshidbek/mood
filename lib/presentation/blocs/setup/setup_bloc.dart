@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mood_tracker/core/services/log_service.dart';
 import 'package:mood_tracker/presentation/blocs/setup/setup_event.dart';
 import 'package:mood_tracker/presentation/blocs/setup/setup_state.dart';
 
@@ -9,27 +10,43 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
 
   SetupBloc() : super(const SetupState()) {
     on<NameChanged>(_onNameChanged);
-    on<BirthdayChanged>((event, emit) {
-      emit(state.copyWith(birthday: event.birthday));
+
+    on<UpdateAge>((event, emit) {
+      emit(state.copyWith(age: event.age));
     });
-    on<WeightChanged>((event, emit) {
+    on<UpdateGender>((event, emit) {
       emit(state.copyWith(gender: event.gender));
     });
-    on<HeightChanged>((event, emit) {
-      emit(state.copyWith(height: event.height));
+
+    on<UpdateEmojiTheme>((event, emit) {
+      emit(state.copyWith(emojiThemeId: event.emojiThemeId));
     });
-    on<PeriodChanged>((event, emit) {
-      emit(state.copyWith(period: event.period));
+
+    on<UpdateColorPalette>((event, emit) {
+      emit(state.copyWith(colorPaletteId: event.colorPaletteId));
     });
-    on<CycleTypeChanged>((event, emit) {
-      emit(state.copyWith(cycleType: event.isRegular));
+
+    on<UpdateRecordType>((event, emit) {
+      emit(state.copyWith(recordTypeId: event.recordTypeId));
     });
-    on<CycleRangeChanged>((event, emit) {
-      emit(state.copyWith(cycleMin: event.min, cycleMax: event.max));
+
+    on<UpdateReminderHour>((event, emit) {
+      emit(state.copyWith(reminderHour: event.hour));
     });
-    on<LastChanged>((event, emit) {
-      emit(state.copyWith(last: event.last));
+
+    on<UpdateReminderMinute>((event, emit) {
+      emit(state.copyWith(reminderMinute: event.minute));
     });
+    on<UpdateSocialId>((event, emit) {
+      LogService.e(event.id);
+      emit(state.copyWith(socialId: event.id));
+    });
+
+
+
+
+
+
     on<ValidateStep>(_onValidateStep);
     on<NextStep>(_onNextStep);
     on<PreviousStep>((event, emit) {
@@ -38,7 +55,7 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
       }
     });
     on<NavigateToPersonalizingPage>((event, emit) {
-      emit(state.copyWith(currentStep: 7));
+      emit(state.copyWith(currentStep: 8));
     });
   }
 
@@ -77,32 +94,36 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
     }
   }
 
-
   void _onNextStep(NextStep event, Emitter<SetupState> emit) {
-    if (state.currentStep < 6) {
+    if (state.currentStep < 8) {
       pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.ease);
       emit(state.copyWith(currentStep: state.currentStep + 1));
     }
   }
 
   bool _isCurrentStepValid(int step) {
-    switch (step) {
-      case 0:
-        return state.name.isNotEmpty;
-      case 1: // BirthdayStep
-        return state.birthday != null && state.birthday.toString().isNotEmpty;
-      case 2: // WeightStep
-        return state.gender.isNotEmpty;
-      case 3: // HeightStep
-        return state.height > 0;
-      case 4: // PeriodStep
-        return state.period > 0;
-      case 5: // CycleStep
-        return state.cycleMin > 0;
-      case 6: // LastStep
-        return state.last != null && state.last.toString().isNotEmpty;
-      default:
-        return true;
-    }
+    return true;
   }
+
+
+// bool _isCurrentStepValid(int step) {
+  //   switch (step) {
+  //     case 0:
+  //       return state.name.isNotEmpty;
+  //     case 1: // BirthdayStep
+  //       return state.age >= 0;
+  //     case 2: // WeightStep
+  //       return state.gender.isEmpty;
+  //     case 3: // HeightStep
+  //       return state.reminderHour! >= 0;
+  //     case 4: // PeriodStep
+  //       return state.reminderMinute! >= 0;
+  //     case 5: // CycleStep
+  //       return state.gender.isEmpty;
+  //     case 6: // LastStep
+  //       return state.emojiThemeId!.isEmpty;     //! fake
+  //     default:
+  //       return true;
+  //   }
+  // }
 }
