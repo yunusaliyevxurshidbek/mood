@@ -3,9 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-
+import 'package:mood_tracker/core/services/is_first_launch.dart';
 import '../../../core/constants/light_mode.dart';
 import '../../blocs/auth/auth_bloc.dart';
+import '../../blocs/auth/auth_state.dart';
 
 
 class Loader extends StatelessWidget {
@@ -13,34 +14,53 @@ class Loader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    BlocProvider.of<AuthBloc>(context).add(AuthCheck());
     return Scaffold(
       backgroundColor: LightMode.main,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
+      appBar: AppBar(backgroundColor: Colors.transparent),
+      body: FutureBuilder<bool>(
+        future: IsFirstLaunch.getFirstTime(),
+        builder: (context, snapshot) {
+          if (!snapshot.hasData) {
+            return _buildLoadingUI();
+          }
+
+          final isFirstTime = snapshot.data!;
+
+          return BlocListener<AuthBloc, AuthState>(
+            listener: (context, state) async {
+              if (isFirstTime) {
+                await IsFirstLaunch.setFirstTime(false);
+                context.go("/splash");
+                return;
+              }
+
+              if (state is Authenticated) {
+                context.go("/");
+              } else if (state is UnAuthenticated) {
+                context.go("/auth");
+              }
+            },
+            child: _buildLoadingUI(),
+          );
+        },
       ),
-      body: BlocConsumer<AuthBloc, AuthState>(builder: (context, state) {
-        return Container(
-          height: 1.sh,
-          width: 1.sw,
-          alignment: Alignment.center,
-          padding: EdgeInsets.only(top: 0.15.sh),
-          child: Image.asset(
-            "assets/logo.png",
-            width: 0.6.sw,
-          ),
-        );
-      }, listener: (context, state) {
-        if (state is AppInitialed) {
-          context.replace("/auth");
-        } else if (state is AppInitial) {
-          context.replace("/splash");
-        }
-      }),
       bottomNavigationBar: Container(
         height: 0.3.sh,
         alignment: Alignment.center,
         child: LoadingAnimationWidget.beat(size: 36, color: Colors.white),
+      ),
+    );
+  }
+
+  Widget _buildLoadingUI() {
+    return Container(
+      height: 1.sh,
+      width: 1.sw,
+      alignment: Alignment.center,
+      padding: EdgeInsets.only(top: 0.15.sh),
+      child: Image.asset(
+        "assets/logo.png",
+        width: 0.6.sw,
       ),
     );
   }

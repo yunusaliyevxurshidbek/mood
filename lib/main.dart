@@ -10,26 +10,26 @@ import 'package:mood_tracker/presentation/blocs/splash/splash_bloc.dart';
 import 'core/constants/app_colors.dart';
 import 'core/router.dart';
 import 'data/repositories/auth_repository_impl.dart';
+import 'data/repositories/check_user_login.dart';
 import 'firebase_options.dart';
 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
-  runApp(const MainApp());
+  runApp( MainApp());
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  final authRepository = AuthRepositoryLogin();
+  MainApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<AuthBloc>(
-          create: (BuildContext context) => AuthBloc(),
-        ),
+        BlocProvider(create: (context) => AuthBloc(authRepository)),
+
         BlocProvider<SplashBloc>(
           create: (BuildContext context) => SplashBloc(),
         ),

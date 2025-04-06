@@ -14,6 +14,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
 
 
+
   //! Forgot_Password:
 
   @override
@@ -237,8 +238,6 @@ class AuthRepositoryImpl implements AuthRepository {
       throw Exception("Google sign-in failed: $e");
     }
   }
-
-
 
 
 

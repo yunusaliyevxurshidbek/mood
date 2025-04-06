@@ -1,45 +1,45 @@
-import 'package:bloc/bloc.dart';
-import 'package:meta/meta.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-
-import '../../../data/models/user.dart';
-part 'auth_event.dart';
-part 'auth_state.dart';
+import 'dart:async';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../data/repositories/check_user_login.dart';
+import 'auth_event.dart';
+import 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  AuthBloc() : super(AuthInitial()) {
-    const storage = FlutterSecureStorage();
+  final AuthRepositoryLogin authRepository;
+  late final StreamSubscription<User?> _authSubscription;
 
-    on<AuthCheck>((event, emit) async {
-      emit(AuthLoading());
+  AuthBloc(this.authRepository) : super(AuthInitial()) {
+    Future.delayed(const Duration(milliseconds: 300), () {
+      add(AuthCheckRequested());
+    });
 
-      await Future.delayed(const Duration(seconds: 5));
-
-      String? value = await storage.read(key: "auth_state");
-      print("-----value------");
-      print(value);
-      if (value == "initialed") {
-        emit(AppInitialed());
-      } else if (value == "signed") {
-        //emit(AuthLogIn());
+    on<AuthCheckRequested>((event, emit) async {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user != null) {
+        emit(Authenticated(user));
       } else {
-        emit(AppInitial(currentPage: 0));
+        emit(UnAuthenticated());
       }
     });
 
-    on<GoogleSignIn>((event, emit) {});
-
-    on<FacebookSignIn>((event, emit) {});
-
-    on<EmailSignIn>((event, emit) {});
-
-    on<SplashChange>((event, emit) {
-      emit(AppInitial(currentPage: event.currentPage));
+    on<AuthLogoutRequested>((event, emit) async {
+      await authRepository.signOut();
+      emit(UnAuthenticated());
     });
 
-    on<AppInitialized>((event, emit) async {
-      emit(AppInitialed());
-      await storage.write(key: "auth_state", value: "initialed");
+    _authSubscription = authRepository.authStateChanges.listen((user) {
+      if (user != null) {
+        add(AuthCheckRequested());
+      } else {
+        add(AuthLogoutRequested());
+      }
     });
+  }
+
+  @override
+  Future<void> close() {
+    _authSubscription.cancel();
+    return super.close();
   }
 }

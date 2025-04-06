@@ -1,20 +1,5 @@
-part of 'auth_bloc.dart';
+abstract class AuthEvent {}
 
-@immutable
-sealed class AuthEvent {}
+class AuthCheckRequested extends AuthEvent {}
 
-final class AuthCheck extends AuthEvent {}
-
-final class GoogleSignIn extends AuthEvent {}
-
-final class FacebookSignIn extends AuthEvent {}
-
-final class EmailSignIn extends AuthEvent {}
-
-final class SplashChange extends AuthEvent {
-  final int currentPage;
-
-  SplashChange({required this.currentPage});
-}
-
-final class AppInitialized extends AuthEvent {}
+class AuthLogoutRequested extends AuthEvent {}

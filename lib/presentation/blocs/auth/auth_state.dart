@@ -1,28 +1,13 @@
-part of 'auth_bloc.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
-@immutable
-sealed class AuthState {}
+abstract class AuthState {}
 
-final class AppInitial extends AuthState {
-  final int currentPage;
-  AppInitial({this.currentPage = 0});
+class AuthInitial extends AuthState {}
+
+class Authenticated extends AuthState {
+  final User user;
+
+  Authenticated(this.user);
 }
 
-final class AppInitialed extends AuthState {}
-
-final class AuthInitial extends AuthState {}
-
-final class AuthLoading extends AuthState {}
-
-final class AuthError extends AuthState {
-  final String error;
-  AuthError({required this.error});
-}
-
-final class AuthLogOut extends AuthState {}
-
-final class AuthLogIn extends AuthState {
-  final User currentUser;
-
-  AuthLogIn({required this.currentUser});
-}
+class UnAuthenticated extends AuthState {}
