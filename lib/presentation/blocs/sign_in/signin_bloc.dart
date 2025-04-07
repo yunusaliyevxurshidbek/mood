@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_in/signin_event.dart';
 import 'package:mood_tracker/presentation/blocs/sign_in/signin_state.dart';
@@ -29,6 +30,15 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
       emit(SignInFailure(errorMessage: e.toString()));
     }
   }
+
+  Future<bool> checkUserExists(String uid) async {
+    final userDoc = await FirebaseFirestore.instance
+        .collection('users')
+        .doc(uid)
+        .get();
+    return userDoc.exists;
+  }
+
   //! Google:
   Future<void> _onGoogleSignUp(GoogleSignUpRequested event, Emitter<SignInState> emit,)
   async {

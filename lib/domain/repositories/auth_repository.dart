@@ -12,4 +12,5 @@ abstract class AuthRepository {
   Future<bool> verifyOtp(String email, String otp);
   Future<void> resetPassword(String email, String newPassword);
 
+
 }

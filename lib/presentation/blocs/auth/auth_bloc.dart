@@ -10,11 +10,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   late final StreamSubscription<User?> _authSubscription;
 
   AuthBloc(this.authRepository) : super(AuthInitial()) {
-    Future.delayed(const Duration(milliseconds: 300), () {
-      add(AuthCheckRequested());
-    });
-
-    // Check user
     on<AuthCheckRequested>((event, emit) async {
       final user = FirebaseAuth.instance.currentUser;
       if (user != null) {
@@ -38,7 +33,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         final user = FirebaseAuth.instance.currentUser;
         if (user != null) {
           emit(Authenticated(user));
-          emit(AuthSuccess()); // Add this line
         } else {
           emit(AuthFailure('Google sign-in rejected!'));
         }
@@ -64,12 +58,19 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     });
 
     // Auth stream listener
-    _authSubscription = authRepository.authStateChanges.listen((user) {
+    _authSubscription = FirebaseAuth.instance.authStateChanges().listen((user) {
       if (user != null) {
-        add(AuthCheckRequested());
+        if (state is! Authenticated) {
+          add(AuthCheckRequested());
+        }
       } else {
-        add(AuthLogoutRequested());
+        if (state is! UnAuthenticated) {
+          add(AuthLogoutRequested());
+        }
       }
+    });
+    Future.delayed(const Duration(milliseconds: 300), () {
+      add(AuthCheckRequested());
     });
   }
 
@@ -79,3 +80,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     return super.close();
   }
 }
+
+
+
