@@ -61,7 +61,7 @@ final router = GoRouter(
     GoRoute(
       name: 'auth',
       path: '/auth',
-      builder: (context, state) => const Auth(),
+      builder: (context, state) =>  Auth(),
     ),
     GoRoute(
       name: 'setup',

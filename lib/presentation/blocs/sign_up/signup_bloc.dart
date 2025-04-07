@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mood_tracker/core/services/log_service.dart';
 import 'package:mood_tracker/presentation/blocs/sign_up/signup_event.dart';
 import 'package:mood_tracker/presentation/blocs/sign_up/signup_state.dart';
 import '../../../domain/repositories/auth_repository.dart';

@@ -14,6 +14,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       add(AuthCheckRequested());
     });
 
+    // Check user
     on<AuthCheckRequested>((event, emit) async {
       final user = FirebaseAuth.instance.currentUser;
       if (user != null) {
@@ -23,11 +24,46 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       }
     });
 
+    // Logout
     on<AuthLogoutRequested>((event, emit) async {
       await authRepository.signOut();
       emit(UnAuthenticated());
     });
 
+    // Google Sign In
+    on<GoogleSignInRequested>((event, emit) async {
+      emit(AuthLoading());
+      try {
+        await authRepository.signInWithGoogle();
+        final user = FirebaseAuth.instance.currentUser;
+        if (user != null) {
+          emit(Authenticated(user));
+          emit(AuthSuccess()); // Add this line
+        } else {
+          emit(AuthFailure('Google sign-in rejected!'));
+        }
+      } catch (e) {
+        emit(AuthFailure(e.toString()));
+      }
+    });
+
+    // Facebook Sign In
+    on<FacebookSignInRequested>((event, emit) async {
+      emit(AuthLoading());
+      try {
+        await authRepository.signInWithFacebook();
+        final user = FirebaseAuth.instance.currentUser;
+        if (user != null) {
+          emit(Authenticated(user));
+        } else {
+          emit(AuthFailure('Facebook sign-in rejected!'));
+        }
+      } catch (e) {
+        emit(AuthFailure(e.toString()));
+      }
+    });
+
+    // Auth stream listener
     _authSubscription = authRepository.authStateChanges.listen((user) {
       if (user != null) {
         add(AuthCheckRequested());

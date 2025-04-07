@@ -7,6 +7,7 @@ import 'package:mood_tracker/presentation/blocs/setup/setup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_in/signin_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_up/signup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/splash/splash_bloc.dart';
+import 'package:mood_tracker/presentation/pages/auth/auth.dart';
 import 'core/constants/app_colors.dart';
 import 'core/router.dart';
 import 'data/repositories/auth_repository_impl.dart';
@@ -28,6 +29,10 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider(
+          create: (context) => AuthBloc(AuthRepositoryLogin()),
+        ),
+
         BlocProvider(create: (context) => AuthBloc(authRepository)),
 
         BlocProvider<SplashBloc>(

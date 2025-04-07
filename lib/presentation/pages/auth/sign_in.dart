@@ -206,7 +206,10 @@ class _SignInState extends State<SignIn> {
                   SocialButton(
                     width: 80,
                     bgColor: Colors.transparent,
-                    onClick: () {},
+                    onClick: () {
+                      context.read<SignInBloc>().add(GoogleSignUpRequested());
+
+                    },
                     icon: "assets/images/google.png",
                   ),
                   const SizedBox(
@@ -224,7 +227,10 @@ class _SignInState extends State<SignIn> {
                   SocialButton(
                     width: 80,
                     bgColor: Colors.transparent,
-                    onClick: () {},
+                    onClick: () {
+                      context.read<SignInBloc>().add(FacebookSignUpRequested());
+
+                    },
                     icon: "assets/images/facebook.png",
                   )
                 ],

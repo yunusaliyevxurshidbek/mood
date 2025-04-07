@@ -8,6 +8,10 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
 
   SignInBloc({required this.authRepository}) : super(SignInInitial()) {
     on<SignInRequested>(_onSignInRequested);
+    on<GoogleSignUpRequested>(_onGoogleSignUp);
+    on<FacebookSignUpRequested>(_onFacebookSignUp);
+
+
   }
 
   Future<void> _onSignInRequested(
@@ -25,4 +29,47 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
       emit(SignInFailure(errorMessage: e.toString()));
     }
   }
+  //! Google:
+  Future<void> _onGoogleSignUp(GoogleSignUpRequested event, Emitter<SignInState> emit,)
+  async {
+
+    emit(state.copyWith(isLoading: true, errorMessage: null));
+
+    try {
+      await authRepository.signInWithGoogle();
+      emit(state.copyWith(isLoading: false));
+    } catch (error) {
+      emit(state.copyWith(
+        isLoading: false,
+        errorMessage: error.toString(),
+      ));
+    }
+  }
+
+  //! Facebook:
+  Future<void> _onFacebookSignUp(
+      FacebookSignUpRequested event,
+      Emitter<SignInState> emit
+      ) async {
+    if (!state.termsAccepted) {
+      emit(state.copyWith(errorMessage: 'Please accept terms and conditions!'));
+      return;
+    }
+
+    emit(state.copyWith(isLoading: true, errorMessage: null));
+
+    try {
+      await authRepository.signUp(
+        email: state.email,
+        password: state.password,
+      );
+      emit(state.copyWith(isLoading: false));
+    } catch (error) {
+      emit(state.copyWith(
+        isLoading: false,
+        errorMessage: error.toString(),
+      ));
+    }
+  }
+
 }
