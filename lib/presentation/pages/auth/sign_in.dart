@@ -53,20 +53,22 @@ class _SignInState extends State<SignIn> {
               builder: (context) => Center(child: CircularProgressIndicator()),
             );
           } else if (state is SignInSuccess) {
+            Navigator.pop(context);
+
             final user = FirebaseAuth.instance.currentUser;
 
             if (user != null) {
-              final doc = await FirebaseFirestore.instance
+              final userDoc = await FirebaseFirestore.instance
                   .collection('users')
                   .doc(user.uid)
                   .get();
 
-              final data = doc.data();
+              final userData = userDoc.data();
 
-              if (data == null || data['name'] == null) {
-                context.push("/setup");
+              if (userData == null || (userData['name'] as String?)!.isEmpty ?? true) {
+                context.go('/setup');
               } else {
-                context.push("/setup");
+                context.go('/');
               }
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
