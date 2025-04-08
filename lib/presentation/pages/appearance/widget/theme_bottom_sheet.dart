@@ -2,18 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/data/repositories/theme_mode_type.dart';
 
 
 class AppearanceThemeBottomSheet extends StatefulWidget {
-  const AppearanceThemeBottomSheet({super.key});
+  const AppearanceThemeBottomSheet({super.key, required this.themeManager});
 
-  static void show(BuildContext context) {
-    showModalBottomSheet(
+  final ThemeManager themeManager;
+
+  static Future<void> show(BuildContext context, ThemeManager themeManager) {
+    return showModalBottomSheet(
       context: context,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
       ),
-      builder: (context) => const AppearanceThemeBottomSheet(),
+      builder: (context) => AppearanceThemeBottomSheet(themeManager: themeManager),
     );
   }
 
@@ -22,12 +25,20 @@ class AppearanceThemeBottomSheet extends StatefulWidget {
 }
 
 class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet> {
-  String selectedTheme = 'light';
 
-  final List<(String, ThemeMode)> _themes = const [
-    ("Dark",ThemeMode.dark),
-    ("Light",ThemeMode.light),
-    ("System",ThemeMode.system),
+  late ThemeModeType selectedTheme;
+
+  @override
+  initState() {
+    super.initState();
+    selectedTheme = widget.themeManager.themeMode;
+  }
+
+
+  final List<(String, ThemeModeType)> _themes = const [
+    ("Dark", ThemeModeType.dark),
+    ("Light", ThemeModeType.light),
+    ("System Default", ThemeModeType.system),
   ];
 
 
@@ -54,10 +65,12 @@ class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet>
             color: context.colors.dividerLight,
           ),
 
+          ..._themes.map((theme) => _buildRadioTile(theme.$1, theme.$2)),  // remove_String:
 
-          _buildRadioTile('System Default', 'system'),
-          _buildRadioTile('Light', 'light'),
-          _buildRadioTile('Dark', 'dark'),
+
+          // _buildRadioTile('System Default', 'system'),
+          // _buildRadioTile('Light', 'light'),
+          // _buildRadioTile('Dark', 'dark'),
 
           Divider(
             thickness: 1,
@@ -98,7 +111,8 @@ class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet>
               Expanded(
                 child: GestureDetector(
                   onTap: () {
-                    Navigator.pop(context, selectedTheme);         // TODO: Saqlash
+                    widget.themeManager.setThemeMode(selectedTheme);
+                    Navigator.pop(context);
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
@@ -123,8 +137,8 @@ class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet>
     );
   }
 
-  Widget _buildRadioTile(String title, String value) {
-    return RadioListTile(
+  Widget _buildRadioTile(String title, ThemeModeType value) {
+    return RadioListTile<ThemeModeType>(
       title: Text(title,
           style: GoogleFonts.urbanist(
               fontSize: 18.sp,
@@ -134,7 +148,7 @@ class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet>
       groupValue: selectedTheme,
       onChanged: (val) {
         setState(() {
-          selectedTheme = val.toString();
+          selectedTheme = val!;
         });
       },
       fillColor: WidgetStateProperty.resolveWith<Color>(

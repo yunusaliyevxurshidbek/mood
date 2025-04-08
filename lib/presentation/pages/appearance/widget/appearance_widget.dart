@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:provider/provider.dart';
+import '../../../../data/repositories/theme_mode_type.dart';
 import '../language.dart';
 import 'theme_bottom_sheet.dart';
 
@@ -41,7 +43,9 @@ class _AppearanceWidgetState extends State<AppearanceWidget> {
                 // 1:
                 InkWell(
                   onTap: (){
-                    AppearanceThemeBottomSheet.show(context);
+                    // Biron bir widget ichida
+                    AppearanceThemeBottomSheet.show(context, Provider.of<ThemeManager>(context, listen: false));
+
 
                   },
                   child: Container(

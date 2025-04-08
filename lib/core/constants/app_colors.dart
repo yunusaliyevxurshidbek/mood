@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../data/repositories/theme_mode_type.dart';
 
 class AppTheme {
   static ThemeData light = ThemeData(
@@ -12,6 +13,19 @@ class AppTheme {
     colorScheme: _darkColorScheme,
     fontFamily: "Poppins",
   );
+
+  static ThemeData getTheme(BuildContext context, ThemeModeType mode) {
+    final brightness = MediaQuery.of(context).platformBrightness;
+
+    switch (mode) {
+      case ThemeModeType.light:
+        return light;
+      case ThemeModeType.dark:
+        return dark;
+      case ThemeModeType.system:
+        return brightness == Brightness.dark ? dark : light;
+    }
+  }
 }
 
 extension ContextExtensions on BuildContext {
@@ -103,6 +117,7 @@ final ColorScheme _darkColorScheme = const ColorScheme(
   onPrimaryFixedVariant: Color(0xFF001629),
   secondary: Color(0xFFFFB59D),
   onSecondary: Color(0xFF000000),
+  // onSecondary: Color(0xFFEEEEEE),
   secondaryContainer: Color(0xFF872100),
   onSecondaryContainer: Color(0xFFFFFFFF),
   secondaryFixed: Color(0xFFF5CFC1),
