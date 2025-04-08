@@ -10,8 +10,8 @@ import 'build_emoji_section.dart';
 
 
 class ChangeEmoji extends StatefulWidget {
-  final List<String> currentEmojis; // Joriy emojilarni qabul qilish uchun
-  final ValueChanged<List<String>> onEmojisChanged; // Tanlovni ota widgetga uzatish uchun
+  final List<String> currentEmojis;
+  final ValueChanged<List<String>> onEmojisChanged;
 
   const ChangeEmoji({
     super.key,
