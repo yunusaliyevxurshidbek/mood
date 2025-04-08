@@ -11,7 +11,6 @@ class AppTheme {
   static ThemeData dark = ThemeData(
     useMaterial3: true,
     colorScheme: _darkColorScheme,
-    fontFamily: "Poppins",
   );
 
   static ThemeData getTheme(BuildContext context, ThemeModeType mode) {
