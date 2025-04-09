@@ -4,9 +4,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/core/services/log_service.dart';
 import 'package:mood_tracker/presentation/pages/mood_colors/widget/custom_mood.dart';
 import 'package:mood_tracker/presentation/pages/mood_colors/widget/mood_widget.dart';
 import '../../../data/models/edit_moods_model.dart';
+import '../../../data/repositories/fetch_palette_color.dart';
 
 class MoodColors extends StatefulWidget {
   const MoodColors({super.key});
@@ -16,53 +18,28 @@ class MoodColors extends StatefulWidget {
 }
 
 class _MoodColorsState extends State<MoodColors> {
-  List<EditMoodsModel> palettes = [
-    EditMoodsModel(colors: [
-      Colors.red,
-      Colors.orange,
-      Colors.yellow,
-      Colors.green,
-      Colors.greenAccent
-    ], isSelected: false),
-    EditMoodsModel(colors: [
-      Colors.purple,
-      Colors.blue,
-      Colors.lightGreen,
-      Colors.yellowAccent,
-      Colors.pink
-    ], isSelected: false),
-    EditMoodsModel(colors: [
-      Colors.blue,
-      Colors.yellow,
-      Colors.green,
-      Colors.redAccent,
-      Colors.orange
-    ], isSelected: false),
-    EditMoodsModel(colors: [
-      Colors.pink,
-      Colors.orange,
-      Colors.yellow,
-      Colors.green,
-      Colors.blue
-    ], isPremium: true, isSelected: false),
-    EditMoodsModel(colors: [
-      Colors.brown,
-      Colors.blueAccent,
-      Colors.greenAccent,
-      Colors.teal,
-      Colors.blue
-    ], isPremium: true, isSelected: false),
-  ];
-
   List<Color>? selectedPalette;
+
+  late List<EditMoodsModel> palettes = [];
+
+  @override
+  void initState() {
+    super.initState();
+    fetchPalettes();
+  }
+
+  Future<void> fetchPalettes() async {
+    palettes = await fetchAllPalettes('R2o4tfdRhXFdD8ZoGjNL');
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF5F5F5),
+      backgroundColor: context.colors.onSecondary,
       appBar: AppBar(
-        backgroundColor: const Color(0xffF5F5F5),
-        surfaceTintColor: const Color(0xffF5F5F5),
+        backgroundColor:context.colors.onSecondary,
+        surfaceTintColor: context.colors.onSecondary,
         title: Text(
           "Edit Moods & Colors",
           style: GoogleFonts.urbanist(
@@ -160,14 +137,14 @@ class _MoodColorsState extends State<MoodColors> {
                                 borderRadius: BorderRadius.circular(8.r),
                                 border: palette.isSelected
                                     ? Border.all(
-                                        color: context.colors.primary, width: 1)
+                                    color: context.colors.primary, width: 1)
                                     : Border.all(
-                                        color: context.colors.dividerLight,
-                                        width: 1),
+                                    color: context.colors.dividerLight,
+                                    width: 1),
                               ),
                               child: Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
+                                MainAxisAlignment.spaceEvenly,
                                 children: palette.colors.map((color) {
                                   return Container(
                                     width: 40,
@@ -213,7 +190,7 @@ class _MoodColorsState extends State<MoodColors> {
                 },
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                  const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),
