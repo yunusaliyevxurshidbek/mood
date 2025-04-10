@@ -10,7 +10,7 @@ Widget buildEmojiSection(
       required VoidCallback onTap,
     }) {
   return Padding(
-    padding: const EdgeInsets.symmetric(vertical:10),
+    padding: const EdgeInsets.symmetric(vertical: 10),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -31,8 +31,13 @@ Widget buildEmojiSection(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: emojis
-                  .map((emoji) => SvgPicture.asset(
-                emoji,
+                  .map((svgString) => Container(
+                width: 40,
+                height: 40,
+                child: SvgPicture.string(
+                  svgString,
+                  fit: BoxFit.contain,
+                ),
               ))
                   .toList(),
             ),

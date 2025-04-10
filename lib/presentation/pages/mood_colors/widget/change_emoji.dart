@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,8 +6,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'build_emoji_section.dart';
-
-
 
 class ChangeEmoji extends StatefulWidget {
   final List<String> currentEmojis;
@@ -24,85 +23,86 @@ class ChangeEmoji extends StatefulWidget {
 
 class _ChangeEmojiState extends State<ChangeEmoji> {
   int? selectedPackIndex;
-  late List<List<String>> allEmojiPacks;
+  late List<List<String>> allEmojiPacks = [];
+  bool isLoading = true;
 
   @override
   void initState() {
     super.initState();
+    _loadEmojisFromFirestore();
+  }
 
-    allEmojiPacks = [
-      [
-        "assets/pack/1_1.svg",
-        "assets/pack/1_2.svg",
-        "assets/pack/1_3.svg",
-        "assets/pack/1_4.svg",
-        "assets/pack/1_5.svg",
-      ],
-      [
-        "assets/pack/w_1.svg",
-        "assets/pack/w_2.svg",
-        "assets/pack/w_3.svg",
-        "assets/pack/w_4.svg",
-        "assets/pack/w_5.svg",
-      ],
-      [
-        "assets/pack/p_1.svg",
-        "assets/pack/p_2.svg",
-        "assets/pack/p_3.svg",
-        "assets/pack/p_4.svg",
-        "assets/pack/p_5.svg",
-      ],
-      [
-        "assets/pack/4.1.svg",
-        "assets/pack/4.2.svg",
-        "assets/pack/4.3.svg",
-        "assets/pack/4.4.svg",
-        "assets/pack/4.5.svg",
-      ],
-      [
-        "assets/pack/b_1.svg",
-        "assets/pack/b_2.svg",
-        "assets/pack/b_3.svg",
-        "assets/pack/b_4.svg",
-        "assets/pack/b_5.svg",
-      ],
-      [
-        "assets/pack/r_1.svg",
-        "assets/pack/r_2.svg",
-        "assets/pack/r_3.svg",
-        "assets/pack/r_4.svg",
-        "assets/pack/r_5.svg",
-      ],
-    ];
+  Future<void> _loadEmojisFromFirestore() async {
+    try {
+      final emojiPacks = await _fetchEmojiPacks();
 
-    for (int i = 0; i < allEmojiPacks.length; i++) {
-      if (listEquals(widget.currentEmojis, allEmojiPacks[i])) {
-        selectedPackIndex = i;
-        break;
+      setState(() {
+        allEmojiPacks = emojiPacks;
+
+        for (int i = 0; i < allEmojiPacks.length; i++) {
+          if (listEquals(widget.currentEmojis, allEmojiPacks[i])) {
+            selectedPackIndex = i;
+            break;
+          }
+        }
+
+        isLoading = false;
+      });
+    } catch (e) {
+      print("Error loading emojis: $e");
+      setState(() => isLoading = false);
+    }
+  }
+
+  Future<List<List<String>>> _fetchEmojiPacks() async {
+    List<List<String>> packs = [];
+    final documentId = 'K1xUW6PZxumvcMY6HExF';
+
+    for (int i = 1; i <= 6; i++) {
+      final collectionName = "emoji_$i";
+      try {
+        final querySnapshot = await FirebaseFirestore.instance
+            .collection('emojis')
+            .doc(documentId)
+            .collection(collectionName)
+            .orderBy('position')
+            .get();
+
+        final pack = querySnapshot.docs
+            .map((doc) => doc['svg'] as String)
+            .toList();
+
+        if (pack.isNotEmpty) {
+          packs.add(pack);
+        }
+      } catch (e) {
+        print("Error fetching $collectionName: $e");
       }
     }
+
+    return packs;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.colors.onSecondary,
       appBar: AppBar(
         backgroundColor: const Color(0xffF5F5F5),
         surfaceTintColor: const Color(0xffF5F5F5),
         title: Text(
           "Change Emoji Theme",
           style: GoogleFonts.urbanist(
-              fontSize: 25.sp,
-              color: context.colors.onPrimaryContainer,
-              fontWeight: FontWeight.w600),
+            fontSize: 25.sp,
+            color: context.colors.onPrimaryContainer,
+            fontWeight: FontWeight.w600,
+          ),
         ),
         centerTitle: true,
         leading: Padding(
           padding: const EdgeInsets.only(left: 0),
           child: InkWell(
-            onTap: () {
-              Navigator.pop(context);
-            },
+            onTap: () => Navigator.pop(context),
             child: Container(
               padding: EdgeInsets.all(20),
               height: 50,
@@ -115,19 +115,21 @@ class _ChangeEmojiState extends State<ChangeEmoji> {
           ),
         ),
       ),
-
       body: Stack(
         children: [
-          SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-            child: Column(
-              children: [
-                for (int i = 0; i < allEmojiPacks.length; i++)
-                  _buildEmojiPack(i, allEmojiPacks[i], context),
-                const SizedBox(height: 80),
-              ],
+          if (isLoading)
+            const Center(child: CircularProgressIndicator())
+          else
+            SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              child: Column(
+                children: [
+                  for (int i = 0; i < allEmojiPacks.length; i++)
+                    _buildEmojiPack(i, allEmojiPacks[i], context),
+                  const SizedBox(height: 80),
+                ],
+              ),
             ),
-          ),
           Positioned(
             left: 0,
             right: 0,
@@ -147,7 +149,7 @@ class _ChangeEmojiState extends State<ChangeEmoji> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),
-                    color:const Color(0xFF81B44F),
+                    color: const Color(0xFF81B44F),
                   ),
                   child: Text(
                     "OK",
