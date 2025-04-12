@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mood_tracker/presentation/pages/record_daily_activity/daily_activity.dart';
 
 import '../../../../core/constants/light_mode.dart';
 import '../../splash/components/clip_shadow.dart';
@@ -48,23 +49,31 @@ class _AddMoodButtonState extends State<AddMoodButton> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        SvgPicture.asset(
-                          "assets/icons/sun.svg",
-                          width: 24,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 10),
-                          child: Text(
-                            "Today",
-                            style: GoogleFonts.urbanist(
-                                fontSize: 14.sp,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w500),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => DailyActivity()),
+                        );
+                      },
+                      child: Row(
+                        children: <Widget>[
+                          SvgPicture.asset(
+                            "assets/icons/sun.svg",
+                            width: 24,
                           ),
-                        )
-                      ],
+                          Padding(
+                            padding: const EdgeInsets.only(left: 10),
+                            child: Text(
+                              "Today",
+                              style: GoogleFonts.urbanist(
+                                  fontSize: 14.sp,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w500),
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                     const Divider(),
                     Row(

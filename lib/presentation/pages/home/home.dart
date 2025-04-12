@@ -54,7 +54,7 @@ class _HomeState extends State<Home> {
           itemCount: 1,
           padding: const EdgeInsets.only(left: 24, right: 24, top: 10),
           itemBuilder: (content, index) {
-            return const Column(
+            return  Column(
               children: <Widget>[
                 SubscriptionBanner(),
                 Padding(
