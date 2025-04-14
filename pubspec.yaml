@@ -17,6 +17,7 @@ dependencies:
 
   # Services:
   logger: ^2.5.0
+  shimmer: ^3.0.0
 
   # Authentication:
   google_sign_in: ^6.2.1

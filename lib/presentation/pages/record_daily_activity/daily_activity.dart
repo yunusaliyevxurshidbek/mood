@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/data/models/daily_activity_category_model.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../../data/repositories/daily_activity_emojis.dart';
 
 class DailyActivity extends StatefulWidget {
@@ -17,13 +18,16 @@ class _DailyActivityState extends State<DailyActivity> {
   Map<String, bool> expandedStates = {};
   Set<String> selectedEmojis = {};
 
+
   late Future<List<EmojiCategoryModel>> categoriesFuture;
+
 
   @override
   void initState() {
     super.initState();
     categoriesFuture = getAllEmojis();
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -60,9 +64,77 @@ class _DailyActivityState extends State<DailyActivity> {
               child: FutureBuilder<List<EmojiCategoryModel>>(
                 future: categoriesFuture,
                 builder: (context, snapshot) {
+                  final List<String> defaultCategory = ["Emotions", "Work"];
                   if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Center(child: CircularProgressIndicator());
-                  } else if (snapshot.hasError) {
+                    return ListView.builder(
+                      itemCount: defaultCategory.length,
+                      itemBuilder: (context, index) {
+                        final categoryName = defaultCategory[index];
+
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 15),
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: context.colors.onPrimary,
+                            borderRadius: BorderRadius.circular(8.r),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                categoryName,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 20.sp,
+                                  color: context.colors.scrim,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              Divider(thickness: 1,color: context.colors.dividerLight,),
+                              const SizedBox(height: 8),
+
+                              Shimmer.fromColors(
+                                baseColor: context.colors.grey300!,
+                                highlightColor: context.colors.grey100!,
+                                child: GridView.builder(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemCount: 8,
+                                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 4,
+                                    crossAxisSpacing: 8,
+                                    mainAxisSpacing: 8,
+                                  ),
+                                  itemBuilder: (context, index) {
+                                    return Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          width: 48,
+                                          height: 48,
+                                          decoration: BoxDecoration(
+                                            color: context.colors.onPrimary,
+                                            shape: BoxShape.circle,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Container(
+                                          width: 30,
+                                          height: 10,
+                                          color: context.colors.onPrimary,
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    );
+                  }
+                  else if (snapshot.hasError) {
                     return Center(child: Text("Error: ${snapshot.error}"));
                   } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
                     return const Center(child: Text("No Data"));
@@ -120,7 +192,8 @@ class _DailyActivityState extends State<DailyActivity> {
                                 ),
                               ],
                             ),
-                        
+
+                            if(isExpanded)
                             Divider(
                               thickness: 1,
                               color: context.colors.dividerLight,
