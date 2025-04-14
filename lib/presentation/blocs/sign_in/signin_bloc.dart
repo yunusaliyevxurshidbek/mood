@@ -13,9 +13,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     on<FacebookSignUpRequested>(_onFacebookSignUp);
 
 
-  }
-
-  Future<void> _onSignInRequested(
+  }Future<void> _onSignInRequested(
       SignInRequested event, Emitter<SignInState> emit) async {
     emit(SignInLoading());
     try {

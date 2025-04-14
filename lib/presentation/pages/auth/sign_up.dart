@@ -6,7 +6,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
-import 'package:mood_tracker/core/services/log_service.dart';
 import 'package:mood_tracker/data/repositories/auth_repository_impl.dart';
 import 'package:mood_tracker/presentation/blocs/sign_up/signup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_up/signup_event.dart';
@@ -40,20 +39,7 @@ class SignUp extends StatelessWidget {
             );
           }
           if (state.isSuccess) {
-            final user = FirebaseAuth.instance.currentUser;
-
-            if (user != null) {
-              final doc = await FirebaseFirestore.instance
-                  .collection('users')
-                  .doc(user.uid)
-                  .get();
-
-              final data = doc.data();
-
-              if (data == null || data['name'] == null) {
-                context.go("/setup");
-              }
-            }
+            context.push("/setup");
           }
         },
         builder: (context,state){

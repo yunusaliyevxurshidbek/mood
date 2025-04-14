@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mood_tracker/presentation/blocs/auth/auth_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/daily_activity/daily_activity_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/setup/setup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_in/signin_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/splash/splash_bloc.dart';
