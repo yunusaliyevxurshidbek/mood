@@ -46,7 +46,7 @@ android {
         applicationId "com.mood.mood_tracker"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
-        minSdkVersion 23//flutter.minSdkVersion
+        minSdkVersion 24 //flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion  //! 33 for facebook auth
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName

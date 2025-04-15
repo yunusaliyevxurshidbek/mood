@@ -14,11 +14,15 @@ dependencies:
   firebase_core: ^3.3.0
   firebase_auth: ^5.1.4
   cloud_firestore: ^5.2.1
+  firebase_storage: ^12.4.5
 
   # Services:
   logger: ^2.5.0
   shimmer: ^3.0.0
   equatable: ^2.0.7
+  image_picker: ^1.1.2
+  formz: ^0.8.0
+
 
   # Authentication:
   google_sign_in: ^6.2.1
@@ -58,6 +62,12 @@ dependencies:
 
   # audio:
   audioplayers: ^6.2.0
+
+
+  # microphone:
+  flutter_sound: ^9.28.0
+  permission_handler: ^12.0.0+1
+
 
 
 

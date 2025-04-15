@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/blocs/daily_activity/daily_activity_bloc.dart';
@@ -95,6 +96,7 @@ class DailyActivity extends StatelessWidget {
                     return GestureDetector(
                       onTap: () {
                         context.read<DailyActivityBloc>().add(const SaveSelectedEmojis());
+                        context.push("/addmoredetails");
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
