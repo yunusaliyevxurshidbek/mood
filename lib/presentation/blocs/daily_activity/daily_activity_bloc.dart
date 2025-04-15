@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:intl/intl.dart';
+import 'package:mood_tracker/core/services/log_service.dart';
 import 'package:mood_tracker/data/repositories/daily_activity_emojis.dart';
 import '../../../data/models/daily_activity_category_model.dart';
 import 'daily_activity_event.dart';
@@ -58,22 +60,22 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
       ToggleEmojiSelection event,
       Emitter<DailyActivityState> emit,
       ) {
-    final key = "${event.categoryName}-${event.emojiText}";
-    if (_selectedEmojis.contains(key)) {
-      _selectedEmojis.remove(key);
-    } else {
-      _selectedEmojis.add(key);
-    }
-
     if (state is DailyActivityLoaded) {
       final currentState = state as DailyActivityLoaded;
+      final newSelectedEmojis = Set<String>.from(currentState.selectedEmojis);
+
+      final key = "${event.categoryName}-${event.emojiText}";
+      if (newSelectedEmojis.contains(key)) {
+        newSelectedEmojis.remove(key);
+      } else {
+        newSelectedEmojis.add(key);
+      }
 
       emit(currentState.copyWith(
-        selectedEmojis: Set.from(_selectedEmojis),
-        expandedStates: currentState.expandedStates,
+        selectedEmojis: newSelectedEmojis,
       ));
     }
-      }
+  }
 
 
   Future<void> _onSaveSelectedEmojis(
@@ -108,39 +110,62 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
       ) async {
     try {
       User? user = FirebaseAuth.instance.currentUser;
-      if (user == null) throw Exception("User did not login!");
+      if (user == null) throw Exception("User not logged in!");
 
       final dailyActivityRef = FirebaseFirestore.instance
           .collection('users')
           .doc(user.uid)
           .collection('daily_activity');
 
-      final currentDateString = '${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}';
+      final currentDateString = DateFormat('yyyy-MM-dd').format(DateTime.now());
 
-      final selectedEmojiDetails = selectedEmojis.map((emojiKey) {
-        final parts = emojiKey.split('-');
-        if (parts.length < 2) throw Exception("Invalid emoji key format");
+      final selectedEmojiDetails = <Map<String, dynamic>>[];
 
-        final categoryName = parts[0];
-        final emojiText = emojiKey.substring(categoryName.length + 1);
+      for (final emojiKey in selectedEmojis) {
+        try {
+          final parts = emojiKey.split('-');
+          if (parts.length < 2) {
+            LogService.w("Invalid emoji key format: $emojiKey");
+            continue;
+          }
 
-        final category = categories.firstWhere((c) => c.categoryName == categoryName);
-        final emoji = category.emojis.firstWhere((e) => e.text == emojiText);
+          final categoryName = parts[0];
+          final emojiText = emojiKey.substring(categoryName.length + 1);
 
-        return {
-          'emoji_text': emoji.text,
-          'emoji_icon': emoji.icon,
-          'category_name': category.categoryName,
-          'date': currentDateString,
-        };
-      }).toList();
+          final category = categories.firstWhere(
+                  (c) => c.categoryName.toLowerCase() == categoryName.toLowerCase(),
+              orElse: () => throw Exception("Category not found: $categoryName")
+          );
+
+          final emoji = category.emojis.firstWhere(
+                  (e) => e.text.toLowerCase() == emojiText.toLowerCase(),
+              orElse: () => throw Exception("Emoji not found: $emojiText in $categoryName")
+          );
+
+          selectedEmojiDetails.add({
+            'emoji_text': emoji.text,
+            'emoji_icon': emoji.icon,
+            'category_name': category.categoryName,
+            'date': currentDateString,
+          });
+        } catch (e) {
+          LogService.w("Error processing emoji $emojiKey: $e");
+          rethrow;
+        }
+      }
+
+      if (selectedEmojiDetails.isEmpty) {
+        throw Exception("No valid emojis to save");
+      }
 
       await dailyActivityRef.doc(currentDateString).set({
         'emojis': selectedEmojiDetails,
         'date': currentDateString,
       }, SetOptions(merge: true));
+
+      LogService.w("Successfully saved ${selectedEmojiDetails.length} emojis");
     } catch (e) {
-      print("Firebase saqlashda xatolik: $e");
+      LogService.w("Firebase save error: $e");
       rethrow;
     }
   }

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/core/services/log_service.dart';
 import '../../../blocs/daily_activity/daily_activity_bloc.dart';
 import '../../../blocs/daily_activity/daily_activity_event.dart';
 import '../../../blocs/daily_activity/daily_activity_state.dart';
@@ -77,15 +78,22 @@ Widget buildCategoriesList(DailyActivityLoaded state, BuildContext context) {
               itemCount: category.emojis.length,
               itemBuilder: (context, index) {
                 final emoji = category.emojis[index];
-                final isSelected = state.selectedEmojis
-                    .contains('${category.categoryName}-${emoji.text}');
+                final key = '${category.categoryName.toLowerCase()}-${emoji.text}';
+                final isSelected = state.selectedEmojis.contains(key);
+
+
 
                 return InkWell(
                   borderRadius: BorderRadius.circular(100),
                   onTap: () {
+                    LogService.i("Tapping emoji: $key");
+
                     context.read<DailyActivityBloc>().add(
-                        ToggleEmojiSelection(
-                            category.categoryName, emoji.text));
+                      ToggleEmojiSelection(
+                          category.categoryName.toLowerCase(),
+                          emoji.text
+                      ),
+                    );
                   },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
