@@ -49,10 +49,10 @@ class MainApp extends StatelessWidget {
         BlocProvider(create: (_) => SplashBloc()),
         BlocProvider(create: (_) => SignInBloc(authRepository: AuthRepositoryImpl())),
         BlocProvider(create: (_) => SetupBloc()),
-        BlocProvider(create: (_) =>
-            AddMoreDetailsBloc(),
-          child: const AddMoreDetails(),
-        )
+        // BlocProvider(create: (_) =>
+        //     AddMoreDetailsBloc(),
+        //   child: const AddMoreDetails(),
+        // )
       ],
       child: ScreenUtilInit(
         designSize: const Size(430, 932),
