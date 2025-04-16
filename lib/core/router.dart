@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:mood_tracker/presentation/pages/home/home.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/add_more_details.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/daily_activity.dart';
 import '../presentation/pages/account_security/account_security.dart';
@@ -28,8 +29,13 @@ import '../presentation/pages/subscription/subscription.dart';
 
 
 final router = GoRouter(
-  initialLocation: "/addmoredetails",
+  initialLocation: "/loader",
   routes: [
+    GoRoute(
+      name: "home",
+      path: "/home",
+      builder: (context,state) => const Home(),
+    ),
     GoRoute(
       name: 'main',
       path: '/',
@@ -153,7 +159,7 @@ final router = GoRouter(
     GoRoute(
       name: "addmoredetails",
       path: "/addmoredetails",
-      builder: (context,state) => const AddMoreDetails(),
+      builder: (context,state) => const AddMoreDetailsPage(),
     ),
     GoRoute(
       name: "daily_activity",
