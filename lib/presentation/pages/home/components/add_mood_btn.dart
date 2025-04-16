@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/daily_activity.dart';
 import '../../../../core/constants/light_mode.dart';
+import '../../select_date/select_date_bottom_sheet.dart';
 import '../../splash/components/clip_shadow.dart';
 import 'add_mood_dialog_shape.dart';
 
@@ -71,32 +72,46 @@ class _AddMoodButtonState extends State<AddMoodButton> {
                               style: GoogleFonts.urbanist(
                                   fontSize: 14.sp,
                                   color: Colors.black,
-                                  fontWeight: FontWeight.w500),
+                                  fontWeight: FontWeight.w500
+                              ),
                             ),
                           )
                         ],
                       ),
                     ),
                     const Divider(),
-                    Row(
-                      children: <Widget>[
-                        SvgPicture.asset(
-                          "assets/icons/calendar.svg",
-                          width: 24,
-                          colorFilter: const ColorFilter.mode(
-                              Colors.black, BlendMode.srcIn),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 10),
-                          child: Text(
-                            "Select Date",
-                            style: GoogleFonts.urbanist(
-                                fontSize: 14.sp,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w500),
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          isMenuOpen = false;
+                        });
+                        showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.vertical(top: Radius.circular(16)),),
+                          builder: (BuildContext context) => SelectDateBottomSheet());
+                      },
+                      child: Row(
+                        children: <Widget>[
+                          SvgPicture.asset(
+                            "assets/icons/calendar.svg",
+                            width: 24,
+                            colorFilter: const ColorFilter.mode(
+                                Colors.black, BlendMode.srcIn),
                           ),
-                        )
-                      ],
+                          Padding(
+                            padding: const EdgeInsets.only(left: 10),
+                            child: Text(
+                              "Select Date",
+                              style: GoogleFonts.urbanist(
+                                  fontSize: 14.sp,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w500),
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   ],
                 ),
