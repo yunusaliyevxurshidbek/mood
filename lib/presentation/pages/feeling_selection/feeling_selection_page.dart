@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 
+import 'bmi_chart/gauges_chart.dart';
+
 class FeelingSelectionPage extends StatefulWidget {
   const FeelingSelectionPage({super.key});
 
@@ -53,6 +55,9 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
                   color: context.colors.scrim,
                   fontSize: 25.sp,
                 ),),
+
+                // chart:
+                 BMIScreen(),
 
 
               ],
