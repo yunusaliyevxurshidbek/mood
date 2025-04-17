@@ -50,11 +50,9 @@ class _SignInState extends State<SignIn> {
             showDialog(
               context: context,
               barrierDismissible: false,
-              builder: (context) => Center(child: CircularProgressIndicator()),
+              builder: (context) => const Center(child: CircularProgressIndicator()),
             );
           } else if (state is SignInSuccess) {
-            Navigator.pop(context);
-
             final user = FirebaseAuth.instance.currentUser;
 
             if (user != null) {
@@ -65,14 +63,14 @@ class _SignInState extends State<SignIn> {
 
               final userData = userDoc.data();
 
-              if (userData == null || (userData['name'] as String?)!.isEmpty ?? true) {
+              if (userData == null || (userData['name'] == null)) {
                 context.go('/setup');
               } else {
                 context.go('/');
               }
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text("Check your details!")),
+                const SnackBar(content: Text("Check your details!")),
               );
             }
           } else if (state is SignInFailure) {
@@ -207,7 +205,7 @@ class _SignInState extends State<SignIn> {
                     width: 80,
                     bgColor: Colors.transparent,
                     onClick: () {
-                      context.read<SignInBloc>().add(GoogleSignUpRequested());
+                      context.read<SignInBloc>().add(const GoogleSignUpRequested());
 
                     },
                     icon: "assets/images/google.png",
@@ -228,7 +226,7 @@ class _SignInState extends State<SignIn> {
                     width: 80,
                     bgColor: Colors.transparent,
                     onClick: () {
-                      context.read<SignInBloc>().add(FacebookSignUpRequested());
+                      context.read<SignInBloc>().add(const FacebookSignUpRequested());
 
                     },
                     icon: "assets/images/facebook.png",

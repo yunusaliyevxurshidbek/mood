@@ -101,29 +101,28 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
     }
   }
 
+
   bool _isCurrentStepValid(int step) {
-    return true;
+    switch (step) {
+      case 0:
+        return state.name.trim().isNotEmpty;
+      case 1:
+        return state.gender.trim().isNotEmpty;
+      case 2:
+        return state.age > 0;
+      case 3:
+        return state.emojiThemeId != null && state.emojiThemeId!.trim().isNotEmpty;
+      case 4:
+        return state.colorPaletteId != null && state.colorPaletteId!.trim().isNotEmpty;
+      case 5:
+        return state.recordTypeId != null && state.recordTypeId!.trim().isNotEmpty;
+      case 6:
+        return state.reminderHour != null && state.reminderHour! >= 0;
+      case 7:
+        return state.socialId != null && state.socialId!.trim().isNotEmpty;
+      default:
+        return true;
+    }
   }
 
-
-// bool _isCurrentStepValid(int step) {
-  //   switch (step) {
-  //     case 0:
-  //       return state.name.isNotEmpty;
-  //     case 1: // BirthdayStep
-  //       return state.age >= 0;
-  //     case 2: // WeightStep
-  //       return state.gender.isEmpty;
-  //     case 3: // HeightStep
-  //       return state.reminderHour! >= 0;
-  //     case 4: // PeriodStep
-  //       return state.reminderMinute! >= 0;
-  //     case 5: // CycleStep
-  //       return state.gender.isEmpty;
-  //     case 6: // LastStep
-  //       return state.emojiThemeId!.isEmpty;     //! fake
-  //     default:
-  //       return true;
-  //   }
-  // }
 }

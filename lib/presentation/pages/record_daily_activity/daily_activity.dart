@@ -25,7 +25,7 @@ class DailyActivity extends StatelessWidget {
           backgroundColor: context.colors.onSecondary,
           surfaceTintColor: context.colors.onSecondary,
           leading: GestureDetector(
-            onTap: () => Navigator.pop(context),
+            onTap: () => context.pop(context),
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: SvgPicture.asset(
