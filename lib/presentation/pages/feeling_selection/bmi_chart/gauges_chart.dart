@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -11,12 +12,27 @@ class BMIScreen extends StatefulWidget {
 }
 
 class _BMIScreenState extends State<BMIScreen> {
-  final List<String> svgPaths = [
-    'assets/pack/1_1.svg',
-    'assets/pack/1_2.svg',
-    'assets/pack/1_3.svg',
-    'assets/pack/1_4.svg',
-    'assets/pack/1_5.svg',
+  final List<Map<String, String>> svgEmojis = [
+    {
+      'svgPath': 'assets/pack/1_1.svg',
+      'emojiText': 'Bad',
+    },
+    {
+      'svgPath': 'assets/pack/1_2.svg',
+      'emojiText': 'Not Good',
+    },
+    {
+      'svgPath': 'assets/pack/1_3.svg',
+      'emojiText': 'Okay',
+    },
+    {
+      'svgPath': 'assets/pack/1_4.svg',
+      'emojiText': 'Good',
+    },
+    {
+      'svgPath': 'assets/pack/1_5.svg',
+      'emojiText': 'Great',
+    },
   ];
 
   double _currentValue = 22;
@@ -31,7 +47,9 @@ class _BMIScreenState extends State<BMIScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final selectedSvg = svgPaths[_getSvgIndex(_currentValue)];
+    final selectedIndex = _getSvgIndex(_currentValue);
+    final selectedSvg = svgEmojis[selectedIndex]['svgPath']!;
+    final selectedText = svgEmojis[selectedIndex]['emojiText']!;
 
     return Container(
       alignment: Alignment.topCenter,
@@ -42,12 +60,25 @@ class _BMIScreenState extends State<BMIScreen> {
       ),
       child: Column(
         children: [
-          // Dynamic main_icon:
+          // main_icon:
           SvgPicture.asset(
             selectedSvg,
             height: 130,
             width: 130,
           ),
+
+          const SizedBox(height: 20,),
+
+          // main_text:
+          Text(
+            selectedText,
+            style: GoogleFonts.urbanist(
+              fontWeight: FontWeight.w700,
+              color: context.colors.scrim,
+              fontSize: 25.sp,
+            ),
+          ),
+
           SizedBox(
             width: 0.6.sw,
             child: SfRadialGauge(
@@ -65,36 +96,36 @@ class _BMIScreenState extends State<BMIScreen> {
                       startValue: 10,
                       endValue: 16,
                       color: const Color(0xFFF54336),
-                      startWidth: 40,
-                      endWidth: 40,
+                      startWidth: 45,
+                      endWidth: 45,
                     ),
                     GaugeRange(
                       startValue: 16,
                       endValue: 22,
                       color: const Color(0xFFFF981F),
-                      startWidth: 40,
-                      endWidth: 40,
+                      startWidth: 45,
+                      endWidth: 45,
                     ),
                     GaugeRange(
                       startValue: 22,
                       endValue: 28,
                       color: const Color(0xFFFFC02D),
-                      startWidth: 40,
-                      endWidth: 40,
+                      startWidth: 45,
+                      endWidth: 45,
                     ),
                     GaugeRange(
                       startValue: 28,
                       endValue: 34,
                       color: const Color(0xFF8BC255),
-                      startWidth: 40,
-                      endWidth: 40,
+                      startWidth: 45,
+                      endWidth: 45,
                     ),
                     GaugeRange(
                       startValue: 34,
                       endValue: 40,
                       color: const Color(0xFF4AAF57),
-                      startWidth: 40,
-                      endWidth: 40,
+                      startWidth: 45,
+                      endWidth: 45,
                     ),
                   ],
                   pointers: <GaugePointer>[
@@ -117,11 +148,11 @@ class _BMIScreenState extends State<BMIScreen> {
                     ),
                   ],
                   annotations: <GaugeAnnotation>[
-                    _buildAnnotation(svgPaths[0], -160, context),
-                    _buildAnnotation(svgPaths[1], -127, context),
-                    _buildAnnotation(svgPaths[2], -90, context),
-                    _buildAnnotation(svgPaths[3], -52, context),
-                    _buildAnnotation(svgPaths[4], -20, context),
+                    _buildAnnotation(svgEmojis[0]['svgPath']!, -160, context),
+                    _buildAnnotation(svgEmojis[1]['svgPath']!, -127, context),
+                    _buildAnnotation(svgEmojis[2]['svgPath']!, -90, context),
+                    _buildAnnotation(svgEmojis[3]['svgPath']!, -52, context),
+                    _buildAnnotation(svgEmojis[4]['svgPath']!, -20, context),
                   ],
                 ),
               ],
@@ -135,7 +166,7 @@ class _BMIScreenState extends State<BMIScreen> {
   GaugeAnnotation _buildAnnotation(String path, double angle, BuildContext context) {
     return GaugeAnnotation(
       angle: angle,
-      positionFactor: 0.85,
+      positionFactor: 0.82,
       widget: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(100),
