@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:mood_tracker/presentation/pages/feeling_selection/feeling_selection_page.dart';
 import 'package:mood_tracker/presentation/pages/home/home.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/add_more_details.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/daily_activity.dart';
@@ -31,6 +32,11 @@ import '../presentation/pages/subscription/subscription.dart';
 final router = GoRouter(
   initialLocation: "/loader",
   routes: [
+    GoRoute(
+      name: "feeling_selection_page",
+      path: "/feeling_selection_page",
+      builder: (context,state) => const FeelingSelectionPage(),
+    ),
     GoRoute(
       name: "home",
       path: "/home",

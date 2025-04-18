@@ -56,7 +56,7 @@ class _AddMoodButtonState extends State<AddMoodButton> {
                         });
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => DailyActivity()),
+                          MaterialPageRoute(builder: (context) => const DailyActivity()),
                         );
                       },
                       child: Row(

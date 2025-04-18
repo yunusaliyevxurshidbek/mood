@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
-import 'package:mood_tracker/presentation/pages/feeling_selection/feeling_selection_page.dart';
+
+import '../../../core/services/select_day_format_date.dart';
 
 class SelectDateBottomSheet extends StatefulWidget {
   @override
@@ -153,11 +155,15 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(100),
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => FeelingSelectionPage()),
-                    );
+                    final formattedDate = formatDate(_selectedDate);
+                    const thatText = "that";
+
+                    context.go("/feeling_selection_page", extra: {
+                      'selectedDate': formattedDate,
+                      'tag': thatText,
+                    });
                   },
+
                   child: Container(
                     alignment: Alignment.center,
                     padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 15),

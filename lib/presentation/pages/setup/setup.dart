@@ -13,7 +13,6 @@ import 'package:mood_tracker/presentation/pages/setup/color_palette.dart';
 import 'package:mood_tracker/presentation/pages/setup/record_type.dart';
 import 'package:mood_tracker/presentation/pages/setup/reminder_time.dart';
 import 'package:mood_tracker/presentation/pages/setup/hear_about.dart';
-import '../../../core/constants/light_mode.dart';
 import '../../../data/repositories/save_to_firebase.dart';
 import '../../blocs/setup/setup_bloc.dart';
 import '../../blocs/setup/setup_event.dart';

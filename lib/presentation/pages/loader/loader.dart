@@ -42,9 +42,9 @@ class Loader extends StatelessWidget {
                     .doc(userId)
                     .get();
 
-                final name = userDoc.data()?['name'] ?? "";
+                final name = userDoc.data()?['name'];
 
-                if (name.isEmpty) {
+                if (name == null) {
                   context.go("/setup");
                 } else {
                   context.go("/");
