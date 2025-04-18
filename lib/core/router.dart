@@ -1,4 +1,7 @@
 import 'package:go_router/go_router.dart';
+import 'package:mood_tracker/presentation/pages/auth/otp_verification.dart';
+import 'package:mood_tracker/presentation/pages/auth/secure.dart';
+import 'package:mood_tracker/presentation/pages/auth/success_auth.dart';
 import 'package:mood_tracker/presentation/pages/feeling_selection/feeling_selection_page.dart';
 import 'package:mood_tracker/presentation/pages/home/home.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/add_more_details.dart';
@@ -171,6 +174,21 @@ final router = GoRouter(
       name: "daily_activity",
       path: "/daily_activity",
       builder: (context,state) => const DailyActivity(),
+    ),
+    GoRoute(
+      name: "otp_vertification",
+      path: "/otp_vertification",
+      builder: (context,state) => const OtpVerification(),
+    ),
+    GoRoute(
+      name: "secure",
+      path: "/secure",
+      builder: (context,state) => const Secure(),
+    ),
+    GoRoute(
+      name: "success_auth",
+      path: "/success_auth",
+      builder: (context,state) => const SuccessAuth(),
     ),
   ],
 );

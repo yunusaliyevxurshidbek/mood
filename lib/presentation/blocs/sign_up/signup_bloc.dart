@@ -32,7 +32,6 @@ class SignUpBloc extends Bloc<SignUpEvent,SignUpState> {
       SignUpSubmitted event,
       Emitter<SignUpState> emit,
       ) async {
-
     if (state.email.isEmpty || state.password.isEmpty) {
       emit(state.copyWith(errorMessage: 'Please, fill all fields!'));
       return;
@@ -43,7 +42,10 @@ class SignUpBloc extends Bloc<SignUpEvent,SignUpState> {
       return;
     }
 
-    emit(state.copyWith(isLoading: true, errorMessage: null));
+    emit(state.copyWith(
+      isLoading: true,
+      errorMessage: null,
+    ));
 
     try {
       await authRepository.signUp(
@@ -59,27 +61,33 @@ class SignUpBloc extends Bloc<SignUpEvent,SignUpState> {
     }
   }
 
+  Future<void> _onGoogleSignUp(
+      GoogleSignUpRequested event,
+      Emitter<SignUpState> emit,
+      ) async {
+    if (!state.termsAccepted) {
+      emit(state.copyWith(errorMessage: 'Please accept terms and conditions!'));
+      return;
+    }
 
-
-  //! Google:
-  Future<void> _onGoogleSignUp(GoogleSignUpRequested event, Emitter<SignUpState> emit,)
-  async {
-
-    emit(state.copyWith(isLoading: true, errorMessage: null));
+    emit(state.copyWith(
+      isLoading: true,
+      errorMessage: null,
+      isSuccess: false,
+    ));
 
     try {
       await authRepository.signInWithGoogle();
-      emit(state.copyWith(isLoading: false));
+      emit(state.copyWith(isLoading: false, isSuccess: true));
     } catch (error) {
       emit(state.copyWith(
         isLoading: false,
         errorMessage: error.toString(),
+        isSuccess: false,
       ));
     }
   }
 
-
-  //! Facebook:
   Future<void> _onFacebookSignUp(
       FacebookSignUpRequested event,
       Emitter<SignUpState> emit
@@ -89,20 +97,21 @@ class SignUpBloc extends Bloc<SignUpEvent,SignUpState> {
       return;
     }
 
-    emit(state.copyWith(isLoading: true, errorMessage: null));
+    emit(state.copyWith(
+      isLoading: true,
+      errorMessage: null,
+      isSuccess: false,
+    ));
 
     try {
-      await authRepository.signUp(
-        email: state.email,
-        password: state.password,
-      );
-      emit(state.copyWith(isLoading: false));
+      await authRepository.signInWithFacebook(); // Make sure this exists in your repository
+      emit(state.copyWith(isLoading: false, isSuccess: true));
     } catch (error) {
       emit(state.copyWith(
         isLoading: false,
         errorMessage: error.toString(),
+        isSuccess: false,
       ));
     }
   }
-
 }

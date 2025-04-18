@@ -5,8 +5,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mood_tracker/presentation/blocs/add_more_details/more_details_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/auth/auth_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/daily_activity/daily_activity_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/forgot_password/forgot_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/setup/setup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_in/signin_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/sign_up/signup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/splash/splash_bloc.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/add_more_details.dart';
 import 'package:provider/provider.dart';
@@ -48,11 +50,10 @@ class MainApp extends StatelessWidget {
         BlocProvider(create: (context) => AuthBloc(authRepository)),
         BlocProvider(create: (_) => SplashBloc()),
         BlocProvider(create: (_) => SignInBloc(authRepository: AuthRepositoryImpl())),
+        BlocProvider(create: (_) => SignUpBloc(authRepository: AuthRepositoryImpl())),
         BlocProvider(create: (_) => SetupBloc()),
-        // BlocProvider(create: (_) =>
-        //     AddMoreDetailsBloc(),
-        //   child: const AddMoreDetails(),
-        // )
+        BlocProvider(create: (_) => ForgotPasswordBloc(authRepository: AuthRepositoryImpl())),
+
       ],
       child: ScreenUtilInit(
         designSize: const Size(430, 932),
@@ -62,7 +63,8 @@ class MainApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
-            themeMode: themeManager.materialThemeMode,
+            // themeMode: themeManager.materialThemeMode,
+            themeMode: ThemeMode.light,
           );
         },
       ),

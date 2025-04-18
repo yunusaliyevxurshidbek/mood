@@ -1,10 +1,10 @@
-
-class SignInState  {
+class SignInState {
   final String email;
   final String password;
   final bool isLoading;
   final bool termsAccepted;
   final String? errorMessage;
+  final String? successMessage;
 
   const SignInState({
     this.email = '',
@@ -12,6 +12,7 @@ class SignInState  {
     this.isLoading = false,
     this.termsAccepted = false,
     this.errorMessage,
+    this.successMessage,
   });
 
   SignInState copyWith({
@@ -20,6 +21,7 @@ class SignInState  {
     bool? isLoading,
     bool? termsAccepted,
     String? errorMessage,
+    String? successMessage,
   }) {
     return SignInState(
       email: email ?? this.email,
@@ -27,6 +29,7 @@ class SignInState  {
       isLoading: isLoading ?? this.isLoading,
       termsAccepted: termsAccepted ?? this.termsAccepted,
       errorMessage: errorMessage ?? this.errorMessage,
+      successMessage: successMessage ?? this.successMessage,
     );
   }
 
@@ -37,8 +40,10 @@ class SignInState  {
     isLoading,
     termsAccepted,
     errorMessage,
+    successMessage,
   ];
 }
+
 
 class SignInInitial extends SignInState {
   const SignInInitial();
@@ -49,8 +54,10 @@ class SignInLoading extends SignInState {
 }
 
 class SignInSuccess extends SignInState {
-  const SignInSuccess();
+  const SignInSuccess({String? successMessage})
+      : super(successMessage: successMessage ?? "Sign in successful!");
 }
+
 
 class SignInFailure extends SignInState {
   final String errorMessage;

@@ -12,8 +12,10 @@ class Authenticated extends AuthState {
 
   Authenticated(this.user);
 }
-class AuthSuccess extends AuthState {}
-
+class AuthSuccess extends AuthState {
+  final String successMessage;
+  AuthSuccess(this.successMessage);
+}
 
 class UnAuthenticated extends AuthState {}
 

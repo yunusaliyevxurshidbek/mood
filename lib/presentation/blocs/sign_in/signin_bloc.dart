@@ -38,14 +38,12 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   }
 
   //! Google:
-  Future<void> _onGoogleSignUp(GoogleSignUpRequested event, Emitter<SignInState> emit,)
-  async {
-
+  Future<void> _onGoogleSignUp(GoogleSignUpRequested event, Emitter<SignInState> emit) async {
     emit(state.copyWith(isLoading: true, errorMessage: null));
 
     try {
       await authRepository.signInWithGoogle();
-      emit(state.copyWith(isLoading: false));
+      emit(SignInSuccess(successMessage: "Google login successful!"));
     } catch (error) {
       emit(state.copyWith(
         isLoading: false,
@@ -55,10 +53,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   }
 
   //! Facebook:
-  Future<void> _onFacebookSignUp(
-      FacebookSignUpRequested event,
-      Emitter<SignInState> emit
-      ) async {
+  Future<void> _onFacebookSignUp(FacebookSignUpRequested event, Emitter<SignInState> emit) async {
     if (!state.termsAccepted) {
       emit(state.copyWith(errorMessage: 'Please accept terms and conditions!'));
       return;
@@ -71,7 +66,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
         email: state.email,
         password: state.password,
       );
-      emit(state.copyWith(isLoading: false));
+      emit(SignInSuccess(successMessage: "Facebook login successful!"));
     } catch (error) {
       emit(state.copyWith(
         isLoading: false,

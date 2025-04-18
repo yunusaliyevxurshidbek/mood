@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/constants/light_mode.dart';
+import '../../../core/services/log_service.dart';
 import '../../blocs/sign_in/signin_bloc.dart';
 import '../../blocs/sign_in/signin_event.dart';
 import '../../blocs/sign_in/signin_state.dart';
@@ -53,26 +54,10 @@ class _SignInState extends State<SignIn> {
               builder: (context) => const Center(child: CircularProgressIndicator()),
             );
           } else if (state is SignInSuccess) {
-            final user = FirebaseAuth.instance.currentUser;
-
-            if (user != null) {
-              final userDoc = await FirebaseFirestore.instance
-                  .collection('users')
-                  .doc(user.uid)
-                  .get();
-
-              final userData = userDoc.data();
-
-              if (userData == null || (userData['name'] == null)) {
-                context.go('/setup');
-              } else {
-                context.go('/');
-              }
-            } else {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("Check your details!")),
-              );
-            }
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.successMessage ?? "Login Successful!")),
+            );
+            context.go("/setup");
           } else if (state is SignInFailure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.errorMessage)),
@@ -163,7 +148,7 @@ class _SignInState extends State<SignIn> {
                       color: Colors.transparent,
                       child: InkWell(
                         onTap: () {
-                          context.go("/forgot");
+                          context.push("/forgot");
                         },
                         child: Text(
                           "Forgot Password?",

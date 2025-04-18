@@ -3,8 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mood_tracker/core/constants/app_colors.dart';
 import '../../../core/constants/light_mode.dart';
-import '../../../data/helpers/firebase_auth.dart';
+import '../../../core/services/logout.dart';
 import '../../../data/repositories/check_user_login.dart';
 import '../../blocs/auth/auth_bloc.dart';
 import '../../blocs/auth/auth_event.dart';
@@ -33,9 +34,12 @@ class Auth extends StatelessWidget {
                   barrierDismissible: false,
                   builder: (_) => const Center(child: CircularProgressIndicator()),
                 );
-              } else if (state is Authenticated) {
+              } else if (state is AuthSuccess) {
                 Navigator.of(context).pop();
-                context.push("/");
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(state.successMessage)),
+                );
+                context.push("/setup");
               } else if (state is AuthFailure) {
                 Navigator.of(context).pop();
                 ScaffoldMessenger.of(context).showSnackBar(
