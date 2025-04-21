@@ -73,7 +73,7 @@ final router = GoRouter(
     GoRoute(
       name: 'forgot',
       path: '/forgot',
-      builder: (context, state) => const ForgetPassword(),
+      builder: (context, state) =>  ForgetPassword(),
     ),
     GoRoute(
       name: 'auth',
@@ -178,7 +178,10 @@ final router = GoRouter(
     GoRoute(
       name: "otp_vertification",
       path: "/otp_vertification",
-      builder: (context,state) => const OtpVerification(),
+      builder: (context, state) {
+        final email = state.extra as String;
+        return OtpVerification(email: email);
+      },
     ),
     GoRoute(
       name: "secure",

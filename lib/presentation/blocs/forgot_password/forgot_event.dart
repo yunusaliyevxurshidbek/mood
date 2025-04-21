@@ -7,29 +7,35 @@ abstract class ForgotPasswordEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class ForgotPasswordRequested extends ForgotPasswordEvent {
+class SendOtpEvent extends ForgotPasswordEvent {
   final String email;
-
-  const ForgotPasswordRequested(this.email);
+  const SendOtpEvent(this.email);
 
   @override
   List<Object> get props => [email];
 }
 
-class VerifyOtpRequested extends ForgotPasswordEvent {
+class VerifyOtpEvent extends ForgotPasswordEvent {
   final String email;
   final String otp;
-
-  const VerifyOtpRequested(this.email, this.otp);
+  const VerifyOtpEvent(this.email, this.otp);
 
   @override
   List<Object> get props => [email, otp];
 }
 
-class ResetPasswordRequested extends ForgotPasswordEvent {
+class ResetPasswordEvent extends ForgotPasswordEvent {
   final String email;
+  final String otp;
   final String newPassword;
+  final String confirmPassword;
+  const ResetPasswordEvent({
+    required this.email,
+    required this.otp,
+    required this.newPassword,
+    required this.confirmPassword,
+  });
 
-  ResetPasswordRequested({required this.email, required this.newPassword});
+  @override
+  List<Object> get props => [email, otp, newPassword, confirmPassword];
 }
-

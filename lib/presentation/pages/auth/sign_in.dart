@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/constants/light_mode.dart';
 import '../../../core/services/log_service.dart';
 import '../../blocs/sign_in/signin_bloc.dart';
@@ -30,6 +31,42 @@ class _SignInState extends State<SignIn> {
   bool isChecked = false;
   String email = "";
   String password = "";
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedCredentials();
+  }
+
+  Future<void> _loadSavedCredentials() async{
+    final prefs = await SharedPreferences.getInstance();
+    final savedEmail = prefs.getString("saved_email");
+    final savedPassword = prefs.getString("saved_password");
+    final rememberMe = prefs.getBool("remember_me") ?? false;
+
+    if(rememberMe && savedEmail != null && savedPassword != null) {
+      setState(() {
+        emailController.text = savedEmail;
+        passwordController.text = savedPassword;
+        isChecked = rememberMe;
+        email = savedEmail;
+        password = savedPassword;
+      });
+    }
+  }
+
+  Future<void> _saveCredentials() async{
+    final prefs = await SharedPreferences.getInstance();
+    if(isChecked) {
+      await prefs.setString("saved_email", email);
+      await prefs.setString("saved_password", password);
+      await prefs.setBool("remember_me", true);
+    } else {
+      await prefs.remove("saved_email");
+      await prefs.remove("saved_password");
+      await prefs.setBool("remember_me", false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -183,6 +220,8 @@ class _SignInState extends State<SignIn> {
               const SizedBox(
                 height: 15,
               ),
+
+              //! social_buttons:
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
@@ -225,7 +264,10 @@ class _SignInState extends State<SignIn> {
       bottomNavigationBar: Container(
         padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
         child: CustomButton(
-          onClick: () {
+          onClick: () async{
+            if(isChecked) {
+              await _saveCredentials();
+            }
             context.read<SignInBloc>().add(SignInRequested(
                 email: emailController.text,
                 password: passwordController.text));

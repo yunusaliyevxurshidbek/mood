@@ -1,3 +1,4 @@
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
@@ -11,94 +12,6 @@ class AuthRepositoryImpl implements AuthRepository {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final GoogleSignIn _googleSignIn = GoogleSignIn();
-
-
-
-  //! Forgot_Password:
-
-  @override
-  Future<void> sendOtp(String email) async {
-    try {
-      String otp = (1000 + (9999 - 1000) * (DateTime.now().millisecondsSinceEpoch % 1000) / 1000).toInt().toString();
-      await _firestore.collection('password_resets').doc(email).set({
-        'otp': otp,
-        'expiresAt': DateTime.now().add(Duration(minutes: 5)).toIso8601String(),
-      });
-
-      print("OTP code for $email: $otp");
-
-    } catch (e) {
-      throw Exception("Failed to send OTP: $e");
-    }
-  }
-
-  @override
-  Future<bool> verifyOtp(String email, String otp) async {
-    try {
-      DocumentSnapshot otpDoc = await _firestore.collection('password_resets').doc(email).get();
-
-      if (!otpDoc.exists) throw Exception("OTP not found");
-
-      Map<String, dynamic> data = otpDoc.data() as Map<String, dynamic>;
-      String savedOtp = data['otp'];
-      DateTime expiresAt = DateTime.parse(data['expiresAt']);
-
-      if (DateTime.now().isAfter(expiresAt)) {
-        throw Exception("OTP expired");
-      }
-
-      return savedOtp == otp;
-    } catch (e) {
-      throw Exception("Failed to verify OTP: $e");
-    }
-  }
-
-
-  @override
-  Future<void> resetPassword(String email, String newPassword) async {
-    try {
-      QuerySnapshot userSnapshot = await FirebaseFirestore.instance
-          .collection('users')
-          .where('email', isEqualTo: email)
-          .limit(1)
-          .get();
-
-      if (userSnapshot.docs.isEmpty) {
-        throw Exception("User with this email does not exist.");
-      }
-
-      String userId = userSnapshot.docs.first.id;
-
-      await FirebaseFirestore.instance.collection('users').doc(userId).update({
-        'password': newPassword,
-      });
-
-      LogService.i("Password updated successfully in Firestore.");
-
-      User? user = FirebaseAuth.instance.currentUser;
-
-      if (user == null) {
-        UserCredential credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
-          email: email,
-          password: newPassword,
-        );
-
-        user = credential.user;
-      }
-
-      if (user != null) {
-        await user.updatePassword(newPassword);
-        await FirebaseAuth.instance.signOut();
-        LogService.i("Password updated  in  Authentication.");
-      } else {
-        print("User not logged in.");
-      }
-    } catch (e) {
-      print("Failed to reset password: $e");
-    }
-  }
-
-
 
 
   @override
@@ -143,8 +56,6 @@ class AuthRepositoryImpl implements AuthRepository {
     }
   }
 
-
-
   Future<bool> signInUser(String email, String password) async {
     try {
       UserCredential userCredential = await _auth.signInWithEmailAndPassword(
@@ -157,24 +68,19 @@ class AuthRepositoryImpl implements AuthRepository {
         throw Exception("Authentication failed!");
       }
 
-      DocumentSnapshot userDoc = await _firestore.collection("users").doc(user.uid).get();
+      DocumentSnapshot userDoc =
+      await _firestore.collection("users").doc(user.uid).get();
 
       if (userDoc.exists) {
-        String savedEmail = userDoc["email"];
-        String savedPassword = userDoc["password"];
-
-        if (savedEmail == email && savedPassword == password) {
-          return true;
-        } else {
-          throw Exception("Please, check your details!");
-        }
+        return true;
       } else {
-        throw Exception("User not found in Firestore!");
+        throw Exception("Foydalanuvchi Firestore’da topilmadi!");
       }
     } catch (e) {
-      throw Exception("Error: ${e.toString()}");
+      throw Exception("Xatolik: ${e.toString()}");
     }
   }
+
 
   Future<void> checkUserData(BuildContext context) async {
     final user = FirebaseAuth.instance.currentUser;

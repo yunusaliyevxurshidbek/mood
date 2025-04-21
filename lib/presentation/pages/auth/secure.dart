@@ -14,8 +14,9 @@ import '../../widgets/password_input.dart';
 
 class Secure extends StatefulWidget {
   final String? email;
+  final String? otp;
 
-  const Secure({super.key, this.email});
+  const Secure({super.key, this.email, this.otp});
 
   @override
   State<Secure> createState() => _SecureState();
@@ -37,109 +38,106 @@ class _SecureState extends State<Secure> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 15),
-          child: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.pop(context),
+    return BlocListener<ForgotPasswordBloc,ForgotPasswordState>(
+      listener: (context, state) {
+        if (state is PasswordResetSuccess) {
+          context.go("/success_auth");
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("Password changed successfully!")),
+          );
+        } else if (state is ForgotPasswordError) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.message)),
+          );
+        }
+      },
+      child: Scaffold(
+        backgroundColor: context.colors.onPrimary,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          leading: Padding(
+            padding: const EdgeInsets.only(left: 15),
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () => context.pop(context),
+            ),
           ),
         ),
-      ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.only(left: 24.sp, right: 24.sp),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              "Secure Your Account 🔒",
-              style: GoogleFonts.urbanist(
-                  fontSize: 24.sp, fontWeight: FontWeight.w600),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Text(
-                "Enter a new password for your Lumio account below. Make sure it's secure and easy for you to remember.",
+        body: SingleChildScrollView(
+          padding: EdgeInsets.only(left: 24.sp, right: 24.sp),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                "Secure Your Account 🔒",
                 style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14.sp,
-                    color: Colors.black.withOpacity(0.5)),
+                    fontSize: 24.sp, fontWeight: FontWeight.w600),
               ),
-            ),
-            const SizedBox(
-              height: 15,
-            ),
-            PasswordInput(
-              text: "New Password",
-              controller: newPasswordController,
-              onChanged: (text) {},
-            ),
-            const SizedBox(
-              height: 15,
-            ),
-            PasswordInput(
-                text: "Confirm New Password",
-                controller: confirmPasswordController,
-                onChanged: (text) {}
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Text(
+                  "Enter a new password for your Lumio account below. Make sure it's secure and easy for you to remember.",
+                  style: GoogleFonts.urbanist(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 14.sp,
+                      color: Colors.black.withOpacity(0.5)),
+                ),
+              ),
+              const SizedBox(
+                height: 15,
+              ),
+              PasswordInput(
+                text: "New Password",
+                controller: newPasswordController,
+                onChanged: (text) {},
+              ),
+              const SizedBox(
+                height: 15,
+              ),
+              PasswordInput(
+                  text: "Confirm New Password",
+                  controller: confirmPasswordController,
+                  onChanged: (text) {}
+              ),
+            ],
+          ),
         ),
-      ),
-      bottomNavigationBar: BlocConsumer<ForgotPasswordBloc, ForgotPasswordState>(
-        listener: (context, state) {
-          if (state is ForgotPasswordSuccess) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text("Password updated successfully!")),
-            );
-            context.push("/success_auth");
-          } else if (state is ForgotPasswordFailure) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.errorMessage)),
-            );
-          }
-        },
-        builder: (context, state) {
-          return Container(
-            padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
-            child: GestureDetector(
-              onTap: () {
-                final newPassword = newPasswordController.text.trim();
-                final confirmPassword = confirmPasswordController.text.trim();
+        bottomNavigationBar: Container(
+          padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
+          child: BlocBuilder<ForgotPasswordBloc,ForgotPasswordState>(
+            builder: (context,state) {
+              return GestureDetector(
+                onTap: () {
+                  final newPassword = newPasswordController.text.trim();
+                  final confirmPassword = confirmPasswordController.text.trim();
 
-                if (newPassword.isEmpty || confirmPassword.isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text("Please fill all fields!")),
+                  if (newPassword != confirmPassword) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text("Passwords do not match!")),
+                    );
+                    return;
+                  }
+
+
+                  context.read<ForgotPasswordBloc>().add(
+                    ResetPasswordEvent(
+                      email: widget.email!,
+                      otp: widget.otp ?? '',
+                      newPassword: newPassword,
+                      confirmPassword: confirmPassword,
+                    ),
                   );
-                  return;
-                }
 
-                if (newPassword != confirmPassword) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text("Passwords do not match!")),
-                  );
-                  return;
-                }
-
-                context.read<ForgotPasswordBloc>().add(
-                  ResetPasswordRequested(
-                    email: widget.email.toString(),
-                    newPassword: newPassword,
-                  ),
-                );
-              },
-              child: CustomButton(
-                text: state is ForgotPasswordLoading ? "Saving..." : "Save New Password",
-                bgColor: context.colors.primary,
-                color: context.colors.onPrimary,
-
-              ),
-            ),
-          );
-
-        },
+                },
+                child: CustomButton(
+                  text: state is ForgotPasswordLoading ? "Saving..." : "Save New Password",
+                  bgColor: context.colors.primary,
+                  color: context.colors.onPrimary,
+                ),
+              );
+            }
+          ),
+        ),
       ),
     );
   }
