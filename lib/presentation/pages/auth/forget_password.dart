@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-
+import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/presentation/blocs/forgot_password/forgot_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/forgot_password/forgot_state.dart';
 import '../../../core/constants/light_mode.dart';
+import '../../blocs/forgot_password/forgot_event.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/email_input.dart';
 
@@ -15,6 +20,9 @@ class ForgetPassword extends StatefulWidget {
 }
 
 class _ForgetPasswordState extends State<ForgetPassword> {
+  final TextEditingController emailController = TextEditingController();
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,7 +33,8 @@ class _ForgetPasswordState extends State<ForgetPassword> {
           padding: const EdgeInsets.only(left: 15),
           child: IconButton(
             icon: const Icon(Icons.arrow_back),
-            onPressed: () => {},
+            onPressed: () => context.pop(context),
+
           ),
         ),
       ),
@@ -52,17 +61,43 @@ class _ForgetPasswordState extends State<ForgetPassword> {
             const SizedBox(
               height: 15,
             ),
-            EmailInput(title: "Your Registered Email", onChanged: (text) {}),
+            EmailInput(
+                controller: emailController,
+                title: "Your Registered Email",
+                onChanged: (text) {}
+            ),
           ],
         ),
       ),
-      bottomNavigationBar: Container(
-        padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
-        child: const CustomButton(
-          text: "Send OTP Code",
-          bgColor: LightMode.main,
-          color: Colors.white,
-        ),
+      bottomNavigationBar: BlocConsumer<ForgotPasswordBloc,ForgotPasswordState>(
+        listener: (context,state) {
+          if(state is ForgotPasswordOtpSent) {
+            context.push(
+                "/otp_vertification",
+                extra: emailController.text);
+          } else if(state is ForgotPasswordFailure){
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.errorMessage)),
+            );
+          }
+        },
+        builder: (context, state) {
+          return Container(
+            padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
+            child: GestureDetector(
+              onTap: () {
+                context.read<ForgotPasswordBloc>().add(
+                  ForgotPasswordRequested(emailController.text),
+                );
+              },
+              child: CustomButton(
+                text: state is ForgotPasswordLoading ? "Sending..." : "Send OTP Code",
+                bgColor: context.colors.primary,
+                color: context.colors.onPrimary,
+              ),
+            ),
+          );
+        },
       ),
     );
   }

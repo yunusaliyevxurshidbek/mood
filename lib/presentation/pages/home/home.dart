@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import '../../../core/services/logout.dart';
 import '../account/components/subscription_banner.dart';
 import 'components/add_mood_btn.dart';
 import 'components/mood_list_item.dart';
@@ -62,7 +64,16 @@ class _HomeState extends State<Home> {
                   padding: EdgeInsets.symmetric(vertical: 24),
                   child: MoodWidget(),
                 ),
-                MoodListItem()
+                MoodListItem(),
+                ElevatedButton(
+                    onPressed: () {
+                      logoutOnStartup();
+                      context.go("/auth");
+
+                    },
+                    child: const Text("Logout"),
+                )
+
               ],
             );
           }),

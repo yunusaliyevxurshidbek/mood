@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../data/repositories/check_user_login.dart';
@@ -7,9 +6,9 @@ import 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepositoryLogin authRepository;
-  late final StreamSubscription<User?> _authSubscription;
 
   AuthBloc(this.authRepository) : super(AuthInitial()) {
+    // Auth check
     on<AuthCheckRequested>((event, emit) async {
       final user = FirebaseAuth.instance.currentUser;
       if (user != null) {
@@ -33,6 +32,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         final user = FirebaseAuth.instance.currentUser;
         if (user != null) {
           emit(Authenticated(user));
+          emit(AuthSuccess("Google login successful!"));
         } else {
           emit(AuthFailure('Google sign-in rejected!'));
         }
@@ -49,6 +49,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         final user = FirebaseAuth.instance.currentUser;
         if (user != null) {
           emit(Authenticated(user));
+          emit(AuthSuccess("Facebook login successful!"));
         } else {
           emit(AuthFailure('Facebook sign-in rejected!'));
         }
@@ -56,30 +57,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(AuthFailure(e.toString()));
       }
     });
-
-    // Auth stream listener
-    _authSubscription = FirebaseAuth.instance.authStateChanges().listen((user) {
-      if (user != null) {
-        if (state is! Authenticated) {
-          add(AuthCheckRequested());
-        }
-      } else {
-        if (state is! UnAuthenticated) {
-          add(AuthLogoutRequested());
-        }
-      }
-    });
-    Future.delayed(const Duration(milliseconds: 300), () {
-      add(AuthCheckRequested());
-    });
   }
 
   @override
   Future<void> close() {
-    _authSubscription.cancel();
     return super.close();
   }
 }
-
-
-

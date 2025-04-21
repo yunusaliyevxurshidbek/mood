@@ -1,66 +1,70 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-import 'package:mood_tracker/core/services/is_first_launch.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../../../core/constants/light_mode.dart';
-import '../../blocs/auth/auth_bloc.dart';
-import '../../blocs/auth/auth_state.dart';
+import '../../../core/services/is_first_launch.dart';
 
-
-class Loader extends StatelessWidget {
+class Loader extends StatefulWidget {
   const Loader({super.key});
+
+  @override
+  State<Loader> createState() => _LoaderState();
+}
+
+class _LoaderState extends State<Loader> {
+  @override
+  void initState() {
+    super.initState();
+    _handleNavigation();
+  }
+
+  Future<void> _handleNavigation() async {
+    await Future.delayed(const Duration(milliseconds: 1500));
+
+    final isFirstTime = await IsFirstLaunch.getFirstTime();
+
+    if (isFirstTime) {
+      await IsFirstLaunch.setFirstTime(false);
+      if (context.mounted) context.go("/splash");
+      return;
+    }
+
+    final user = FirebaseAuth.instance.currentUser;
+
+    if (user == null) {
+      if (context.mounted) context.go("/auth");
+      return;
+    }
+
+    final userDoc = await FirebaseFirestore.instance
+        .collection("users")
+        .doc(user.uid)
+        .get();
+
+    final name = userDoc.data()?['name'];
+
+    if (name == null) {
+      if (context.mounted) context.go("/auth");
+    } else {
+      if (context.mounted) context.go("/");
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: LightMode.main,
-      appBar: AppBar(backgroundColor: Colors.transparent),
-      body: FutureBuilder<bool>(
-        future: IsFirstLaunch.getFirstTime(),
-        builder: (context, snapshot) {
-          if (!snapshot.hasData) {
-            return _buildLoadingUI();
-          }
-
-          final isFirstTime = snapshot.data!;
-
-          return BlocListener<AuthBloc, AuthState>(
-            listener: (context, state) async {
-              if (isFirstTime) {
-                await IsFirstLaunch.setFirstTime(false);
-                context.go("/splash");
-                return;
-              }
-
-              if (state is Authenticated) {
-                final userId = state.user.uid;
-                final userDoc = await FirebaseFirestore.instance
-                    .collection("users")
-                    .doc(userId)
-                    .get();
-
-                final name = userDoc.data()?['name'];
-
-                if (name == null) {
-                  context.go("/setup");
-                } else {
-                  context.go("/");
-                }
-              } else if (state is UnAuthenticated) {
-                context.go("/auth");
-              }
-            },
-            child: _buildLoadingUI(),
-          );
-        },
-      ),
+      body: _buildLoadingUI(),
       bottomNavigationBar: Container(
         height: 0.3.sh,
         alignment: Alignment.center,
-        child: LoadingAnimationWidget.beat(size: 36, color: Colors.white),
+        child: LoadingAnimationWidget.beat(
+          size: 36,
+          color: Colors.white,
+        ),
       ),
     );
   }
