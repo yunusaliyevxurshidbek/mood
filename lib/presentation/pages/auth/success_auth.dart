@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/constants/light_mode.dart';
@@ -84,10 +85,15 @@ class SuccessAuth extends StatelessWidget {
       ),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
-        child: const CustomButton(
-          text: "Go to Homepage",
-          bgColor: LightMode.main,
-          color: Colors.white,
+        child: GestureDetector(
+          onTap: () {
+            context.go("/");
+          },
+          child: const CustomButton(
+            text: "Go to Homepage",
+            bgColor: LightMode.main,
+            color: Colors.white,
+          ),
         ),
       ),
     );

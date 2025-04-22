@@ -7,12 +7,13 @@ class PasswordInput extends StatelessWidget {
   final TextEditingController? controller;
   final String? text;
   final Function(String) onChanged;
+  final Function(bool)? obscureText;
 
   const PasswordInput({
     super.key,
     this.text,
     required this.onChanged,
-    this.controller,
+    this.controller, this.obscureText,
   });
 
   @override

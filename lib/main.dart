@@ -52,7 +52,7 @@ class MainApp extends StatelessWidget {
         BlocProvider(create: (_) => SignInBloc(authRepository: AuthRepositoryImpl())),
         BlocProvider(create: (_) => SignUpBloc(authRepository: AuthRepositoryImpl())),
         BlocProvider(create: (_) => SetupBloc()),
-        BlocProvider(create: (_) => ForgotPasswordBloc(authRepository: AuthRepositoryImpl())),
+        BlocProvider(create: (_) => ForgotPasswordBloc()),
 
       ],
       child: ScreenUtilInit(

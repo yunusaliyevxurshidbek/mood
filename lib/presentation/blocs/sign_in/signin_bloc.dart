@@ -43,7 +43,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
 
     try {
       await authRepository.signInWithGoogle();
-      emit(SignInSuccess(successMessage: "Google login successful!"));
+      emit(const SignInSuccess(successMessage: "Google login successful!"));
     } catch (error) {
       emit(state.copyWith(
         isLoading: false,
