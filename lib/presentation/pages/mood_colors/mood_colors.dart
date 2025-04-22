@@ -4,7 +4,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
-import 'package:mood_tracker/core/services/log_service.dart';
 import 'package:mood_tracker/presentation/pages/mood_colors/widget/custom_mood.dart';
 import 'package:mood_tracker/presentation/pages/mood_colors/widget/mood_widget.dart';
 import '../../../data/models/edit_moods_model.dart';

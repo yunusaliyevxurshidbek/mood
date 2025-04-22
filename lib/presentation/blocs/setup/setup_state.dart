@@ -14,13 +14,11 @@ class SetupState {
 
 
 
-
-
   const SetupState({
     this.currentStep = 0,
     this.errorMessage,
     this.name = '',
-    this.gender = "male",
+    this.gender = "Male",
     this.age = 25,
     this.emojiThemeId = "",
     this.colorPaletteId = "",
@@ -62,3 +60,4 @@ class SetupState {
     );
   }
 }
+

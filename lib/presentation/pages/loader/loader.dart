@@ -47,7 +47,7 @@ class _LoaderState extends State<Loader> {
     final name = userDoc.data()?['name'];
 
     if (name == null) {
-      if (context.mounted) context.go("/auth");
+      if (context.mounted) context.go("/setup");
     } else {
       if (context.mounted) context.go("/");
     }
