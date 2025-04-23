@@ -24,6 +24,7 @@ Future<List<EditMoodsModel>> fetchAllPalettes(String documentId) async {
 
     palettes.add(
       EditMoodsModel(
+        id: paletteName, // ← bu yerda id sifatida palette nomini beryapmiz
         colors: colorList,
         isPremium: i >= 4,
         isSelected: false,

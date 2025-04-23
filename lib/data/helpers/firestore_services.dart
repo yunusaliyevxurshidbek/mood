@@ -22,6 +22,7 @@ class FirestoreServices {
   final CollectionReference _socialCollection =
   FirebaseFirestore.instance.collection('social');
 
+
   Stream<List<Imoji>> getImojis() {
     return _imojisCollection.orderBy("order").snapshots().map((snapshot) {
       return snapshot.docs.map((doc) {
@@ -111,4 +112,5 @@ class FirestoreServices {
       }).toList();
     });
   }
+
 }
