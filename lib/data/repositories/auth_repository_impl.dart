@@ -30,6 +30,7 @@ class AuthRepositoryImpl implements AuthRepository {
         'lastLoginAt': DateTime.now().toString(),
         'signUpMethod': 'email',
         'name': null,
+         "gender": null,
         'age': null,
         'emojiThemeId': null,
         'colorPaletteId': null,

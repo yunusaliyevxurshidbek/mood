@@ -22,8 +22,8 @@ class _PersonalInfoState extends State<PersonalInfo> {
     return Scaffold(
       backgroundColor: const Color(0xFFFFFFFF),
       appBar: AppBar(
-        backgroundColor: Color(0xFFFFFFFF),
-        surfaceTintColor: Color(0xFFFFFFFF),
+        backgroundColor: const Color(0xFFFFFFFF),
+        surfaceTintColor: const Color(0xFFFFFFFF),
         title: Text(
           "Personal Info",
           style: GoogleFonts.urbanist(

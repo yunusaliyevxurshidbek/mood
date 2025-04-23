@@ -27,6 +27,7 @@ import '../presentation/pages/mood_tracker/mood_tracker.dart';
 import '../presentation/pages/payment_methods/payment_methods.dart';
 import '../presentation/pages/personal_info/personal_info.dart';
 import '../presentation/pages/preferences/preferences.dart';
+import '../presentation/pages/record_daily_activity/add_more_details_main.dart';
 import '../presentation/pages/setup/personalizing.dart';
 import '../presentation/pages/setup/setup.dart';
 import '../presentation/pages/splash/splash.dart';
@@ -34,7 +35,7 @@ import '../presentation/pages/subscription/subscription.dart';
 
 
 final router = GoRouter(
-  initialLocation: "/setup",
+  initialLocation: "/loader",
   routes: [
     GoRoute(
       name: "feeling_selection_page",

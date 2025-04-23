@@ -12,18 +12,6 @@ import '../../blocs/add_more_details/more_details_event.dart';
 import '../../blocs/add_more_details/more_details_state.dart';
 
 
-class AddMoreDetailsPage extends StatelessWidget {
-  const AddMoreDetailsPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => AddMoreDetailsBloc()..add(InitRecorderEvent()),
-      child: const AddMoreDetailsView(),
-    );
-  }
-}
-
 class AddMoreDetailsView extends StatelessWidget {
   const AddMoreDetailsView({super.key});
 

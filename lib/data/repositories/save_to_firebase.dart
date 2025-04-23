@@ -20,6 +20,7 @@ void saveToFirebase(BuildContext context) async {
 
   await FirebaseFirestore.instance.collection('users').doc(userId).update({
     'name': state.name,
+    "gender":state.gender,
     'age': state.age,
     'emojiThemeId': state.emojiThemeId,
     'colorPaletteId': state.colorPaletteId,

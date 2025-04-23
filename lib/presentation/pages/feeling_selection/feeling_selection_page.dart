@@ -32,7 +32,7 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
           child: InkWell(
             borderRadius: BorderRadius.circular(100),
             onTap: (){
-              context.go("/home");
+              context.go("/");
             },
             child: SvgPicture.asset(
               "assets/icons/remove.svg",

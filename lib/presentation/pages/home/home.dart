@@ -65,14 +65,6 @@ class _HomeState extends State<Home> {
                   child: MoodWidget(),
                 ),
                 MoodListItem(),
-                ElevatedButton(
-                    onPressed: () {
-                      logoutOnStartup();
-                      context.go("/auth");
-
-                    },
-                    child: const Text("Logout"),
-                )
 
               ],
             );

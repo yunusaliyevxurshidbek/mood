@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/light_mode.dart';
+import '../../../../core/services/logout.dart';
 import '../../../widgets/custom_button.dart';
 
 
@@ -67,7 +68,10 @@ class LogoutDialog extends StatelessWidget {
               ),
               CustomButton(
                 text: "Yes, Logout",
-                onClick: () {},
+                onClick: () {
+                  logoutOnStartup();
+                  context.go("/auth");
+                },
                 width: 0.5.sw - 30,
                 bgColor: LightMode.main,
                 color: Colors.white,

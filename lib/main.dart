@@ -6,6 +6,7 @@ import 'package:mood_tracker/presentation/blocs/add_more_details/more_details_bl
 import 'package:mood_tracker/presentation/blocs/auth/auth_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/daily_activity/daily_activity_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/forgot_password/forgot_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/personal_info/personal_info_cubit.dart';
 import 'package:mood_tracker/presentation/blocs/setup/setup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_in/signin_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_up/signup_bloc.dart';
@@ -16,7 +17,7 @@ import 'core/constants/app_colors.dart';
 import 'core/router.dart';
 import 'data/repositories/auth_repository_impl.dart';
 import 'data/repositories/check_user_login.dart';
-import 'data/repositories/theme_mode_type.dart';
+import 'core/services/theme_mode_type.dart';
 import 'firebase_options.dart';
 
 
@@ -53,6 +54,7 @@ class MainApp extends StatelessWidget {
         BlocProvider(create: (_) => SignUpBloc(authRepository: AuthRepositoryImpl())),
         BlocProvider(create: (_) => SetupBloc()),
         BlocProvider(create: (_) => ForgotPasswordBloc()),
+        BlocProvider(create: (_) => PersonalInfoCubit()..fetchUserData()),
 
       ],
       child: ScreenUtilInit(

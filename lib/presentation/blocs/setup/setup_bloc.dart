@@ -29,9 +29,9 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
     on<UpdateRecordType>((event, emit) {
       final currentIds = List<String>.from(state.recordTypeIds);
       if (currentIds.contains(event.typeId)) {
-        currentIds.remove(event.typeId); // tanlangan bo‘lsa - o‘chir
+        currentIds.remove(event.typeId);
       } else {
-        currentIds.add(event.typeId); // tanlanmagan bo‘lsa - qo‘sh
+        currentIds.add(event.typeId);
       }
 
       emit(state.copyWith(recordTypeIds: currentIds));
@@ -49,11 +49,6 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
       LogService.e(event.id);
       emit(state.copyWith(socialId: event.id));
     });
-
-
-
-
-
 
     on<ValidateStep>(_onValidateStep);
     on<NextStep>(_onNextStep);

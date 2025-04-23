@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../data/repositories/theme_mode_type.dart';
+import '../services/theme_mode_type.dart';
 
 class AppTheme {
   static ThemeData light = ThemeData(
