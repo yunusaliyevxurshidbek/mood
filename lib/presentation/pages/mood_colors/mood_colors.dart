@@ -37,7 +37,7 @@ class _MoodColorsState extends State<MoodColors> {
     return Scaffold(
       backgroundColor: context.colors.onSecondary,
       appBar: AppBar(
-        backgroundColor:context.colors.onSecondary,
+        backgroundColor: context.colors.onSecondary,
         surfaceTintColor: context.colors.onSecondary,
         title: Text(
           "Edit Moods & Colors",
@@ -136,14 +136,14 @@ class _MoodColorsState extends State<MoodColors> {
                                 borderRadius: BorderRadius.circular(8.r),
                                 border: palette.isSelected
                                     ? Border.all(
-                                    color: context.colors.primary, width: 1)
+                                        color: context.colors.primary, width: 1)
                                     : Border.all(
-                                    color: context.colors.dividerLight,
-                                    width: 1),
+                                        color: context.colors.dividerLight,
+                                        width: 1),
                               ),
                               child: Row(
                                 mainAxisAlignment:
-                                MainAxisAlignment.spaceEvenly,
+                                    MainAxisAlignment.spaceEvenly,
                                 children: palette.colors.map((color) {
                                   return Container(
                                     width: 40,
@@ -189,7 +189,7 @@ class _MoodColorsState extends State<MoodColors> {
                 },
                 child: Container(
                   padding:
-                  const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                      const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),
