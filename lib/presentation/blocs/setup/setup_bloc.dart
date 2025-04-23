@@ -115,7 +115,9 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
       case 4:
         return state.colorPaletteId != null && state.colorPaletteId!.trim().isNotEmpty;
       case 5:
-        return state.recordTypeId != null && state.recordTypeId!.trim().isNotEmpty;
+        // return state.recordTypeId != null && state.recordTypeId!.trim().isNotEmpty;
+        return state.recordTypeId!.trim().isEmpty;
+
       case 6:
         return state.reminderHour != null && state.reminderHour! >= 0;
       case 7:

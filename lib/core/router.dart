@@ -27,6 +27,7 @@ import '../presentation/pages/mood_tracker/mood_tracker.dart';
 import '../presentation/pages/payment_methods/payment_methods.dart';
 import '../presentation/pages/personal_info/personal_info.dart';
 import '../presentation/pages/preferences/preferences.dart';
+import '../presentation/pages/setup/personalizing.dart';
 import '../presentation/pages/setup/setup.dart';
 import '../presentation/pages/splash/splash.dart';
 import '../presentation/pages/subscription/subscription.dart';
@@ -192,6 +193,11 @@ final router = GoRouter(
       name: "success_auth",
       path: "/success_auth",
       builder: (context,state) => const SuccessAuth(),
+    ),
+    GoRoute(
+      name: "personalizing",
+      path: "/personalizing",
+      builder: (context,state) => const Personalizing(),
     ),
   ],
 );
