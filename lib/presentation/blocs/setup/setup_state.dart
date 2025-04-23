@@ -5,11 +5,11 @@ class SetupState {
   final int age;
   final String? emojiThemeId;
   final String? colorPaletteId;
-  final String? recordTypeId;
+  final List<String> recordTypeIds;
   final int? reminderHour;
   final int? reminderMinute;
   final String? socialId;
-  final String gender;    //! left
+  final String gender;
 
 
 
@@ -22,7 +22,7 @@ class SetupState {
     this.age = 25,
     this.emojiThemeId = "",
     this.colorPaletteId = "",
-    this.recordTypeId = "",
+    this.recordTypeIds = const [],
     this.reminderHour = 0,
     this.reminderMinute = 0,
     this.socialId = "",
@@ -38,7 +38,7 @@ class SetupState {
     String? gender,
     String? emojiThemeId,
     String? colorPaletteId,
-    String? recordTypeId,
+    List<String>? recordTypeIds,
     int? reminderHour,
     int? reminderMinute,
     String? socialId,
@@ -52,7 +52,7 @@ class SetupState {
       gender: gender ?? this.gender,
       emojiThemeId: emojiThemeId ?? this.emojiThemeId,
       colorPaletteId: colorPaletteId ?? this.colorPaletteId,
-      recordTypeId:recordTypeId ?? this.recordTypeId,
+      recordTypeIds: recordTypeIds ?? this.recordTypeIds,
       reminderHour: reminderHour ?? this.reminderHour,
       reminderMinute: reminderHour ?? this.reminderMinute,
       socialId: socialId ?? socialId,

@@ -27,8 +27,16 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
     });
 
     on<UpdateRecordType>((event, emit) {
-      emit(state.copyWith(recordTypeId: event.recordTypeId));
+      final currentIds = List<String>.from(state.recordTypeIds);
+      if (currentIds.contains(event.typeId)) {
+        currentIds.remove(event.typeId); // tanlangan bo‘lsa - o‘chir
+      } else {
+        currentIds.add(event.typeId); // tanlanmagan bo‘lsa - qo‘sh
+      }
+
+      emit(state.copyWith(recordTypeIds: currentIds));
     });
+
 
     on<UpdateReminderHour>((event, emit) {
       emit(state.copyWith(reminderHour: event.hour));
@@ -96,7 +104,7 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
 
   void _onNextStep(NextStep event, Emitter<SetupState> emit) {
     if (state.currentStep < 8) {
-      pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.ease);
+      pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.ease);
       emit(state.copyWith(currentStep: state.currentStep + 1));
     }
   }
@@ -115,8 +123,7 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
       case 4:
         return state.colorPaletteId != null && state.colorPaletteId!.trim().isNotEmpty;
       case 5:
-        // return state.recordTypeId != null && state.recordTypeId!.trim().isNotEmpty;
-        return state.recordTypeId!.trim().isEmpty;
+        return state.recordTypeIds.isNotEmpty;
 
       case 6:
         return state.reminderHour != null && state.reminderHour! >= 0;

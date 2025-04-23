@@ -34,7 +34,7 @@ import '../presentation/pages/subscription/subscription.dart';
 
 
 final router = GoRouter(
-  initialLocation: "/loader",
+  initialLocation: "/setup",
   routes: [
     GoRoute(
       name: "feeling_selection_page",

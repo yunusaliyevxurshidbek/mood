@@ -26,9 +26,10 @@ class UpdateColorPalette extends SetupEvent {
   UpdateColorPalette(this.colorPaletteId);
 }
 class UpdateRecordType extends SetupEvent {
-  final String recordTypeId;
-  UpdateRecordType(this.recordTypeId);
+  final String typeId;
+  UpdateRecordType(this.typeId);
 }
+
 class UpdateReminderHour extends SetupEvent {
   final int hour;
   UpdateReminderHour(this.hour);

@@ -23,7 +23,7 @@ void saveToFirebase(BuildContext context) async {
     'age': state.age,
     'emojiThemeId': state.emojiThemeId,
     'colorPaletteId': state.colorPaletteId,
-    'recordTypeId': state.recordTypeId,
+    'recordTypeId': state.recordTypeIds,
     'reminderHour': state.reminderHour,
     'reminderMinute': state.reminderMinute,
     'socialId': state.socialId,
