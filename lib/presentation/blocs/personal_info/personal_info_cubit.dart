@@ -9,18 +9,35 @@ import '../../../data/models/user__personal_info_model.dart';
 class PersonalInfoCubit extends Cubit<PersonalInfoState> {
   PersonalInfoCubit() : super(UserInitial());
 
+  void updateGender(String newGender) {
+    if (state is UserLoaded) {
+      final currentState = state as UserLoaded;
+      final updatedUser = currentState.user.copyWith(gender: newGender);
+      emit(UserLoaded(user: updatedUser));
+    }
+  }
+
+  void updateBirthDate(String birthDate) {
+    if (state is UserLoaded) {
+      final currentState = state as UserLoaded;
+      final updatedUser = currentState.user.copyWith(birthDate: birthDate);
+      emit(UserLoaded(user: updatedUser));
+    }
+  }
+
+
   Future<void> fetchUserData() async {
     emit(UserLoading());
 
     try {
-      await Future.delayed(const Duration(seconds: 3));
+      await Future.delayed(const Duration(milliseconds: 90));
       final uid = FirebaseAuth.instance.currentUser!.uid;
       final doc =
       await FirebaseFirestore.instance.collection('users').doc(uid).get();
 
       if (doc.exists) {
         final user = PersonalInfoModel.fromMap(doc.data()!);
-        emit(UserLoaded(user));
+        emit(UserLoaded(user: user));
       } else {
         emit(UserError('User document not found'));
       }

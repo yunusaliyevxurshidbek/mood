@@ -29,6 +29,7 @@ dependencies:
 
 
 
+
   # Authentication:
   google_sign_in: ^6.2.1
   flutter_facebook_auth: ^6.0.2
@@ -47,6 +48,7 @@ dependencies:
   confetti: ^0.8.0
   emoji_picker_flutter: ^4.3.0
   syncfusion_flutter_gauges: ^28.2.4
+  intl_phone_field: ^3.2.0
 
 
   # state_management

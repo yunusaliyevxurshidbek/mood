@@ -39,6 +39,9 @@ class AuthRepositoryImpl implements AuthRepository {
         'reminderMinute': null,
         "socialId" : null,
         'personalizing': null,
+        "birthDate": null,
+        "phoneNumber": null,
+        "profilePhoto":null,
       },SetOptions(merge: true));
 
       LogService.i("User data saved in Firestore");
