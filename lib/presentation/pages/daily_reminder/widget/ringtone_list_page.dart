@@ -1,24 +1,30 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
-
+import 'package:mood_tracker/presentation/blocs/volume/volume_cubit.dart';
 import '../../../../data/models/ringtone_model.dart';
 
 
 
 class RingtoneListPage extends StatefulWidget {
+  final Ringtone? selectedRingtone;
+
+  const RingtoneListPage({Key? key, this.selectedRingtone}) : super(key: key);
+
   @override
   _RingtoneListPageState createState() => _RingtoneListPageState();
 }
 
 class _RingtoneListPageState extends State<RingtoneListPage> {
-
   final List<Ringtone> ringtones = [
-    Ringtone(name: "Classic", path: "ringtones/ringtone-1.wav"),
-    Ringtone(name: "Rock", path: "ringtones/ringtone-2.wav"),
+    Ringtone(name: "Classic", fileName: "ringtone_1"),
+    Ringtone(name: "Rock", fileName: "ringtone_2"),
+    Ringtone(name: "Default", fileName: "notification_sound"),
   ];
+
 
   final AudioPlayer _audioPlayer = AudioPlayer();
   String? _playingRingtone;
@@ -30,12 +36,18 @@ class _RingtoneListPageState extends State<RingtoneListPage> {
         _playingRingtone = null;
       });
     } else {
-      await _audioPlayer.play(AssetSource(ringtone.path));
+      final volume = context.read<VolumeCubit>().state;
+      await _audioPlayer.setVolume(volume);
+
+      await _audioPlayer.play(AssetSource('ringtones/${ringtone.fileName}.mp3'));
+
       setState(() {
         _playingRingtone = ringtone.name;
       });
     }
   }
+
+
 
   @override
   void dispose() {
@@ -62,47 +74,37 @@ class _RingtoneListPageState extends State<RingtoneListPage> {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         child: ListView.separated(
           itemCount: ringtones.length,
-          separatorBuilder: (_, __) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-            child: Divider(color: context.colors.dividerLight, thickness: 1),
-          ),
+          separatorBuilder: (_, __) => Divider(color: context.colors.dividerLight),
           itemBuilder: (context, index) {
             final ringtone = ringtones[index];
-            return InkWell(
-              onTap: () async {
-                Navigator.pop(context, ringtone);
-              },
-              child: Container(
-                padding: EdgeInsets.only(left: 16, top: 12, bottom: 12),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(6.r),
+            final isSelected = widget.selectedRingtone?.name == ringtone.name;
+
+            return ListTile(
+              leading: IconButton(
+                icon: Icon(
+                  _playingRingtone == ringtone.name
+                      ? Icons.pause_circle
+                      : Icons.play_circle,
+                  color: context.colors.primary,
                 ),
-                child: Row(
-                  spacing: 15,
-                  children: [
-                    GestureDetector(
-                      onTap: () => _playRingtone(ringtone),
-                      child: Icon(
-                        _playingRingtone == ringtone.name
-                            ? Icons.pause_circle
-                            : Icons.play_circle,
-                        color: context.colors.scrim,
-                        size: 24.sp,
-                      ),
-                    ),
-                    Expanded(
-                      child: Text(
-                        ringtone.name,
-                        style: GoogleFonts.urbanist(
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w500,
-                          color: context.colors.scrim,
-                        ),
-                      ),
-                    ),
-                  ],
+                onPressed: () => _playRingtone(ringtone),
+              ),
+              title: Text(
+                ringtone.name,
+                style: GoogleFonts.urbanist(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w500,
+                  color: isSelected
+                      ? context.colors.primary
+                      : context.colors.scrim,
                 ),
               ),
+              trailing: isSelected
+                  ? Icon(Icons.check, color: context.colors.primary)
+                  : null,
+              onTap: () {
+                Navigator.pop(context, ringtone);
+              },
             );
           },
         ),
