@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+
+import 'device_management.dart';
 
 class AccountSecurityWidget extends StatefulWidget {
   const AccountSecurityWidget({super.key});
@@ -129,42 +132,55 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
           ),
 
           // 5:
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text("Change Password",style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w600,
-                fontSize: 20.sp,
-                color: context.colors.scrim,
-              ),),
-              SvgPicture.asset(
-                "assets/icons/arrow_right.svg",
-                height: 20,
-                width: 20,
-                color: context.colors.scrim,
-              )
-            ],
+          GestureDetector(
+            onTap: () {
+              context.push("/forgot");
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("Change Password",style: GoogleFonts.urbanist(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 20.sp,
+                  color: context.colors.scrim,
+                ),),
+                SvgPicture.asset(
+                  "assets/icons/arrow_right.svg",
+                  height: 20,
+                  width: 20,
+                  color: context.colors.scrim,
+                )
+              ],
+            ),
           ),
 
           // 6:
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Text("Device Management",style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20.sp,
-                    color: context.colors.scrim,
-                  ),),
-                  const Spacer(),
-                  SvgPicture.asset(
-                    "assets/icons/arrow_right.svg",
-                    height: 20,
-                    width: 20,
-                    color: context.colors.scrim,
-                  )
-                ],
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const DeviceManagementPage()),
+                  );
+                },
+                child: Row(
+                  children: [
+                    Text("Device Management",style: GoogleFonts.urbanist(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 20.sp,
+                      color: context.colors.scrim,
+                    ),),
+                    const Spacer(),
+                    SvgPicture.asset(
+                      "assets/icons/arrow_right.svg",
+                      height: 20,
+                      width: 20,
+                      color: context.colors.scrim,
+                    )
+                  ],
+                ),
               ),
               Text("Manage your account on the various \n "
                   "devices you own.",style: GoogleFonts.urbanist(

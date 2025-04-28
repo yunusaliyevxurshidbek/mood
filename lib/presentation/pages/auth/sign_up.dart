@@ -12,6 +12,8 @@ import 'package:mood_tracker/presentation/blocs/sign_up/signup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_up/signup_event.dart';
 import 'package:mood_tracker/presentation/blocs/sign_up/signup_state.dart';
 import '../../../core/constants/light_mode.dart';
+import '../../../data/repositories/save_device_info_to_firebase.dart';
+import '../../../domain/repositories/auth_repository.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/email_input.dart';
 import '../../widgets/password_input.dart';
@@ -19,7 +21,8 @@ import '../../widgets/social_button.dart';
 
 
 class SignUp extends StatelessWidget {
-  const SignUp({super.key});
+  final AuthRepository? authRepository;
+  const SignUp({super.key, this.authRepository});
 
   @override
   Widget build(BuildContext context) {
@@ -37,9 +40,14 @@ class SignUp extends StatelessWidget {
             ),
           );
         }
-        if (state.isSuccess) {
-          LogService.i("Navigated to loader");
-          context.go("/loader");
+        if (state.isSuccess){
+          try {
+            await saveDeviceInfoToFirestore();
+            LogService.i("Device info saved & Navigated to loader");
+            context.go("/loader");
+          } catch (e){
+            LogService.e("Error: $e");
+          }
         }
       },
       builder: (context,state){
@@ -196,7 +204,8 @@ class SignUp extends StatelessWidget {
                       SocialButton(
                         width: 80,
                         bgColor: Colors.transparent,
-                        onClick: () {
+                        onClick: () async{
+                          await saveDeviceInfoToFirestore();
                           context.read<SignUpBloc>().add(GoogleSignUpRequested());
                         },
                         icon: "assets/images/google.png",
@@ -216,7 +225,8 @@ class SignUp extends StatelessWidget {
                       SocialButton(
                         width: 80,
                         bgColor: Colors.transparent,
-                        onClick: () {
+                        onClick: () async{
+                          await saveDeviceInfoToFirestore();
                           context.read<SignUpBloc>().add(FacebookSignUpRequested());
 
                         },
