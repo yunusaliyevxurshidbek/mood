@@ -1,6 +1,9 @@
 class Ringtone {
   final String name;
-  final String path;
+  final String fileName;
 
-  Ringtone({required this.name,required this.path});
+  Ringtone({required this.name, required this.fileName});
+
+  @override
+  String toString() => name;
 }

@@ -9,7 +9,7 @@ class UserLoading extends PersonalInfoState {}
 class UserLoaded extends PersonalInfoState {
   final PersonalInfoModel user;
 
-  UserLoaded(this.user);
+  UserLoaded({required this.user});
 }
 
 class UserError extends PersonalInfoState {
