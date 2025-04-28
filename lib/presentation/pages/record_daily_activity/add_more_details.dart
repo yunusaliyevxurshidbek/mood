@@ -11,7 +11,6 @@ import '../../blocs/add_more_details/more_details_bloc.dart';
 import '../../blocs/add_more_details/more_details_event.dart';
 import '../../blocs/add_more_details/more_details_state.dart';
 
-
 class AddMoreDetailsView extends StatelessWidget {
   const AddMoreDetailsView({super.key});
 
@@ -26,7 +25,7 @@ class AddMoreDetailsView extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           child: InkWell(
             borderRadius: BorderRadius.circular(100),
-            onTap: (){
+            onTap: () {
               context.pop(context);
             },
             child: SvgPicture.asset(
@@ -36,23 +35,27 @@ class AddMoreDetailsView extends StatelessWidget {
         ),
       ),
       body: BlocBuilder<AddMoreDetailsBloc, AddMoreDetailsState>(
-        builder: (context,state) {
+        builder: (context, state) {
           final bloc = context.read<AddMoreDetailsBloc>();
 
           return Stack(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24,vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
                 child: SingleChildScrollView(
                   child: Column(
                     spacing: 20,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text("Add more details",style: GoogleFonts.urbanist(
-                        fontSize: 25.sp,
-                        fontWeight: FontWeight.w700,
-                        color: context.colors.scrim,
-                      ),),
+                      Text(
+                        "Add more details",
+                        style: GoogleFonts.urbanist(
+                          fontSize: 25.sp,
+                          fontWeight: FontWeight.w700,
+                          color: context.colors.scrim,
+                        ),
+                      ),
 
                       // quick_note_field:
                       Column(
@@ -71,7 +74,8 @@ class AddMoreDetailsView extends StatelessWidget {
                             constraints: const BoxConstraints(
                               minHeight: 80,
                             ),
-                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 16),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(10.r),
                               color: context.colors.onSecondary,
@@ -80,7 +84,8 @@ class AddMoreDetailsView extends StatelessWidget {
                               minLines: 1,
                               maxLines: 10,
                               keyboardType: TextInputType.multiline,
-                              onChanged: (text) => bloc.add(UpdateNoteEvent(text)),
+                              onChanged: (text) =>
+                                  bloc.add(UpdateNoteEvent(text)),
                               decoration: InputDecoration(
                                 hintText: "Add your note...",
                                 hintStyle: GoogleFonts.urbanist(
@@ -96,18 +101,17 @@ class AddMoreDetailsView extends StatelessWidget {
                         ],
                       ),
 
-
                       // voice_memo:
                       Column(
                         spacing: 10,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Voice Memo", style: GoogleFonts.urbanist(
-                            color: context.colors.scrim,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 18.sp,
-                          )),
-
+                          Text("Voice Memo",
+                              style: GoogleFonts.urbanist(
+                                color: context.colors.scrim,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 18.sp,
+                              )),
                           if (state.hasAudio)
                             Container(
                               padding: const EdgeInsets.all(12),
@@ -118,24 +122,29 @@ class AddMoreDetailsView extends StatelessWidget {
                               child: Row(
                                 children: [
                                   IconButton(
-                                    icon: Icon(state.isPlaying ? Icons.stop : Icons.play_arrow),
+                                    icon: Icon(state.isPlaying
+                                        ? Icons.stop
+                                        : Icons.play_arrow),
                                     onPressed: () => bloc.add(PlayAudioEvent()),
                                   ),
                                   Expanded(
                                     child: Text(
-                                      state.isPlaying ? "Playing..." : "Play recording",
+                                      state.isPlaying
+                                          ? "Playing..."
+                                          : "Play recording",
                                       style: GoogleFonts.urbanist(),
                                     ),
                                   ),
                                   IconButton(
-                                    icon: const Icon(Icons.close, color: Colors.red),
-                                    onPressed: () => bloc.add(DeleteAudioEvent()),
+                                    icon: const Icon(Icons.close,
+                                        color: Colors.red),
+                                    onPressed: () =>
+                                        bloc.add(DeleteAudioEvent()),
                                     tooltip: 'Delete recording',
                                   ),
                                 ],
                               ),
                             ),
-
                           InkWell(
                             borderRadius: BorderRadius.circular(8.r),
                             onTap: () async {
@@ -146,7 +155,8 @@ class AddMoreDetailsView extends StatelessWidget {
                               }
                             },
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 20, vertical: 16),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8.r),
                                 color: context.colors.onSecondary,
@@ -162,7 +172,9 @@ class AddMoreDetailsView extends StatelessWidget {
                                         : context.colors.primary,
                                   ),
                                   Text(
-                                    state.isRecording ? "Recording..." : "Tap to Record",
+                                    state.isRecording
+                                        ? "Recording..."
+                                        : "Tap to Record",
                                     style: GoogleFonts.urbanist(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 16.sp,
@@ -177,98 +189,108 @@ class AddMoreDetailsView extends StatelessWidget {
                       ),
 
                       // picked_images:
-                      if(state.selectedImages.isNotEmpty)
+                      if (state.selectedImages.isNotEmpty)
                         GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 4,
-                          crossAxisSpacing: 8,
-                          mainAxisSpacing: 8,
-                        ),
-                        itemCount: state.selectedImages.length,
-                        itemBuilder: (context, index) {
-                          return Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.file(
-                                  state.selectedImages[index],
-                                  height: 70,
-                                  width: 70,
-                                  fit: BoxFit.cover,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 4,
+                            crossAxisSpacing: 8,
+                            mainAxisSpacing: 8,
+                          ),
+                          itemCount: state.selectedImages.length,
+                          itemBuilder: (context, index) {
+                            return Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.file(
+                                    state.selectedImages[index],
+                                    height: 70,
+                                    width: 70,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
-                              ),
-                              Positioned(
-                                right: -6,
-                                top: -6,
-                                child: GestureDetector(
-                                  onTap: () => bloc.add(RemoveImageEvent(index)),
-                                  child: Container(
-                                    padding: const EdgeInsets.all(2),
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context).colorScheme.error,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Icon(
-                                      Icons.close,
-                                      size: 16,
-                                      color: Theme.of(context).colorScheme.onPrimary,
+                                Positioned(
+                                  right: -6,
+                                  top: -6,
+                                  child: GestureDetector(
+                                    onTap: () =>
+                                        bloc.add(RemoveImageEvent(index)),
+                                    child: Container(
+                                      padding: const EdgeInsets.all(2),
+                                      decoration: BoxDecoration(
+                                        color:
+                                            Theme.of(context).colorScheme.error,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Icon(
+                                        Icons.close,
+                                        size: 16,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onPrimary,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
-
+                              ],
+                            );
+                          },
+                        ),
 
                       // photo:
                       Column(
                         spacing: 10,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Photo",style: GoogleFonts.urbanist(
-                            color: context.colors.scrim,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 18.sp,
-                          ),),
+                          Text(
+                            "Photo",
+                            style: GoogleFonts.urbanist(
+                              color: context.colors.scrim,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 18.sp,
+                            ),
+                          ),
                           Row(
                             spacing: 10,
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-
                               // camera_part:
                               Flexible(
                                 flex: 1,
                                 child: InkWell(
                                   borderRadius: BorderRadius.circular(8.r),
-                                  onTap: (){
-                                    bloc.add(PickImageEvent(ImageSource.camera));
+                                  onTap: () {
+                                    bloc.add(
+                                        PickImageEvent(ImageSource.camera));
                                   },
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 16),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 20, vertical: 16),
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(8.r),
                                       color: context.colors.onSecondary,
                                     ),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       spacing: 10,
                                       children: [
                                         SvgPicture.asset(
                                           "assets/icons/camera.svg",
                                         ),
-                                        Text("Camera",style: GoogleFonts.urbanist(
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 16.sp,
-                                            color: context.colors.scrim
-                                        ),),
-
+                                        Text(
+                                          "Camera",
+                                          style: GoogleFonts.urbanist(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 16.sp,
+                                              color: context.colors.scrim),
+                                        ),
                                       ],
-                                    ) ,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -278,41 +300,45 @@ class AddMoreDetailsView extends StatelessWidget {
                                 flex: 1,
                                 child: InkWell(
                                   borderRadius: BorderRadius.circular(8.r),
-                                  onTap: (){
-                                    bloc.add(PickImageEvent(ImageSource.gallery));
+                                  onTap: () {
+                                    bloc.add(
+                                        PickImageEvent(ImageSource.gallery));
                                   },
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 16),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 20, vertical: 16),
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(8.r),
                                       color: context.colors.onSecondary,
                                     ),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       spacing: 10,
                                       children: [
                                         SvgPicture.asset(
                                           "assets/icons/gallery.svg",
                                         ),
-                                        Text("Gallery",style: GoogleFonts.urbanist(
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 16.sp,
-                                            color: context.colors.scrim
-                                        ),),
-
+                                        Text(
+                                          "Gallery",
+                                          style: GoogleFonts.urbanist(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 16.sp,
+                                              color: context.colors.scrim),
+                                        ),
                                       ],
-                                    ) ,
+                                    ),
                                   ),
                                 ),
                               ),
                             ],
                           ),
-
                         ],
                       ),
 
-                      const SizedBox(height: 200,),
-
+                      const SizedBox(
+                        height: 200,
+                      ),
                     ],
                   ),
                 ),
@@ -322,7 +348,8 @@ class AddMoreDetailsView extends StatelessWidget {
                 right: 0,
                 bottom: 0,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                   color: context.colors.onPrimary,
                   child: BlocBuilder<AddMoreDetailsBloc, AddMoreDetailsState>(
                     builder: (context, state) {
@@ -330,10 +357,14 @@ class AddMoreDetailsView extends StatelessWidget {
                         onTap: state.isSaving
                             ? null
                             : () {
-                          context.read<AddMoreDetailsBloc>().add(SaveDetailsToFirestoreEvent());
-                        },
+                                print("Saving...");
+                                context
+                                    .read<AddMoreDetailsBloc>()
+                                    .add(SaveDetailsToFirestoreEvent());
+                              },
                         child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 15, horizontal: 30),
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(1000),
@@ -343,34 +374,31 @@ class AddMoreDetailsView extends StatelessWidget {
                           ),
                           child: state.isSaving
                               ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 2,
-                            ),
-                          )
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                    strokeWidth: 2,
+                                  ),
+                                )
                               : Text(
-                            "Save",
-                            style: GoogleFonts.urbanist(
-                              fontWeight: FontWeight.w700,
-                              color: context.colors.onPrimary,
-                              fontSize: 14.sp,
-                            ),
-                          ),
+                                  "Save",
+                                  style: GoogleFonts.urbanist(
+                                    fontWeight: FontWeight.w700,
+                                    color: context.colors.onPrimary,
+                                    fontSize: 14.sp,
+                                  ),
+                                ),
                         ),
                       );
                     },
                   ),
                 ),
               ),
-
-
             ],
           );
         },
       ),
     );
   }
-
 }
