@@ -205,7 +205,6 @@ class SignUp extends StatelessWidget {
                         width: 80,
                         bgColor: Colors.transparent,
                         onClick: () async{
-                          await saveDeviceInfoToFirestore();
                           context.read<SignUpBloc>().add(GoogleSignUpRequested());
                         },
                         icon: "assets/images/google.png",
@@ -226,7 +225,6 @@ class SignUp extends StatelessWidget {
                         width: 80,
                         bgColor: Colors.transparent,
                         onClick: () async{
-                          await saveDeviceInfoToFirestore();
                           context.read<SignUpBloc>().add(FacebookSignUpRequested());
 
                         },

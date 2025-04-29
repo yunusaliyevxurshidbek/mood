@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/blocs/setup/setup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/setup/setup_state.dart';
+import 'package:mood_tracker/presentation/pages/setup/components/shimmer_loading.dart';
 import '../../blocs/setup/setup_event.dart';
 import 'components/record_type_widget.dart';
 
@@ -173,7 +174,7 @@ class _RecordTypeState extends State<RecordType> {
             ),
           ),
           SizedBox(height: 20.h),
-          const CircularProgressIndicator(),
+          shimmerLoading(),
         ],
       ),
     );

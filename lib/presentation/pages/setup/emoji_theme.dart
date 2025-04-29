@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/presentation/pages/setup/components/shimmer_loading.dart';
 import '../../blocs/setup/setup_bloc.dart';
 import '../../blocs/setup/setup_event.dart';
 import '../../blocs/setup/setup_state.dart';
@@ -94,7 +95,7 @@ class _EmojiThemeState extends State<EmojiTheme> {
                     ),
                   ),
                 ),
-                const CircularProgressIndicator(),
+                shimmerLoading(),
               ],
             ))
             : Container(

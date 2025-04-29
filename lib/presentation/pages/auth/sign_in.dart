@@ -234,7 +234,6 @@ class _SignInState extends State<SignIn> {
                     width: 80,
                     bgColor: Colors.transparent,
                     onClick: () async{
-                      await saveDeviceInfoToFirestore();
                       context.read<SignInBloc>().add(const GoogleSignUpRequested());
 
                     },
@@ -256,7 +255,6 @@ class _SignInState extends State<SignIn> {
                     width: 80,
                     bgColor: Colors.transparent,
                     onClick: () async{
-                      await saveDeviceInfoToFirestore();
                       context.read<SignInBloc>().add(const FacebookSignUpRequested());
 
                     },

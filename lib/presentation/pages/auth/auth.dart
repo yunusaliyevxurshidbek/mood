@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/constants/light_mode.dart';
+import '../../../core/services/log_service.dart';
 import '../../../data/repositories/check_user_login.dart';
 import '../../../data/repositories/save_device_info_to_firebase.dart';
 import '../../blocs/auth/auth_bloc.dart';
@@ -26,7 +27,7 @@ class Auth extends StatelessWidget {
           ),
           extendBodyBehindAppBar: true,
           body: BlocListener<AuthBloc, AuthState>(
-            listener: (context, state) {
+            listener: (context, state) async{
               if (state is AuthLoading) {
                 showDialog(
                   context: context,
@@ -34,11 +35,16 @@ class Auth extends StatelessWidget {
                   builder: (_) => const Center(child: CircularProgressIndicator()),
                 );
               } else if (state is AuthSuccess) {
-                Navigator.of(context).pop();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(state.successMessage)),
-                );
-                context.push("/setup");
+                   try{
+                     await saveDeviceInfoToFirestore();
+                     Navigator.of(context).pop();
+                     ScaffoldMessenger.of(context).showSnackBar(
+                       SnackBar(content: Text(state.successMessage)),
+                     );
+                     context.push("/setup");
+                   } catch(e) {
+                     LogService.e("Error: $e");
+                   }
               } else if (state is AuthFailure) {
                 Navigator.of(context).pop();
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -85,10 +91,8 @@ class Auth extends StatelessWidget {
                         text: "Continue with Google",
                         bgColor: Colors.transparent,
                         onClick: () async{
-                          await saveDeviceInfoToFirestore();
                           context.read<AuthBloc>().add(GoogleSignInRequested());
-
-                        },
+                          },
                         icon: "assets/images/google.png",
                       ),
                       const SizedBox(
@@ -107,7 +111,6 @@ class Auth extends StatelessWidget {
                         text: "Continue with Facebook",
                         bgColor: Colors.transparent,
                         onClick: () async{
-                          await saveDeviceInfoToFirestore();
                           context.read<AuthBloc>().add(FacebookSignInRequested());
                           },
                         icon: "assets/images/facebook.png",
