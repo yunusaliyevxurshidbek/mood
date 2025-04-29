@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import '../../core/services/get_device_info.dart';
 import '../../core/services/log_service.dart';
 import '../../domain/repositories/auth_repository.dart';
 
@@ -114,6 +115,7 @@ class AuthRepositoryImpl implements AuthRepository {
       LogService.e("User Data not found!");
     }
   }
+
 
   @override
   Future<void> signInWithGoogle() async {

@@ -1,5 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/constants/light_mode.dart';
 import '../../../core/services/log_service.dart';
+import '../../../data/repositories/save_device_info_to_firebase.dart';
 import '../../blocs/sign_in/signin_bloc.dart';
 import '../../blocs/sign_in/signin_event.dart';
 import '../../blocs/sign_in/signin_state.dart';
@@ -90,11 +89,17 @@ class _SignInState extends State<SignIn> {
               barrierDismissible: false,
               builder: (context) => const Center(child: CircularProgressIndicator()),
             );
-          } else if (state is SignInSuccess) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.successMessage ?? "Login Successful!")),
-            );
-            context.go("/setup");
+          } else if (state is SignInSuccess){
+            try {
+              await saveDeviceInfoToFirestore();
+              LogService.i("Device info saved & Navigated to loader");
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(state.successMessage ?? "Login Successful!")),
+              );
+              context.go("/loader");
+            } catch (e){
+              LogService.e("Error: $e");
+            }
           } else if (state is SignInFailure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.errorMessage)),
@@ -228,7 +233,8 @@ class _SignInState extends State<SignIn> {
                   SocialButton(
                     width: 80,
                     bgColor: Colors.transparent,
-                    onClick: () {
+                    onClick: () async{
+                      await saveDeviceInfoToFirestore();
                       context.read<SignInBloc>().add(const GoogleSignUpRequested());
 
                     },
@@ -249,7 +255,8 @@ class _SignInState extends State<SignIn> {
                   SocialButton(
                     width: 80,
                     bgColor: Colors.transparent,
-                    onClick: () {
+                    onClick: () async{
+                      await saveDeviceInfoToFirestore();
                       context.read<SignInBloc>().add(const FacebookSignUpRequested());
 
                     },

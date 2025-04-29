@@ -3,10 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:mood_tracker/core/constants/app_colors.dart';
 import '../../../core/constants/light_mode.dart';
-import '../../../core/services/logout.dart';
 import '../../../data/repositories/check_user_login.dart';
+import '../../../data/repositories/save_device_info_to_firebase.dart';
 import '../../blocs/auth/auth_bloc.dart';
 import '../../blocs/auth/auth_event.dart';
 import '../../blocs/auth/auth_state.dart';
@@ -85,7 +84,8 @@ class Auth extends StatelessWidget {
                       SocialButton(
                         text: "Continue with Google",
                         bgColor: Colors.transparent,
-                        onClick: () {
+                        onClick: () async{
+                          await saveDeviceInfoToFirestore();
                           context.read<AuthBloc>().add(GoogleSignInRequested());
 
                         },
@@ -106,7 +106,8 @@ class Auth extends StatelessWidget {
                       SocialButton(
                         text: "Continue with Facebook",
                         bgColor: Colors.transparent,
-                        onClick: () {
+                        onClick: () async{
+                          await saveDeviceInfoToFirestore();
                           context.read<AuthBloc>().add(FacebookSignInRequested());
                           },
                         icon: "assets/images/facebook.png",
