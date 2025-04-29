@@ -7,7 +7,6 @@ import '../../../core/constants/light_mode.dart';
 import '../../widgets/custom_button.dart';
 import 'components/tracker.dart';
 
-
 class MoodTracker extends StatefulWidget {
   const MoodTracker({super.key});
 
@@ -38,8 +37,8 @@ class _MoodTrackerState extends State<MoodTracker> {
               Padding(
                 padding: const EdgeInsets.only(left: 8, right: 20),
                 child: SvgPicture.asset("assets/icons/calendar.svg",
-                    colorFilter:
-                        const ColorFilter.mode(Color(0xff212121), BlendMode.srcIn)),
+                    colorFilter: const ColorFilter.mode(
+                        Color(0xff212121), BlendMode.srcIn)),
               ),
               Text(
                 "09:41",
@@ -49,8 +48,8 @@ class _MoodTrackerState extends State<MoodTracker> {
               Padding(
                 padding: const EdgeInsets.only(left: 8),
                 child: SvgPicture.asset("assets/icons/clock.svg",
-                    colorFilter:
-                        const ColorFilter.mode(Color(0xff212121), BlendMode.srcIn)),
+                    colorFilter: const ColorFilter.mode(
+                        Color(0xff212121), BlendMode.srcIn)),
               ),
             ],
           ),

@@ -14,7 +14,8 @@ import 'package:uuid/uuid.dart';
 import 'more_details_event.dart';
 import 'more_details_state.dart';
 
-class AddMoreDetailsBloc extends Bloc<AddMoreDetailsEvent, AddMoreDetailsState> {
+class AddMoreDetailsBloc
+    extends Bloc<AddMoreDetailsEvent, AddMoreDetailsState> {
   final FlutterSoundRecorder _recorder = FlutterSoundRecorder();
   final FlutterSoundPlayer _player = FlutterSoundPlayer();
   final ImagePicker _picker = ImagePicker();
@@ -30,8 +31,6 @@ class AddMoreDetailsBloc extends Bloc<AddMoreDetailsEvent, AddMoreDetailsState> 
     on<RemoveImageEvent>(_removeImage);
     on<UpdateNoteEvent>(_updateNote);
     on<SaveDetailsToFirestoreEvent>(_saveDetailsToFirestore);
-
-
   }
 
   Future<void> _initRecorder(InitRecorderEvent event, Emitter emit) async {
@@ -42,7 +41,8 @@ class AddMoreDetailsBloc extends Bloc<AddMoreDetailsEvent, AddMoreDetailsState> 
 
   Future<void> _startRecording(StartRecordingEvent event, Emitter emit) async {
     final tempDir = await getTemporaryDirectory();
-    final path = '${tempDir.path}/temp_audio_${DateTime.now().millisecondsSinceEpoch}.aac';
+    final path =
+        '${tempDir.path}/temp_audio_${DateTime.now().millisecondsSinceEpoch}.aac';
     await _recorder.startRecorder(toFile: path, codec: Codec.aacADTS);
     emit(state.copyWith(isRecording: true, recordedFilePath: path));
   }
@@ -53,7 +53,8 @@ class AddMoreDetailsBloc extends Bloc<AddMoreDetailsEvent, AddMoreDetailsState> 
     if (await file.exists() && await file.length() > 0) {
       emit(state.copyWith(isRecording: false, hasAudio: true));
     } else {
-      emit(state.copyWith(isRecording: false, hasAudio: false, recordedFilePath: null));
+      emit(state.copyWith(
+          isRecording: false, hasAudio: false, recordedFilePath: null));
     }
   }
 
@@ -72,7 +73,8 @@ class AddMoreDetailsBloc extends Bloc<AddMoreDetailsEvent, AddMoreDetailsState> 
   void _deleteAudio(DeleteAudioEvent event, Emitter emit) async {
     final file = File(state.recordedFilePath ?? '');
     if (await file.exists()) await file.delete();
-    emit(state.copyWith(recordedFilePath: null, hasAudio: false, isPlaying: false));
+    emit(state.copyWith(
+        recordedFilePath: null, hasAudio: false, isPlaying: false));
   }
 
   void _pickImage(PickImageEvent event, Emitter emit) async {
@@ -80,16 +82,18 @@ class AddMoreDetailsBloc extends Bloc<AddMoreDetailsEvent, AddMoreDetailsState> 
     if (picked != null) {
       final appDir = await getApplicationDocumentsDirectory();
       final fileName = "${DateTime.now().millisecondsSinceEpoch}.jpg";
-      final savedImage = await File(picked.path).copy('${appDir.path}/$fileName');
+      final savedImage =
+          await File(picked.path).copy('${appDir.path}/$fileName');
 
-      final updatedList = List<File>.from(state.selectedImages)..add(savedImage);
+      final updatedList = List<File>.from(state.selectedImages)
+        ..add(savedImage);
       emit(state.copyWith(selectedImages: updatedList));
     }
   }
 
-
   void _removeImage(RemoveImageEvent event, Emitter emit) {
-    final updatedList = List<File>.from(state.selectedImages)..removeAt(event.index);
+    final updatedList = List<File>.from(state.selectedImages)
+      ..removeAt(event.index);
     emit(state.copyWith(selectedImages: updatedList));
   }
 
@@ -97,16 +101,21 @@ class AddMoreDetailsBloc extends Bloc<AddMoreDetailsEvent, AddMoreDetailsState> 
     emit(state.copyWith(note: event.note));
   }
 
-
   Future<void> _saveDetailsToFirestore(
-      SaveDetailsToFirestoreEvent event,
-      Emitter<AddMoreDetailsState> emit,
-      ) async {
-    emit(state.copyWith(isSaving: true, ));
+    SaveDetailsToFirestoreEvent event,
+    Emitter<AddMoreDetailsState> emit,
+  ) async {
+    print('Saving details to Firestore...');
+    emit(state.copyWith(
+      isSaving: true,
+    ));
 
     final user = FirebaseAuth.instance.currentUser;
+    print(user);
     if (user == null) {
-      emit(state.copyWith(isSaving: false, ));
+      emit(state.copyWith(
+        isSaving: false,
+      ));
       return;
     }
 
@@ -130,7 +139,9 @@ class AddMoreDetailsBloc extends Bloc<AddMoreDetailsEvent, AddMoreDetailsState> 
           );
 
           try {
-            await audioRef.putFile(audioFile).timeout(const Duration(seconds: 30));
+            await audioRef
+                .putFile(audioFile)
+                .timeout(const Duration(seconds: 30));
             audioUrl = await audioRef.getDownloadURL();
             LogService.i('Audio upload successful: $audioUrl');
           } catch (e) {
@@ -180,21 +191,21 @@ class AddMoreDetailsBloc extends Bloc<AddMoreDetailsEvent, AddMoreDetailsState> 
           'createdAt': DateTime.now().toIso8601String(),
         });
 
-        emit(state.copyWith(isSaving: false, ));
+        emit(state.copyWith(
+          isSaving: false,
+        ));
       } else {
         emit(state.copyWith(
           isSaving: false,
         ));
       }
-
     } catch (e, stackTrace) {
-      LogService.e('Full error:',);
+      LogService.e(
+        'Full error:',
+      );
       emit(state.copyWith(
         isSaving: false,
       ));
     }
   }
-
-
-
 }

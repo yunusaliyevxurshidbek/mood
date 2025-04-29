@@ -2,7 +2,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mood_tracker/presentation/blocs/account_security/deactivate_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/auth/auth_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/forgot_password/forgot_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/personal_info/personal_info_cubit.dart';
@@ -21,8 +20,6 @@ import 'core/services/theme_mode_type.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 
-
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -35,16 +32,13 @@ void main() async {
   runApp(
     ChangeNotifierProvider(
       create: (context) => themeManager,
-      child:  MainApp(),
+      child: MainApp(),
     ),
   );
-
 }
-
 
 class MainApp extends StatelessWidget {
   final authRepository = AuthRepositoryLogin();
-
 
   @override
   Widget build(BuildContext context) {
@@ -54,13 +48,14 @@ class MainApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => AuthBloc(authRepository)),
         BlocProvider(create: (_) => SplashBloc()),
-        BlocProvider(create: (_) => SignInBloc(authRepository: AuthRepositoryImpl())),
-        BlocProvider(create: (_) => SignUpBloc(authRepository: AuthRepositoryImpl())),
+        BlocProvider(
+            create: (_) => SignInBloc(authRepository: AuthRepositoryImpl())),
+        BlocProvider(
+            create: (_) => SignUpBloc(authRepository: AuthRepositoryImpl())),
         BlocProvider(create: (_) => SetupBloc()),
         BlocProvider(create: (_) => ForgotPasswordBloc()),
         BlocProvider(create: (_) => PersonalInfoCubit()..fetchUserData()),
         BlocProvider(create: (_) => VolumeCubit()),
-        BlocProvider(create: (_) => AccountBloc()),
       ],
       child: ScreenUtilInit(
         designSize: const Size(430, 932),
