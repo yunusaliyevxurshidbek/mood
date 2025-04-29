@@ -15,8 +15,8 @@ class MoodWidget extends StatelessWidget {
         const thatText = "today";
         final formattedDate = todayFormatDate(DateTime.now());
 
-        context.go("/feeling_selection_page",extra: {
-          "tag" : thatText,
+        context.go("/feeling_selection_page", extra: {
+          "tag": thatText,
           'selectedDate': formattedDate,
         });
       },
@@ -25,7 +25,8 @@ class MoodWidget extends StatelessWidget {
         height: 120,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8), color: Colors.white),
-        padding: const EdgeInsets.only(left: 20, right: 20, top: 12, bottom: 16),
+        padding:
+            const EdgeInsets.only(left: 20, right: 20, top: 12, bottom: 16),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[

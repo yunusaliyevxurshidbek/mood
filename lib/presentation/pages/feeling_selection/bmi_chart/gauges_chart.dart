@@ -67,7 +67,9 @@ class _BMIScreenState extends State<BMIScreen> {
             width: 130,
           ),
 
-          const SizedBox(height: 20,),
+          const SizedBox(
+            height: 20,
+          ),
 
           // main_text:
           Text(
@@ -147,6 +149,11 @@ class _BMIScreenState extends State<BMIScreen> {
                       ),
                     ),
                   ],
+                  onAxisTapped: (details) {
+                    setState(() {
+                      _currentValue = details;
+                    });
+                  },
                   annotations: <GaugeAnnotation>[
                     _buildAnnotation(svgEmojis[0]['svgPath']!, -160, context),
                     _buildAnnotation(svgEmojis[1]['svgPath']!, -127, context),
@@ -163,10 +170,11 @@ class _BMIScreenState extends State<BMIScreen> {
     );
   }
 
-  GaugeAnnotation _buildAnnotation(String path, double angle, BuildContext context) {
+  GaugeAnnotation _buildAnnotation(
+      String path, double angle, BuildContext context) {
     return GaugeAnnotation(
       angle: angle,
-      positionFactor: 0.82,
+      positionFactor: 0.85,
       widget: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(100),
@@ -177,4 +185,3 @@ class _BMIScreenState extends State<BMIScreen> {
     );
   }
 }
-
