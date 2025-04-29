@@ -150,8 +150,6 @@ class AuthRepositoryImpl implements AuthRepository {
     }
   }
 
-
-
   Future<void> signInWithFacebook() async {
     try {
       final LoginResult result = await FacebookAuth.instance.login();
@@ -170,6 +168,13 @@ class AuthRepositoryImpl implements AuthRepository {
         final User? user = userCredential.user;
 
         if (user != null) {
+          await _firestore.collection('users').doc(user.uid).set({
+            'email': user.email,
+            'createdAt': DateTime.now().toString(),
+            'userId': user.uid,
+            'lastLoginAt': DateTime.now().toString(),
+            'signUpMethod': 'facebook',
+          }, SetOptions(merge: true));
           print("Facebook sign-in success: ${user.email}");
         }
       } else {
