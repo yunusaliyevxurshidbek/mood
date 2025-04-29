@@ -12,13 +12,36 @@ class Personalizing extends StatefulWidget {
   State<Personalizing> createState() => _PersonalizingState();
 }
 
-class _PersonalizingState extends State<Personalizing> {
+class _PersonalizingState extends State<Personalizing> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 3), () {
-      context.push("/");
-    });
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 5),
+    );
+
+    _animation = Tween<double>(begin: 0, end: 1).animate(_controller)
+      ..addListener(() {
+        setState(() {});
+      })
+      ..addStatusListener((status) {
+        if (status == AnimationStatus.completed) {
+          context.push("/");
+        }
+      });
+
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -53,10 +76,10 @@ class _PersonalizingState extends State<Personalizing> {
           CircularPercentIndicator(
             radius: 120.0,
             lineWidth: 20.0,
-            animation: true,
-            percent: 0.7,
+            animation: false,
+            percent: _animation.value,
             center: Text(
-              "70.0%",
+              "${(_animation.value * 100).toStringAsFixed(1)}%",
               style: GoogleFonts.urbanist(
                   fontWeight: FontWeight.bold, fontSize: 40.sp),
             ),

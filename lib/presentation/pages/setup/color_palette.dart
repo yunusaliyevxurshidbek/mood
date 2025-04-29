@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/blocs/setup/setup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/setup/setup_event.dart';
+import 'package:mood_tracker/presentation/pages/setup/components/shimmer_loading.dart';
 import '../../../data/models/edit_moods_model.dart';
 import '../../../data/repositories/fetch_palette_color.dart';
 import '../../../data/repositories/fetch_selected_emoji_pack.dart';
@@ -95,7 +96,7 @@ class _ColorPaletteState extends State<ColorPalette> {
                   const SizedBox(height: 10,),
 
                   if (isLoading)
-                    const CircularProgressIndicator()
+                    shimmerLoading()
                   else
                     ListView.builder(
                       shrinkWrap: true,
