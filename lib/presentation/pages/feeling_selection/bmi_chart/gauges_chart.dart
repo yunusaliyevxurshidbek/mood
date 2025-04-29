@@ -7,6 +7,10 @@ import 'package:syncfusion_flutter_gauges/gauges.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class BMIScreen extends StatefulWidget {
+  final Function(String) onSelectedTextChanged;
+
+  const BMIScreen({super.key, required this.onSelectedTextChanged});
+
   @override
   State<BMIScreen> createState() => _BMIScreenState();
 }
@@ -36,7 +40,6 @@ class _BMIScreenState extends State<BMIScreen> {
   ];
 
   double _currentValue = 22;
-
   int _getSvgIndex(double value) {
     if (value < 16) return 0;
     if (value < 22) return 1;
@@ -152,6 +155,8 @@ class _BMIScreenState extends State<BMIScreen> {
                   onAxisTapped: (details) {
                     setState(() {
                       _currentValue = details;
+                      final text = svgEmojis[_getSvgIndex(_currentValue)]['emojiText']!;
+                      widget.onSelectedTextChanged(text);
                     });
                   },
                   annotations: <GaugeAnnotation>[
@@ -165,6 +170,7 @@ class _BMIScreenState extends State<BMIScreen> {
               ],
             ),
           ),
+
         ],
       ),
     );
@@ -185,3 +191,4 @@ class _BMIScreenState extends State<BMIScreen> {
     );
   }
 }
+
