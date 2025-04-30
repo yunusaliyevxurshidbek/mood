@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mood_tracker/core/constants/app_colors.dart';
 
 import 'components/activity_count.dart';
 import 'components/average_daily_mood.dart';
 import 'components/best_worst.dart';
-import 'components/mood_chart.dart';
+import 'mood_chart/mood_chart.dart';
 import 'components/mood_count.dart';
 import 'components/mood_stability.dart';
 import 'components/top_item.dart';
@@ -25,6 +26,7 @@ class _InsightsState extends State<Insights> {
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
       appBar: AppBar(
+        surfaceTintColor: context.colors.onSecondary,
         backgroundColor: const Color(0xffF5F5F5),
         leading: Padding(
           padding: const EdgeInsets.only(left: 20, top: 10, bottom: 5),
@@ -57,6 +59,8 @@ class _InsightsState extends State<Insights> {
         padding: EdgeInsets.symmetric(vertical: 8, horizontal: 24),
         child: Column(
           children: <Widget>[
+
+            //! top_elements:
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
@@ -77,20 +81,32 @@ class _InsightsState extends State<Insights> {
                 ),
               ],
             ),
+
+            //! mood_chart:
             Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: MoodChart(),
             ),
+
+            //! mood_count:
             MoodCount(),
+
+            //! average_daily_mood:
             Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: AverageDailyMood(),
             ),
+
+            //! mood_stability:
             MoodStability(),
+
+            //! activities_count:
             Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: ActivityCount(),
             ),
+
+            //! best & worst:
             BestWorst()
           ],
         ),
