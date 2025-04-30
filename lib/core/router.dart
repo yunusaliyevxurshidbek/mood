@@ -200,5 +200,10 @@ final router = GoRouter(
       path: "/personalizing",
       builder: (context,state) => const Personalizing(),
     ),
+    GoRoute(
+      name: "feeling_selection",
+      path: "/feeling_selection",
+      builder: (context,state) => const FeelingSelectionPage(),
+    ),
   ],
 );

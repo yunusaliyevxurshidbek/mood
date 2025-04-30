@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/daily_activity.dart';
 import '../../../../core/constants/light_mode.dart';
+import '../../feeling_selection/feeling_selection_page.dart';
 import '../../select_date/select_date_bottom_sheet.dart';
 import '../../splash/components/clip_shadow.dart';
 import 'add_mood_dialog_shape.dart';
@@ -54,10 +56,7 @@ class _AddMoodButtonState extends State<AddMoodButton> {
                         setState(() {
                           isMenuOpen = false;
                         });
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const DailyActivity()),
-                        );
+                        context.push("/feeling_selection");
                       },
                       child: Row(
                         children: <Widget>[

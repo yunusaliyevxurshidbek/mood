@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/core/services/current_time_picker.dart';
+import 'package:mood_tracker/presentation/pages/record_daily_activity/daily_activity.dart';
 import 'bmi_chart/gauges_chart.dart';
 
 class FeelingSelectionPage extends StatefulWidget {
@@ -145,7 +146,7 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
                 color: context.colors.onPrimary,
                 child: GestureDetector(
                   onTap: () {
-                    // TODO:
+                    context.push("/daily_activity");
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
