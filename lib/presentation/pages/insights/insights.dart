@@ -8,9 +8,9 @@ import 'components/activity_count.dart';
 import 'components/average_daily_mood.dart';
 import 'components/best_worst.dart';
 import 'mood_chart/mood_chart.dart';
-import 'components/mood_count.dart';
 import 'components/mood_stability.dart';
 import 'components/top_item.dart';
+import 'mood_count/mood_count.dart';
 
 
 class Insights extends StatefulWidget {
