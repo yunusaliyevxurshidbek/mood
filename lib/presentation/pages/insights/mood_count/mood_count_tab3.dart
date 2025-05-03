@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 
+import '../charts/circular_chart.dart';
+
 class MoodCountTab3 extends StatefulWidget {
   const MoodCountTab3({super.key});
 
@@ -9,12 +11,10 @@ class MoodCountTab3 extends StatefulWidget {
 }
 
 class _MoodCountTab3State extends State<MoodCountTab3> {
+
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.yellow,
-      height: 50,
-      width: 120,
-    );
+    return  const CircularBarChart();
   }
 }
