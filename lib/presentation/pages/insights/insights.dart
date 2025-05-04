@@ -4,9 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 
-import 'components/activity_count.dart';
+import 'activity_count/activity_count.dart';
+import 'activity_count/best_worst.dart';
 import 'components/average_daily_mood.dart';
-import 'components/best_worst.dart';
 import 'mood_chart/mood_chart.dart';
 import 'components/mood_stability.dart';
 import 'components/top_item.dart';
@@ -55,13 +55,13 @@ class _InsightsState extends State<Insights> {
           )
         ],
       ),
-      body: const SingleChildScrollView(
-        padding: EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
         child: Column(
           children: <Widget>[
 
             //! top_elements:
-            Row(
+            const Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
                 TopItem(
@@ -83,31 +83,31 @@ class _InsightsState extends State<Insights> {
             ),
 
             //! mood_chart:
-            Padding(
+            const Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: MoodChart(),
             ),
 
             //! mood_count:
-            MoodCount(),
+            const MoodCount(),
 
             //! average_daily_mood:
-            Padding(
+            const Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: AverageDailyMood(),
             ),
 
             //! mood_stability:
-            MoodStability(),
+            const MoodStability(),
 
             //! activities_count:
             Padding(
-              padding: EdgeInsets.symmetric(vertical: 24),
+              padding: const EdgeInsets.symmetric(vertical: 24),
               child: ActivityCount(),
             ),
 
             //! best & worst:
-            BestWorst()
+            BestWorst(),
           ],
         ),
       ),
