@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/presentation/pages/insights/mood_chart/mood_chart.dart';
 
 import '../charts/bar_chart.dart';
 
@@ -13,13 +14,22 @@ class MoodChartTab1 extends StatefulWidget {
   State<MoodChartTab1> createState() => _MoodChartTab1State();
 }
 
-class _MoodChartTab1State extends State<MoodChartTab1> with TickerProviderStateMixin{
-  DateTime selectedDate = DateTime.now();
-
-
+class _MoodChartTab1State extends State<MoodChartTab1> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
-    return  Container(
+    final parentState = context.findAncestorStateOfType<MoodChartState>();
+    final selectedDate = parentState?.selectedDate ?? DateTime.now();
+    final selectedTabIndex = parentState?.selectedTabIndex ?? 0;
+
+    DateTime startDate;
+    if (selectedTabIndex == 1) {
+      startDate = DateTime(selectedDate.year, selectedDate.month, 1);
+    } else if (selectedTabIndex == 2) {
+      startDate = DateTime(selectedDate.year, selectedDate.month, 1);
+    } else {
+      startDate = selectedDate.subtract(Duration(days: selectedDate.weekday - 1));
+    }
+    return Container(
       padding: const EdgeInsets.symmetric(vertical: 5),
       decoration: BoxDecoration(
         color: context.colors.onPrimary,
@@ -31,12 +41,11 @@ class _MoodChartTab1State extends State<MoodChartTab1> with TickerProviderStateM
       child: Column(
         spacing: 10,
         children: [
-          //! bar_chart:
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             height: 260,
             color: context.colors.onPrimary,
-              child: MoodChart(startDate: selectedDate)
+            child: BarChartOfMoodChart(startDate: startDate),
           ),
         ],
       ),

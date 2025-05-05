@@ -3,23 +3,27 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/core/services/log_service.dart';
 import 'package:mood_tracker/presentation/pages/insights/mood_chart/mood_chart_tab2.dart';
 import 'package:mood_tracker/presentation/pages/insights/mood_chart/mood_chart_tab3.dart';
-import '../../../../core/constants/light_mode.dart';
+import '../components/month_navigator.dart';
 import '../components/week_navigator.dart';
+import '../components/year_navigator.dart';
 import 'mood_chart_tab1.dart';
 
 class MoodChart extends StatefulWidget {
   const MoodChart({super.key});
 
   @override
-  State<MoodChart> createState() => _MoodChartState();
+  State<MoodChart> createState() => MoodChartState();
 }
 
-class _MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
+class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
   DateTime selectedDate = DateTime.now();
   late TabController _topTabController;
   late TabController _tabController;
+  int selectedTabIndex = 0;
+
 
 
   @override
@@ -43,8 +47,20 @@ class _MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
     setState(() {
       selectedDate = newDate;
     });
+    LogService.i('Building chart with date: $selectedDate');
   }
 
+  void _changeMonth(DateTime newDate) {
+    setState(() {
+      selectedDate = newDate;
+    });
+  }
+
+  void _changeYear(DateTime newDate) {
+    setState(() {
+      selectedDate = newDate;
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -53,10 +69,11 @@ class _MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
         borderRadius: BorderRadius.circular(6.r)
       ),
       child: Column(
+        spacing: 10,
         children: [
           Container(
             width: 1.sw - 48,
-            padding: const EdgeInsets.only(left: 16, right: 16,top: 16,bottom: 10),
+            padding: const EdgeInsets.only(left: 16, right: 16,top: 16,),
             decoration: BoxDecoration(
                 color: const Color(0xffFFFFFF),
                 borderRadius: BorderRadius.only(
@@ -119,65 +136,65 @@ class _MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
                 const Divider(
                   color: Color(0xffEEEEEE),
                 ),
-
-                //! timer_tab_bar:
-                Container(
-                  height: 42,
-                  width: 1.sw - 80,
-                  decoration: BoxDecoration(
-                    color: const Color(0xffF5F5F5),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: TabBar(
-                    controller: _tabController,
-                    isScrollable: false,
-                    labelPadding: EdgeInsets.zero,
-                    indicatorPadding: EdgeInsets.zero,
-                    indicatorColor: Colors.transparent,
-                    dividerHeight: 0,
-                    tabs: List.generate(4, (index) {
-                      final labels = ['Weekly', 'Monthly', 'Yearly', 'Lifetime'];
-                      final isSelected = _tabController.index == index;
-                      return Tab(
-                        child: Container(
-                          alignment: Alignment.center,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: isSelected ? context.colors.primary : context.colors.onSecondary,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            labels[index],
-                            style: GoogleFonts.urbanist(
-                                color: isSelected ? context.colors.onPrimary : context.colors.scrim,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 15.sp
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
-                    onTap: (_) => setState(() {}),
-                  ),
-                ),
               ],
+            ),
+          ),
+
+          //! timer_tab_bar:
+          Container(
+            height: 42,
+            width: 1.sw - 80,
+            decoration: BoxDecoration(
+              color: const Color(0xffF5F5F5),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: TabBar(
+              controller: _tabController,
+              isScrollable: false,
+              labelPadding: EdgeInsets.zero,
+              indicatorPadding: EdgeInsets.zero,
+              indicatorColor: Colors.transparent,
+              dividerHeight: 0,
+              tabs: List.generate(4, (index) {
+                final labels = ['Weekly', 'Monthly', 'Yearly', 'Lifetime'];
+                final isSelected = _tabController.index == index;
+                return Tab(
+                  child: Container(
+                    alignment: Alignment.center,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: isSelected ? context.colors.primary : context.colors.onSecondary,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      labels[index],
+                      style: GoogleFonts.urbanist(
+                          color: isSelected ? context.colors.onPrimary : context.colors.scrim,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 15.sp
+                      ),
+                    ),
+                  ),
+                );
+              }),
+              onTap: (index) => setState(() {
+                selectedTabIndex = index;
+              }),
+
             ),
           ),
 
           //! week_navigator:
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: WeekNavigator(
-              selectedDate: selectedDate,
-              onWeekChanged: _changeWeek,
-            ),
+            child: getNavigatorWidget(),
           ),
 
           SizedBox(
-            height: 350,
+            height: 280,
             child: TabBarView(
               controller: _topTabController,
-               children: const [
+               children:  [
                  MoodChartTab1(),
                  MoodChartTab2(),
                  MoodChartTab3(),
@@ -188,4 +205,33 @@ class _MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
       ),
     );
   }
+
+  Widget getNavigatorWidget() {
+    switch (selectedTabIndex) {
+      case 0: // Weekly
+        return WeekNavigator(
+          selectedDate: selectedDate,
+          onWeekChanged: _changeWeek,
+        );
+      case 1: // Monthly
+        return MonthNavigator(
+          selectedDate: selectedDate,
+          onMonthChanged: _changeMonth,
+        );
+      case 2: // Yearly
+        return YearNavigator(
+          selectedDate: selectedDate,
+          onYearChanged: _changeYear,
+        );
+      default:
+        return Center(
+          child: Text("Overall",style: GoogleFonts.urbanist(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w600,
+            color: context.colors.scrim,
+          ),),
+        );
+    }
+  }
+
 }

@@ -4,7 +4,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/pages/insights/mood_count/mood_count_tab1.dart';
+import '../components/month_navigator.dart';
 import '../components/week_navigator.dart';
+import '../components/year_navigator.dart';
 import 'mood_count_tab2.dart';
 import 'mood_count_tab3.dart';
 
@@ -19,6 +21,7 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
   late TabController _topTabController;
   late TabController _tabController;
   DateTime selectedDate = DateTime.now();
+  int selectedTabIndex = 0;
 
   @override
   void initState() {
@@ -37,6 +40,17 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
     super.dispose();
   }
   void _changeWeek(DateTime newDate) {
+    setState(() {
+      selectedDate = newDate;
+    });
+  }
+
+  void _changeMonth(DateTime newDate) {
+    setState(() {
+      selectedDate = newDate;
+    });
+  }
+  void _changeYear(DateTime newDate) {
     setState(() {
       selectedDate = newDate;
     });
@@ -141,16 +155,15 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
                   ),
                 );
               }),
-              onTap: (_) => setState(() {}),
+              onTap: (index) => setState(() {
+                selectedTabIndex = index;
+              }),
             ),
           ),
 
 
           //! week_navigator
-          WeekNavigator(
-            selectedDate: selectedDate,
-            onWeekChanged: _changeWeek,
-          ),
+          getNavigatorWidget(),
 
 
           //! tab_bar_pages:
@@ -170,4 +183,31 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
     );
   }
 
+  Widget getNavigatorWidget() {
+    switch (selectedTabIndex) {
+      case 0: // Weekly
+        return WeekNavigator(
+          selectedDate: selectedDate,
+          onWeekChanged: _changeWeek,
+        );
+      case 1: // Monthly
+        return MonthNavigator(
+          selectedDate: selectedDate,
+          onMonthChanged: _changeMonth,
+        );
+      case 2: // Yearly
+        return YearNavigator(
+          selectedDate: selectedDate,
+          onYearChanged: _changeYear,
+        );
+      default:
+        return Center(
+          child: Text("Overall",style: GoogleFonts.urbanist(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w600,
+            color: context.colors.scrim,
+          ),),
+        );
+    }
+  }
 }

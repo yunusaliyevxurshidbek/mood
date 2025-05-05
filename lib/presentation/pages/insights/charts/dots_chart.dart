@@ -4,19 +4,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/presentation/pages/insights/charts/bar_chart.dart';
+import 'package:mood_tracker/presentation/pages/insights/mood_chart/mood_chart.dart';
 
 class MoodData {
-  final int day;
+  final String label;
   final int moodLevel;
   final Color color;
 
-  MoodData(this.day, this.moodLevel, this.color);
+  MoodData(this.label, this.moodLevel, this.color);
 }
 
 class DotsChart extends StatefulWidget {
   final DateTime startDate;
-  DotsChart({Key? key, required this.startDate}) : super(key: key);
+  DotsChart({Key? key, required this.startDate, required int displayMode}) : super(key: key);
 
   static const Map<int, Color> moodColors = {
     5: Color(0xFF4CAF50),
@@ -32,19 +35,55 @@ class DotsChart extends StatefulWidget {
 
 class _DotsChartState extends State<DotsChart> {
   late List<MoodData> moodData;
+  late int displayMode;
 
   @override
   void initState() {
     super.initState();
+    final parentState = context.findAncestorStateOfType<MoodChartState>();
+    displayMode = parentState?.selectedTabIndex ?? 0;
     moodData = generateMoodData();
   }
 
+  @override
+  void didUpdateWidget(DotsChart oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final parentState = context.findAncestorStateOfType<MoodChartState>();
+    final newDisplayMode = parentState?.selectedTabIndex ?? 0;
+
+    if(!DateUtils.isSameDay(
+      oldWidget.startDate,widget.startDate) || displayMode != newDisplayMode) {
+      setState(() {
+        displayMode = newDisplayMode;
+        moodData = generateMoodData();
+      });
+    }
+  }
+
   List<MoodData> generateMoodData() {
-    return List.generate(7, (index) {
-      DateTime date = widget.startDate.subtract(Duration(days: widget.startDate.weekday - 1)).add(Duration(days: index));
-      int moodLevel = Random().nextInt(5) + 1;
-      return MoodData(date.day, moodLevel, getMoodColor(moodLevel));
-    });
+    switch (displayMode) {
+      case 1:  //Monthly
+        final daysToShow = [1,4,8,12,16,20,24];
+        return daysToShow.map((day) {
+          DateTime date = DateTime(widget.startDate.year,widget.startDate.month,day);
+          int moodLevel = Random().nextInt(5) + 1;
+          return MoodData(day.toString(), moodLevel, getMoodColor(moodLevel));
+        }).toList();
+      case 2:  //Yearly
+        return List.generate(7, (index) {
+          final monthDate = DateTime(widget.startDate.year,widget.startDate.month - index);
+          final monthName = DateFormat("MMM").format(monthDate);
+          int moodLevel = Random().nextInt(5) + 1;
+          return MoodData(monthName, moodLevel, getMoodColor(moodLevel));
+        }).reversed.toList();
+      default:  //Weekly
+        final startDate = widget.startDate;
+        return List.generate(7, (index) {
+          DateTime date = startDate.add(Duration(days: index));
+          int moodLevel = Random().nextInt(5) + 1;
+          return MoodData(date.day.toString(), moodLevel, getMoodColor(moodLevel));
+        });
+    }
   }
 
   static const Map<int, Color> moodColors = {
@@ -141,19 +180,25 @@ class _DotsChartState extends State<DotsChart> {
                 final moodLevel = numSections - sectionIndex;
                 return Expanded(
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: moodData.map((data) {
-                      return data.moodLevel == moodLevel
-                          ? Container(
-                        width: circleSize,
-                        height: circleSize,
-                        decoration: BoxDecoration(
-                          color: data.color,
-                          shape: BoxShape.circle,
-                        ),
-                      )
-                          : const SizedBox(width: circleSize, height: circleSize);
-                    }).toList(),
+                    // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: List.generate(numDays, (dayIndex) {
+                      final data = moodData[dayIndex];
+                         return Expanded(
+                           child: Center(
+                             child: data.moodLevel == moodLevel
+                                 ? Container(
+                               width: circleSize,
+                               height: circleSize,
+                               decoration: BoxDecoration(
+                                 color: data.color,
+                                 shape: BoxShape.circle,
+                               ),
+                             )
+                                 : const SizedBox(width: circleSize, height: circleSize),
+
+                           ),
+                         );
+                    }),
                   ),
                 );
               })
@@ -166,7 +211,7 @@ class _DotsChartState extends State<DotsChart> {
                         return Expanded(
                           child: Center(
                             child: Text(
-                              data.day.toString(),
+                              data.label,
                               style: GoogleFonts.urbanist(
                                 fontWeight: FontWeight.w500,
                                 fontSize: 15.sp,

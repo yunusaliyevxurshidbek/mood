@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/pages/insights/charts/line_graph.dart';
 import '../components/week_navigator.dart';
+import 'mood_chart.dart';
 
 class MoodChartTab2 extends StatefulWidget {
   const MoodChartTab2({super.key});
@@ -18,6 +19,19 @@ class _MoodChartTab2State extends State<MoodChartTab2> {
 
   @override
   Widget build(BuildContext context) {
+    final parentState = context.findAncestorStateOfType<MoodChartState>();
+    final selectedDate = parentState?.selectedDate ?? DateTime.now();
+    final selectedTabIndex = parentState?.selectedTabIndex ?? 0;
+
+    DateTime startDate;
+    if (selectedTabIndex == 1) {
+      startDate = DateTime(selectedDate.year, selectedDate.month, 1);
+    } else if (selectedTabIndex == 2) {
+      startDate = DateTime(selectedDate.year, selectedDate.month, 1);
+    } else {
+      startDate = selectedDate.subtract(Duration(days: selectedDate.weekday - 1));
+    }
+
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
@@ -34,8 +48,7 @@ class _MoodChartTab2State extends State<MoodChartTab2> {
           //! dots_chart:
           SizedBox(
             height: 260,
-              child: LineGraph(startDate: selectedDate
-              )
+              child: LineGraph(startDate: selectedDate,displayMode: selectedTabIndex,)
           ),
         ],
       ),

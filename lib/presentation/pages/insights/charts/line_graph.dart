@@ -4,19 +4,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 
 class MoodData {
-  final int day;
+  final dynamic label;
   final int moodLevel;
   final Color color;
 
-  MoodData(this.day, this.moodLevel, this.color);
+  MoodData(this.label, this.moodLevel, this.color);
 }
 
 class LineGraph extends StatefulWidget {
   final DateTime startDate;
-  LineGraph({Key? key, required this.startDate}) : super(key: key);
+  final int displayMode;
+
+  const LineGraph({
+    super.key,
+    required this.startDate,
+    required this.displayMode,
+  });
 
   static const Map<int, Color> moodColors = {
     5: Color(0xFF4CAF50),
@@ -39,12 +46,47 @@ class _LineGraphState extends State<LineGraph> {
     moodData = generateMoodData();
   }
 
+  @override
+  void didUpdateWidget(LineGraph oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!DateUtils.isSameDay(oldWidget.startDate, widget.startDate) ||
+        oldWidget.displayMode != widget.displayMode) {
+      setState(() {
+        moodData = generateMoodData();
+      });
+    }
+  }
+
   List<MoodData> generateMoodData() {
-    return List.generate(7, (index) {
-      DateTime date = widget.startDate.subtract(Duration(days: widget.startDate.weekday - 1)).add(Duration(days: index));
-      int moodLevel = Random().nextInt(5) + 1;
-      return MoodData(date.day, moodLevel, getMoodColor(moodLevel));
-    });
+    switch (widget.displayMode) {
+      case 1: // Monthly
+        final daysToShow = [1, 4, 8, 12, 16, 20, 24];
+        return daysToShow.map((day) {
+          DateTime date = DateTime(widget.startDate.year, widget.startDate.month, day);
+          int moodLevel = Random().nextInt(5) + 1;
+          return MoodData(day, moodLevel, getMoodColor(moodLevel));
+        }).toList();
+
+      case 2: // Yearly
+        return List.generate(7, (index) {
+          final monthDate = DateTime(widget.startDate.year, widget.startDate.month - index);
+          final monthAbbreviation = DateFormat("MMM").format(monthDate);
+          int moodLevel = Random().nextInt(5) + 1;
+          return MoodData(
+              monthAbbreviation,
+              moodLevel,
+              getMoodColor(moodLevel)
+          );
+        }).reversed.toList();
+
+      default: // Weekly
+        return List.generate(7, (index) {
+          DateTime date = widget.startDate.subtract(Duration(days: widget.startDate.weekday - 1))
+              .add(Duration(days: index));
+          int moodLevel = Random().nextInt(5) + 1;
+          return MoodData(date.day, moodLevel, getMoodColor(moodLevel));
+        });
+    }
   }
 
   static const Map<int, Color> moodColors = {
@@ -127,10 +169,10 @@ class _LineGraphState extends State<LineGraph> {
         ),
         titlesData: FlTitlesData(
           show: true,
-          topTitles: AxisTitles(
+          topTitles: const AxisTitles(
             sideTitles: SideTitles(showTitles: false),
           ),
-          rightTitles: AxisTitles(
+          rightTitles: const AxisTitles(
             sideTitles: SideTitles(showTitles: false),
           ),
           bottomTitles: AxisTitles(
@@ -138,10 +180,11 @@ class _LineGraphState extends State<LineGraph> {
               showTitles: true,
               getTitlesWidget: (value, meta) {
                 if (value.toInt() >= 0 && value.toInt() < moodData.length) {
+                  final data = moodData[value.toInt()];
                   return Container(
                     margin: const EdgeInsets.only(top: 8),
                     child: Text(
-                      moodData[value.toInt()].day.toString(),
+                      data.label.toString(),
                       style: GoogleFonts.urbanist(
                         fontWeight: FontWeight.w500,
                         fontSize: 15.sp,
@@ -154,12 +197,12 @@ class _LineGraphState extends State<LineGraph> {
               },
             ),
           ),
-          leftTitles: AxisTitles(
+          leftTitles: const AxisTitles(
             sideTitles: SideTitles(showTitles: false),
           ),
         ),
         borderData: FlBorderData(show: false),
-        gridData: FlGridData(show: false),
+        gridData: const FlGridData(show: false),
         lineBarsData: [
           LineChartBarData(
             spots: moodData.asMap().entries.map((entry) {
