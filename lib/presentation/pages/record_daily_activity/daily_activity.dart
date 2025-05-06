@@ -11,12 +11,18 @@ import 'package:mood_tracker/presentation/blocs/daily_activity/daily_activity_st
 import 'package:mood_tracker/presentation/pages/record_daily_activity/widgets/emojis_loaded.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/widgets/shimmer_loading.dart';
 
+import '../../blocs/feeling_seelction/feeling_selection_bloc.dart';
+import '../../blocs/feeling_seelction/feeling_selection_event.dart';
+
 class DailyActivity extends StatelessWidget {
   const DailyActivity({super.key});
 
 
   @override
   Widget build(BuildContext context) {
+    final moodBloc = context.read<FeelingSelectionBloc>();
+    final selectedMood = context.watch<FeelingSelectionBloc>().state.selectedMood;
+
     return BlocProvider(
       create: (context) => DailyActivityBloc()..add(LoadCategories()),
       child: Scaffold(
@@ -82,7 +88,7 @@ class DailyActivity extends StatelessWidget {
                   listener: (context, state) {
                     if (state is DailyActivityLoaded && state.saveSuccess == true) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text("Your emojis saved!")),
+                        const SnackBar(content: Text("Your mood & emojis saved!")),
                       );
                     } else if (state is DailyActivityLoaded && state.saveError != null) {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -96,6 +102,10 @@ class DailyActivity extends StatelessWidget {
                     return GestureDetector(
                       onTap: () {
                         context.read<DailyActivityBloc>().add(const SaveSelectedEmojis());
+                         moodBloc.add(SaveMoodToFirestore(
+                          DateTime.now(),
+                          selectedMood
+                        ));
                         context.push("/addmoredetails");
                       },
                       child: Container(

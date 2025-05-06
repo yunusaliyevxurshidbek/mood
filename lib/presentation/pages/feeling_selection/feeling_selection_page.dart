@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/core/services/current_time_picker.dart';
-import 'package:mood_tracker/presentation/pages/record_daily_activity/daily_activity.dart';
+import 'package:mood_tracker/presentation/blocs/feeling_seelction/feeling_selection_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/feeling_seelction/feeling_selection_event.dart';
 import 'bmi_chart/gauges_chart.dart';
 
 class FeelingSelectionPage extends StatefulWidget {
-  const FeelingSelectionPage({super.key});
 
+  const FeelingSelectionPage({super.key});
   @override
   State<FeelingSelectionPage> createState() => _FeelingSelectionPageState();
 }
@@ -38,6 +40,9 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
 
   @override
   Widget build(BuildContext context) {
+    final moodBloc = context.read<FeelingSelectionBloc>();
+    final selectedMood = context.watch<FeelingSelectionBloc>().state.selectedMood;
+
     final data = GoRouterState.of(context).extra as Map<String, dynamic>?;
     final selectedDate = data?['selectedDate'] ?? '';
     final tag = data?['tag'] ?? '';
@@ -125,6 +130,8 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
                     // chart:
                     BMIScreen(
                       onSelectedTextChanged: (text) {
+                        moodBloc.add(MoodSelected(text));
+
                         setState(() {
                           selectedText = text;
                         });
@@ -146,6 +153,10 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
                 color: context.colors.onPrimary,
                 child: GestureDetector(
                   onTap: () {
+                    //! moodBloc.add(SaveMoodToFirestore(
+                    //   DateTime.now(),
+                    //   selectedMood
+                    // ));
                     context.push("/daily_activity");
                   },
                   child: Container(

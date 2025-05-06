@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mood_tracker/presentation/blocs/auth/auth_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/feeling_seelction/feeling_selection_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/forgot_password/forgot_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/mood_chart/mood_chart_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/mood_chart/mood_chart_event.dart';
 import 'package:mood_tracker/presentation/blocs/personal_info/personal_info_cubit.dart';
 import 'package:mood_tracker/presentation/blocs/setup/setup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_in/signin_bloc.dart';
@@ -56,6 +59,7 @@ class MainApp extends StatelessWidget {
         BlocProvider(create: (_) => ForgotPasswordBloc()),
         BlocProvider(create: (_) => PersonalInfoCubit()..fetchUserData()),
         BlocProvider(create: (_) => VolumeCubit()),
+        BlocProvider(create: (_) => FeelingSelectionBloc()),
       ],
       child: ScreenUtilInit(
         designSize: const Size(430, 932),
