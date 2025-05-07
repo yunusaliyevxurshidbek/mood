@@ -3,7 +3,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/pages/insights/mood_chart/mood_chart.dart';
-
 import '../charts/bar_chart.dart';
 
 
