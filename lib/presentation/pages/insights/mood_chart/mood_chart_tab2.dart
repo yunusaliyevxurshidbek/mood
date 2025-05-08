@@ -48,7 +48,7 @@ class _MoodChartTab2State extends State<MoodChartTab2> {
           //! dots_chart:
           SizedBox(
             height: 260,
-              child: LineGraph(startDate: selectedDate,displayMode: selectedTabIndex,)
+              child: LineChartOfMoodChart(startDate: selectedDate,)
           ),
         ],
       ),

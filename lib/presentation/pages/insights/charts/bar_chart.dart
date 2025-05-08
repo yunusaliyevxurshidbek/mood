@@ -19,6 +19,14 @@ class BarChartOfMoodChart extends StatefulWidget {
   final DateTime startDate;
   const BarChartOfMoodChart({Key? key, required this.startDate}) : super(key: key);
 
+  static const Map<String, double> moodValues = {
+    'Bad': 0.5,
+    'Not Good': 1.4,
+    'Okay': 2.3,
+    'Good': 3.2,
+    'Great': 4.1,
+  };
+
   static const Map<String, Color> moodColors = {
     'Great': Color(0xFF4CAF50),
     'Good': Color(0xFF8BC34A),
@@ -54,6 +62,16 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
     }
   }
 
+  String _cleanMoodString(String mood) {
+    if (mood.startsWith('Great')) return 'Great';
+    if (mood.startsWith('Good')) return 'Good';
+    if (mood.startsWith('Okay')) return 'Okay';
+    if (mood.startsWith('Not Good')) return 'Not Good';
+    if (mood.startsWith('Bad')) return 'Bad';
+
+    return mood;
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<MoodChartBloc, MoodChartBlocState>(
@@ -63,66 +81,97 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
         } else if (state is MoodChartError) {
           return Center(child: Text('Error: ${state.message}'));
         } else if (state is MoodChartLoaded) {
-          final counts = _countMoods(state.moodList);
-
           List<String> labels = [];
+          List<MoodData> moodDataList = [];
 
           switch (displayMode) {
             case 1: // Monthly
               final daysToShow = [1, 4, 8, 12, 16, 20, 24];
               labels = daysToShow.map((day) => day.toString()).toList();
+
+              for (int i = 0; i < labels.length; i++) {
+                final dayNumber = int.parse(labels[i]);
+
+                final moodForDay = state.moodList.where((mood) {
+                  final moodDate = DateTime.parse(mood.date.toString());
+                  return moodDate.day == dayNumber &&
+                      moodDate.month == widget.startDate.month &&
+                      moodDate.year == widget.startDate.year;
+                }).toList();
+
+                if (moodForDay.isNotEmpty) {
+                  final mood = moodForDay.first.mood;
+                  final cleanMood = _cleanMoodString(mood);
+                  final moodValue = BarChartOfMoodChart.moodValues[cleanMood] ?? 0;
+                  final color = BarChartOfMoodChart.moodColors[cleanMood] ?? Colors.grey;
+                  moodDataList.add(MoodData(labels[i], moodValue, color));
+                } else {
+                  moodDataList.add(MoodData(labels[i], 0, Colors.grey));
+                }
+              }
               break;
+
             case 2: // Yearly
               labels = List.generate(7, (index) {
                 final monthDate = DateTime(widget.startDate.year, widget.startDate.month - index);
                 return DateFormat("MMM").format(monthDate);
               }).reversed.toList();
+
+              for (int i = 0; i < labels.length; i++) {
+                final monthName = labels[i];
+                final monthNumber = DateFormat.MMM().parse(monthName).month;
+
+                final moodForMonth = state.moodList.where((mood) {
+                  final moodDate = DateTime.parse(mood.date.toString());
+                  return moodDate.month == monthNumber &&
+                      moodDate.year == widget.startDate.year;
+                }).toList();
+
+                if (moodForMonth.isNotEmpty) {
+                  final mood = moodForMonth.first.mood;
+                  final cleanMood = _cleanMoodString(mood);
+                  final moodValue = BarChartOfMoodChart.moodValues[cleanMood] ?? 0;
+                  final color = BarChartOfMoodChart.moodColors[cleanMood] ?? Colors.grey;
+                  moodDataList.add(MoodData(labels[i], moodValue, color));
+                } else {
+                  moodDataList.add(MoodData(labels[i], 0, Colors.grey));
+                }
+              }
               break;
+
             default: // Weekly
               labels = List.generate(7, (index) {
                 DateTime date = widget.startDate.add(Duration(days: index));
                 return date.day.toString();
               });
+
+              for (int i = 0; i < labels.length; i++) {
+                final date = widget.startDate.add(Duration(days: i));
+
+                final moodForDay = state.moodList.where((mood) {
+                  final moodDate = DateTime.parse(mood.date.toString());
+                  return moodDate.day == date.day &&
+                      moodDate.month == date.month &&
+                      moodDate.year == date.year;
+                }).toList();
+
+                if (moodForDay.isNotEmpty) {
+                  final mood = moodForDay.first.mood;
+                  final cleanMood = _cleanMoodString(mood);
+                  final moodValue = BarChartOfMoodChart.moodValues[cleanMood] ?? 0;
+                  final color = BarChartOfMoodChart.moodColors[cleanMood] ?? Colors.grey;
+                  moodDataList.add(MoodData(labels[i], moodValue, color));
+                } else {
+                  moodDataList.add(MoodData(labels[i], 0, Colors.grey));
+                }
+              }
           }
 
-          final moodCount = counts.values.toList();
-          final moodColors = [
-            const Color(0xFF4CAF50),
-            const Color(0xFF8BC34A),
-            const Color(0xFFFFC107),
-            const Color(0xFFFF9800),
-            const Color(0xFFF44336),
-          ];
-
-          final moodData = List.generate(labels.length, (index) {
-            if (index < moodCount.length) {
-              return MoodData(labels[index], moodCount[index], moodColors[index]);
-            } else {
-              return MoodData(labels[index], 0, Colors.grey);
-            }
-          });
-
-          return _buildChart(moodData);
+          return _buildChart(moodDataList);
         }
         return const SizedBox();
       },
     );
-  }
-
-  Map<String, int> _countMoods(List<MoodChartData> moods) {
-    final counts = {
-      'Great': 0,
-      'Good': 0,
-      'Okay': 0,
-      'Not Good': 0,
-      'Bad': 0,
-    };
-
-    for (final mood in moods) {
-      counts[mood.mood] = counts[mood.mood]! + 1;
-    }
-
-    return counts;
   }
 
   Widget _buildChart(List<MoodData> moodData) {
@@ -138,15 +187,24 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
                 child: BarChart(
                   BarChartData(
                     alignment: BarChartAlignment.spaceEvenly,
-                    maxY: 5,
+                    maxY: 4.8,
                     minY: 0,
                     barTouchData: BarTouchData(
                       enabled: true,
                       touchTooltipData: BarTouchTooltipData(
                         getTooltipItem: (group, groupIndex, rod, rodIndex) {
-                          final count = moodData[groupIndex].moodLevel;
+                          final moodValue = moodData[groupIndex].moodLevel;
+                          String moodText = '';
+
+                          if (moodValue == 0.5) moodText = 'Bad';
+                          else if (moodValue == 1.4) moodText = 'Not Good';
+                          else if (moodValue == 2.3) moodText = 'Okay';
+                          else if (moodValue == 3.2) moodText = 'Good';
+                          else if (moodValue == 4.1) moodText = 'Great';
+                          else moodText = 'No mood';
+
                           return BarTooltipItem(
-                            count.toString(),
+                            moodText,
                             const TextStyle(color: Colors.white, fontSize: 18),
                           );
                         },
@@ -194,7 +252,7 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
                         x: index,
                         barRods: [
                           BarChartRodData(
-                            toY: data.moodLevel.toDouble(),
+                            toY: data.moodLevel,
                             color: data.color,
                             width: 25,
                             borderRadius: const BorderRadius.only(
@@ -218,6 +276,7 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
 
   Widget _buildMoodColumn() {
     return Column(
+      spacing: 5,
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         SvgPicture.asset('assets/pack/1_5.svg', height: 30, width: 30),
@@ -225,6 +284,7 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
         SvgPicture.asset('assets/pack/1_3.svg', height: 30, width: 30),
         SvgPicture.asset('assets/pack/1_2.svg', height: 30, width: 30),
         SvgPicture.asset('assets/pack/1_1.svg', height: 30, width: 30),
+        SizedBox(height: 20,)
       ],
     );
   }
@@ -232,7 +292,7 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
 
 class MoodData {
   final String label;
-  final int moodLevel;
+  final double moodLevel;
   final Color color;
 
   MoodData(this.label, this.moodLevel, this.color);

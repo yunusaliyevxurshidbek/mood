@@ -45,23 +45,35 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  void _changeWeek(DateTime newDate) {
+  void _changeWeek(DateTime newDate,BuildContext context) {
     setState(() {
       selectedDate = newDate;
     });
+    context.read<MoodChartBloc>().add(LoadMoodData(
+      selectedDate: selectedDate,
+      selectedTabIndex: selectedTabIndex
+    ));
     LogService.i('Building chart with date: $selectedDate');
   }
 
-  void _changeMonth(DateTime newDate) {
+  void _changeMonth(DateTime newDate,BuildContext context) {
     setState(() {
       selectedDate = newDate;
     });
+    context.read<MoodChartBloc>().add(LoadMoodData(
+        selectedDate: selectedDate,
+        selectedTabIndex: selectedTabIndex
+    ));
   }
 
-  void _changeYear(DateTime newDate) {
+  void _changeYear(DateTime newDate,BuildContext context) {
     setState(() {
       selectedDate = newDate;
     });
+    context.read<MoodChartBloc>().add(LoadMoodData(
+        selectedDate: selectedDate,
+        selectedTabIndex: selectedTabIndex
+    ));
   }
   @override
   Widget build(BuildContext context) {
@@ -210,10 +222,16 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
                               ),
                             );
                           }),
-                          onTap: (index) =>
-                              setState(() {
-                                selectedTabIndex = index;
-                              }),
+                          onTap: (index) {
+                            setState(() {
+                              selectedTabIndex = index;
+                            });
+                            context.read<MoodChartBloc>().add(LoadMoodData(
+                              selectedDate: selectedDate,
+                              selectedTabIndex: selectedTabIndex,
+                            ));
+                          }
+
 
                         ),
                       ),
@@ -221,7 +239,7 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
                       //! week_navigator:
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: getNavigatorWidget(),
+                        child: getNavigatorWidget(context),
                       ),
 
                       SizedBox(
@@ -249,32 +267,34 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
     );
   }
 
-  Widget getNavigatorWidget() {
+  Widget getNavigatorWidget(BuildContext context) {
     switch (selectedTabIndex) {
       case 0: // Weekly
         return WeekNavigator(
           selectedDate: selectedDate,
-          onWeekChanged: _changeWeek,
+          onWeekChanged: (newDate) => _changeWeek(newDate, context),
         );
       case 1: // Monthly
         return MonthNavigator(
           selectedDate: selectedDate,
-          onMonthChanged: _changeMonth,
+          onMonthChanged: (newDate) => _changeMonth(newDate, context),
         );
       case 2: // Yearly
         return YearNavigator(
           selectedDate: selectedDate,
-          onYearChanged: _changeYear,
+          onYearChanged: (newDate) => _changeYear(newDate, context),
         );
       default:
         return Center(
-          child: Text("Overall",style: GoogleFonts.urbanist(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w600,
-            color: context.colors.scrim,
-          ),),
+          child: Text(
+            "Overall",
+            style: GoogleFonts.urbanist(
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w600,
+              color: context.colors.scrim,
+            ),
+          ),
         );
     }
   }
-
 }
