@@ -1,19 +1,14 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
+
+import '../../../../data/models/insight_models/average_daily_mood_model.dart';
 
 class AverageMoodChart extends StatelessWidget {
-  AverageMoodChart({super.key});
+  final List<AverageDailyMoodModel> moods;
 
-  final List<Map<String, dynamic>> moodList = [
-    {"day": "Mon", "value": 5},
-    {"day": "Tue", "value": 4},
-    {"day": "Wed", "value": 3},
-    {"day": "Thu", "value": 2},
-    {"day": "Fri", "value": 1},
-    {"day": "Sat", "value": 4},
-    {"day": "Sun", "value": 3},
-  ];
+   AverageMoodChart({super.key, required this.moods});
 
   static const Map<int, Color> moodColors = {
     5: Color(0xFF4CAF50),
@@ -33,6 +28,15 @@ class AverageMoodChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    List<Map<String, dynamic>> moodList = moods.map((mood) {
+      DateTime date = DateFormat("yyyy-MM-dd").parse(mood.date);
+      String day = DateFormat('E').format(date);
+      return {
+        'day': day,
+        'value': mood.value,
+      };
+    }).toList();
+
     return Column(
       children: [
         const SizedBox(height: 20),
@@ -41,7 +45,6 @@ class AverageMoodChart extends StatelessWidget {
             spacing: 10,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              //! emoji_column:
               Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: moodEmojis.map((emoji) {
@@ -54,8 +57,6 @@ class AverageMoodChart extends StatelessWidget {
                   );
                 }).toList(),
               ),
-
-              //! bar_chart:
               Expanded(
                 child: BarChart(
                   BarChartData(
@@ -66,9 +67,9 @@ class AverageMoodChart extends StatelessWidget {
                       enabled: true,
                       touchTooltipData: BarTouchTooltipData(
                         getTooltipItem: (group, groupIndex, rod, rodIndex) {
-                          final moodLevel = moodList[groupIndex]["value"];
+                          final value = moodList[groupIndex]["value"];
                           return BarTooltipItem(
-                            "${moodList[groupIndex]["day"]}: $moodLevel",
+                            "${moodList[groupIndex]["day"]}: ${value != 0 ? value : 'No data'}",
                             const TextStyle(
                               color: Colors.white,
                               fontSize: 14,
@@ -89,7 +90,8 @@ class AverageMoodChart extends StatelessWidget {
                         sideTitles: SideTitles(
                           showTitles: true,
                           getTitlesWidget: (value, meta) {
-                            if (value.toInt() >= 0 && value.toInt() < moodList.length) {
+                            if (value.toInt() >= 0 &&
+                                value.toInt() < moodList.length) {
                               return Padding(
                                 padding: const EdgeInsets.only(top: 8.0),
                                 child: Text(
@@ -115,7 +117,9 @@ class AverageMoodChart extends StatelessWidget {
                       final index = entry.key;
                       final day = entry.value;
                       final value = day["value"];
-                      final color = moodColors[value]!;
+                      final color = value > 0
+                          ? moodColors[value] ?? Colors.grey
+                          : Colors.grey;
                       return BarChartGroupData(
                         x: index,
                         barRods: [
