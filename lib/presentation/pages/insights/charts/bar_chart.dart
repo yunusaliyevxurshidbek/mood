@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,9 +6,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/presentation/pages/insights/components/insight_shimmer_loading.dart';
 import 'package:mood_tracker/presentation/pages/insights/mood_chart/mood_chart.dart';
-
-import '../../../../data/models/insight_models/mood_chart_data_model.dart';
 import '../../../blocs/mood_chart/mood_chart_bloc.dart';
 import '../../../blocs/mood_chart/mood_chart_state.dart';
 
@@ -77,7 +74,7 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
     return BlocBuilder<MoodChartBloc, MoodChartBlocState>(
       builder: (context, state) {
         if (state is MoodChartLoading) {
-          return const Center(child: CircularProgressIndicator());
+          return insightShimmerLoading(context);
         } else if (state is MoodChartError) {
           return Center(child: Text('Error: ${state.message}'));
         } else if (state is MoodChartLoaded) {
@@ -230,7 +227,7 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
                                   style: GoogleFonts.urbanist(
                                     fontWeight: FontWeight.w500,
                                     fontSize: 15.sp,
-                                    color: Colors.grey.shade700,
+                                    color: context.colors.greyScale700,
                                   ),
                                 ),
                               );

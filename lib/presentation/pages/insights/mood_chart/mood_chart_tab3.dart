@@ -46,7 +46,7 @@ class _MoodChartTab3State extends State<MoodChartTab3> {
         children: [
           SizedBox(
             height: 260,
-              child: DotsChart(startDate: selectedDate,displayMode: selectedTabIndex,)
+              child: DotsChart(startDate: selectedDate,)
           ),
         ],
       ),

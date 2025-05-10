@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:mood_tracker/presentation/pages/insights/components/insight_shimmer_loading.dart';
 
 import '../../../blocs/mood_chart/mood_chart_bloc.dart';
 import '../../../blocs/mood_chart/mood_chart_state.dart';
@@ -43,7 +44,7 @@ class _LineChartOfMoodChartState extends State<LineChartOfMoodChart> {
     return BlocBuilder<MoodChartBloc, MoodChartBlocState>(
       builder: (context, state) {
         if (state is MoodChartLoading) {
-          return const Center(child: CircularProgressIndicator());
+          return insightShimmerLoading(context);
         } else if (state is MoodChartError) {
           return Center(child: Text('Xatolik: ${state.message}'));
         } else if (state is MoodChartLoaded) {

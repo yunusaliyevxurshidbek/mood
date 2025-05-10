@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/presentation/blocs/mood_count/mood_count_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/mood_count/mood_count_state.dart';
 import 'package:mood_tracker/presentation/pages/insights/mood_count/mood_count_tab1.dart';
+import '../../../../core/services/log_service.dart';
+import '../../../blocs/mood_count/mood_count_event.dart';
 import '../components/month_navigator.dart';
 import '../components/week_navigator.dart';
 import '../components/year_navigator.dart';
@@ -18,9 +23,9 @@ class MoodCount extends StatefulWidget {
 }
 
 class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
+  DateTime selectedDate = DateTime.now();
   late TabController _topTabController;
   late TabController _tabController;
-  DateTime selectedDate = DateTime.now();
   int selectedTabIndex = 0;
 
   @override
@@ -39,25 +44,66 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
     _tabController.dispose();
     super.dispose();
   }
-  void _changeWeek(DateTime newDate) {
+
+  void _changeWeek(DateTime newDate, BuildContext context) {
     setState(() {
       selectedDate = newDate;
     });
+    context.read<MoodCountBloc>().add(LoadMoodCountData(
+        selectedDate: selectedDate,
+        selectedTabIndex: selectedTabIndex
+    ));
+    LogService.w('Building chart with date: $selectedDate');
   }
 
-  void _changeMonth(DateTime newDate) {
+  void _changeMonth(DateTime newDate, BuildContext context) {
     setState(() {
       selectedDate = newDate;
     });
+    context.read<MoodCountBloc>().add(LoadMoodCountData(
+        selectedDate: selectedDate,
+        selectedTabIndex: selectedTabIndex
+    ));
+    LogService.w('Building chart with date: $selectedDate');
   }
-  void _changeYear(DateTime newDate) {
+  void _changeYear(DateTime newDate, BuildContext context) {
     setState(() {
       selectedDate = newDate;
     });
+    context.read<MoodCountBloc>().add(LoadMoodCountData(
+        selectedDate: selectedDate,
+        selectedTabIndex: selectedTabIndex
+    ));
+    LogService.w('Building chart with date: $selectedDate');
   }
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return BlocProvider(
+      create: (context) => MoodCountBloc()..add(LoadMoodCountData(
+        selectedDate: selectedDate,
+        selectedTabIndex: selectedTabIndex,
+      )),
+      child: Builder(
+        builder: (context) {
+          return BlocBuilder<MoodCountBloc,MoodCountBlocState>(
+            builder: (context ,state) {
+              if(state is MoodCountLoading) {
+                return Center(child: CircularProgressIndicator(),);
+              } else if(state is MoodCountLoaded) {
+                return _buildMoodCount(context);
+              } else if (state is MoodCountError) {
+                   return Center(child: Text("Xatolik: ${state.message}"));
+              }
+              return const SizedBox();
+            }
+          );
+        }
+      ),
+    );
+  }
+
+  Widget _buildMoodCount(BuildContext context) {
+   return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(6.r),
@@ -155,15 +201,21 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
                   ),
                 );
               }),
-              onTap: (index) => setState(() {
-                selectedTabIndex = index;
-              }),
+                onTap: (index) {
+                  setState(() {
+                    selectedTabIndex = index;
+                  });
+                  context.read<MoodCountBloc>().add(LoadMoodCountData(
+                    selectedDate: selectedDate,
+                    selectedTabIndex: selectedTabIndex,
+                  ));
+                }
             ),
           ),
 
 
           //! week_navigator
-          getNavigatorWidget(),
+          getNavigatorWidget(context),
 
 
           //! tab_bar_pages:
@@ -171,7 +223,7 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
             height: 400,
             child: TabBarView(
               controller: _topTabController,
-              children: const [
+              children:  [
                 MoodCountTab1(),
                 MoodCountTab2(),
                 MoodCountTab3(),
@@ -183,22 +235,22 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
     );
   }
 
-  Widget getNavigatorWidget() {
+  Widget getNavigatorWidget(BuildContext context) {
     switch (selectedTabIndex) {
       case 0: // Weekly
         return WeekNavigator(
           selectedDate: selectedDate,
-          onWeekChanged: _changeWeek,
+          onWeekChanged: (newDate) => _changeWeek(newDate,context),
         );
       case 1: // Monthly
         return MonthNavigator(
           selectedDate: selectedDate,
-          onMonthChanged: _changeMonth,
+          onMonthChanged: (newDate) => _changeMonth(newDate,context),
         );
       case 2: // Yearly
         return YearNavigator(
           selectedDate: selectedDate,
-          onYearChanged: _changeYear,
+          onYearChanged:  (newDate) => _changeYear(newDate,context),
         );
       default:
         return Center(

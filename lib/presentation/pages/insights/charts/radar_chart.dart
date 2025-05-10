@@ -1,27 +1,38 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
-
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:mood_tracker/data/models/insight_models/mood_count_data_model.dart';
 
 class RadarChartPage extends StatelessWidget {
-  RadarChartPage({Key? key}) : super(key: key);
+  final List<MoodCountData> moodData;
+  RadarChartPage({Key? key, required this.moodData}) : super(key: key);
 
-  final List<int> values = [60, 28, 55, 113, 86];
-
-  final List<String> svgPaths = [
-    'assets/pack/1_1.svg',
-    'assets/pack/1_2.svg',
-    'assets/pack/1_3.svg',
-    'assets/pack/1_4.svg',
-    'assets/pack/1_5.svg',
-  ];
-
-  final int totalScore = 342;
+  final List<String> moodTypes = ["Bad", "Not Good", "Okay", "Good", "Great"];
 
   @override
   Widget build(BuildContext context) {
+    final counts = <String, int>{for (var type in moodTypes) type: 0};
+
+    for (var entry in moodData) {
+      final key = entry.mood.trim();
+      if (counts.containsKey(key)) {
+        counts[key] = counts[key]! + 1;
+      }
+    }
+
+    final values = moodTypes.map((type) => counts[type]!).toList();
+    final totalScore = values.fold(0, (sum, v) => sum + v);
+
+    final List<String> svgPaths = [
+      'assets/pack/1_1.svg',
+      'assets/pack/1_2.svg',
+      'assets/pack/1_3.svg',
+      'assets/pack/1_4.svg',
+      'assets/pack/1_5.svg',
+    ];
+
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(
@@ -51,7 +62,6 @@ class RadarChartPage extends StatelessWidget {
                     ],
                   ),
                 ),
-
                 Center(
                   child: Text(
                     totalScore.toString(),
@@ -62,11 +72,9 @@ class RadarChartPage extends StatelessWidget {
                     ),
                   ),
                 ),
-
                 ...List.generate(values.length, (index) {
                   final angle = (index * (2 * math.pi / values.length)) - math.pi / 2;
                   const radius = 105;
-
                   final dx = radius * math.cos(angle);
                   final dy = radius * math.sin(angle);
 
@@ -105,3 +113,4 @@ class RadarChartPage extends StatelessWidget {
     );
   }
 }
+

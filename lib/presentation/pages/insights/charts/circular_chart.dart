@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/data/models/insight_models/mood_count_data_model.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+
 
 class CircularChartData {
   CircularChartData(this.mood, this.value, this.svgPath, this.color);
+
   final String mood;
   final int value;
   final String svgPath;
@@ -13,7 +17,8 @@ class CircularChartData {
 }
 
 class CircularBarChart extends StatefulWidget {
-  const CircularBarChart({super.key});
+  final List<MoodCountData> moodData;
+  const CircularBarChart({Key? key, required this.moodData, }) : super(key: key);
 
   @override
   State<CircularBarChart> createState() => _CircularBarChartState();
@@ -25,19 +30,50 @@ class _CircularBarChartState extends State<CircularBarChart> {
 
   @override
   void initState() {
-    _chartData = getCircularChartData();
-    _tooltipBehavior = TooltipBehavior(enable: true);
     super.initState();
+    _tooltipBehavior = TooltipBehavior(enable: true);
+    _chartData = _buildChartData(widget.moodData);
   }
 
-  List<CircularChartData> getCircularChartData() {
-    return [
-      CircularChartData("Great", 86, 'assets/pack/1_5.svg', const Color(0xFF4AAF57)),
-      CircularChartData("Good", 113, 'assets/pack/1_4.svg', const Color(0xFF8BC255)),
-      CircularChartData("Okay", 55, 'assets/pack/1_3.svg', const Color(0xFFFFC02D)),
-      CircularChartData("Not Good", 28, 'assets/pack/1_2.svg', const Color(0xFFFF981F)),
-      CircularChartData("Bad", 60, 'assets/pack/1_1.svg', const Color(0xFFF54336)),
+  List<CircularChartData> _buildChartData(List<MoodCountData> moodData) {
+    const moodTypes = ["Great", "Good", "Okay", "Not Good", "Bad"];
+    const svgPaths = [
+      'assets/pack/1_5.svg',
+      'assets/pack/1_4.svg',
+      'assets/pack/1_3.svg',
+      'assets/pack/1_2.svg',
+      'assets/pack/1_1.svg',
     ];
+    const colors = [
+      Color(0xFF4AAF57), // Great
+      Color(0xFF8BC255), // Good
+      Color(0xFFFFC02D), // Okay
+      Color(0xFFFF981F), // Not Good
+      Color(0xFFF54336), // Bad
+    ];
+
+    final counts = <String, int>{for (var m in moodTypes) m: 0};
+
+    for (var entry in moodData) {
+      final key = entry.mood.trim();
+      if (counts.containsKey(key)) {
+        counts[key] = counts[key]! + 1;
+      }
+    }
+
+    final List<CircularChartData> data = [];
+    for (var i = 0; i < moodTypes.length; i++) {
+      final mood = moodTypes[i];
+      data.add(
+        CircularChartData(
+          mood,
+          counts[mood]!,
+          svgPaths[i],
+          colors[i],
+        ),
+      );
+    }
+    return data;
   }
 
   int get total => _chartData.fold(0, (sum, item) => sum + item.value);
@@ -55,41 +91,40 @@ class _CircularBarChartState extends State<CircularBarChart> {
                 SfCircularChart(
                   margin: EdgeInsets.zero,
                   tooltipBehavior: _tooltipBehavior,
-                  series: <CircularSeries>[
+                  series: [
                     RadialBarSeries<CircularChartData, String>(
                       dataSource: _chartData.reversed.toList(),
-                      maximumValue: 150,                                  //total.toDouble(),
+                      maximumValue: total.toDouble(),
                       radius: '100%',
                       gap: '8%',
                       cornerStyle: CornerStyle.bothCurve,
-                      xValueMapper: (CircularChartData data, _) => data.mood,
-                      yValueMapper: (CircularChartData data, _) => data.value,
-                      pointColorMapper: (CircularChartData data, _) => data.color,
+                      xValueMapper: (data, _) => data.mood,
+                      yValueMapper: (data, _) => data.value,
+                      pointColorMapper: (data, _) => data.color,
                       innerRadius: '30%',
-                      dataLabelSettings: const DataLabelSettings(isVisible: false),
+                      dataLabelSettings:
+                      const DataLabelSettings(isVisible: false),
                     ),
                   ],
                 ),
-                Positioned(
-                  child: Text(
-                    '$total',
-                    style: const TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                    ),
+                Text(
+                  '$total',
+                  style:  GoogleFonts.urbanist(
+                    fontSize: 35.sp,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 Positioned(
                   left: 20,
                   top: 60,
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: _chartData.map((data) {
                       return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 1.0),
+                        padding: const EdgeInsets.symmetric(vertical: 2.0),
                         child: Row(
                           spacing: 6,
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             Text.rich(
                               TextSpan(
