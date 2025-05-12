@@ -39,7 +39,6 @@ class AverageMoodChart extends StatelessWidget {
 
     return Column(
       children: [
-        const SizedBox(height: 20),
         Expanded(
           child: Row(
             spacing: 10,
@@ -47,16 +46,16 @@ class AverageMoodChart extends StatelessWidget {
             children: [
               Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: moodEmojis.map((emoji) {
-                  return Center(
-                    child: SvgPicture.asset(
-                      emoji["asset"],
-                      height: 30,
-                      width: 30,
-                    ),
-                  );
-                }).toList(),
+                children: [
+                  ...moodEmojis.map((emoji) => SvgPicture.asset(
+                    emoji["asset"],
+                    height: 30,
+                    width: 30,
+                  )),
+                  const SizedBox(height: 20,)
+                ],
               ),
+
               Expanded(
                 child: BarChart(
                   BarChartData(

@@ -3,5 +3,9 @@ class ActivityCountItem {
   final String label;
   final int value;
 
-  ActivityCountItem({required this.emoji, required this.label, required this.value});
+  ActivityCountItem({
+    required this.emoji,
+    required this.label,
+    required this.value,
+  });
 }
