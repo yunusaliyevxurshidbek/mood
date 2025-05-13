@@ -1,22 +1,15 @@
 import '../../../data/models/insight_models/activity_count.dart';
 
-abstract class MoodFilterState {}
+abstract class FilteredActivityCountState {}
+class FilteredActivityCountInitial extends FilteredActivityCountState {}
+class FilteredActivityCountLoading extends FilteredActivityCountState {}
+class FilteredActivityCountLoaded extends FilteredActivityCountState {
+  final List<ActivityCountModel> badEmojis;
+  final List<ActivityCountModel> goodEmojis;
 
-class MoodFilterInitial extends MoodFilterState {}
-
-class MoodFilterLoading extends MoodFilterState {}
-
-class MoodFilterLoaded extends MoodFilterState {
-  final List<ActivityCountModel> goodActivities;
-  final List<ActivityCountModel> badActivities;
-
-  MoodFilterLoaded({
-    required this.goodActivities,
-    required this.badActivities,
-  });
+  FilteredActivityCountLoaded(this.badEmojis, this.goodEmojis);
 }
-
-class MoodFilterError extends MoodFilterState {
+class FilteredActivityCountError extends FilteredActivityCountState {
   final String message;
-  MoodFilterError(this.message);
+  FilteredActivityCountError(this.message);
 }

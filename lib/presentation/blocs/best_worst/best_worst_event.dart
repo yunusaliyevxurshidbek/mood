@@ -1,6 +1,2 @@
-abstract class MoodFilterEvent {}
-
-class LoadMoodActivities extends MoodFilterEvent {
-  final String mood;
-  LoadMoodActivities(this.mood);
-}
+abstract class FilteredActivityCountEvent {}
+class LoadFilteredActivities extends FilteredActivityCountEvent {}
