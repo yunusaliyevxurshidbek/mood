@@ -192,15 +192,15 @@ class _YearInPixelsPageState extends State<YearInPixelsPage> {
   Color _moodColor(String mood) {
     switch (mood) {
       case 'Bad':
-        return Colors.red;
+        return const Color(0xFFF44336);
       case 'Not Good':
-        return Colors.yellow;
+        return const Color(0xFFFF9800);
       case 'Okay':
-        return Colors.orange;
+        return const Color(0xFFFFC107);
       case 'Good':
-        return Colors.green;
+        return const Color(0xFF8BC34A);
       case 'Great':
-        return Colors.green[800]!;
+        return const Color(0xFF4CAF50);
       default:
         return Colors.grey.shade200;
     }

@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../data/models/device_model.dart';
 import '../../../data/repositories/device_repository.dart';
 

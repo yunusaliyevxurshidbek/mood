@@ -14,6 +14,7 @@ import 'package:mood_tracker/presentation/blocs/setup/setup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_in/signin_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/sign_up/signup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/splash/splash_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/streaks_count/streak_count_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/volume/volume_cubit.dart';
 import 'package:provider/provider.dart';
 import 'core/constants/app_colors.dart';
@@ -64,6 +65,8 @@ class MainApp extends StatelessWidget {
         BlocProvider(create: (_) => FeelingSelectionBloc()),
         BlocProvider(create: (_) => AverageDailyBloc()),
         BlocProvider(create: (_) => CalendarBloc()),
+        BlocProvider(create: (_) => StreakCountBloc()),
+
 
 
       ],
