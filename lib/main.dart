@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,6 +10,7 @@ import 'package:mood_tracker/presentation/blocs/average_daily_mood/average_daily
 import 'package:mood_tracker/presentation/blocs/calendar/calendar_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/feeling_seelction/feeling_selection_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/forgot_password/forgot_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/internet_connection/connectivity_cubit.dart';
 import 'package:mood_tracker/presentation/blocs/mood_chart/mood_chart_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/mood_chart/mood_chart_event.dart';
 import 'package:mood_tracker/presentation/blocs/personal_info/personal_info_cubit.dart';
@@ -16,9 +20,12 @@ import 'package:mood_tracker/presentation/blocs/sign_up/signup_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/splash/splash_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/streaks_count/streak_count_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/volume/volume_cubit.dart';
+import 'package:mood_tracker/presentation/pages/internet_connection/connectivity_wrapper.dart';
+import 'package:mood_tracker/presentation/pages/home/home.dart';
 import 'package:provider/provider.dart';
 import 'core/constants/app_colors.dart';
 import 'core/router.dart';
+import 'core/services/log_service.dart';
 import 'core/services/notification_service.dart';
 import 'data/repositories/auth_repository_impl.dart';
 import 'data/repositories/check_user_login.dart';
@@ -66,20 +73,25 @@ class MainApp extends StatelessWidget {
         BlocProvider(create: (_) => AverageDailyBloc()),
         BlocProvider(create: (_) => CalendarBloc()),
         BlocProvider(create: (_) => StreakCountBloc()),
-
-
-
+        BlocProvider(create: (context) => ConnectivityCubit()),
       ],
       child: ScreenUtilInit(
         designSize: const Size(430, 932),
         builder: (_, child) {
-          return MaterialApp.router(
-            routerConfig: router,
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
-            darkTheme: AppTheme.dark,
-            // themeMode: themeManager.materialThemeMode,
-            themeMode: ThemeMode.light,
+          return BlocBuilder<ConnectivityCubit, ConnectivityStatus>(
+            builder: (context,connectivityState) {
+              return MaterialApp.router(
+                routerConfig: router,
+                debugShowCheckedModeBanner: false,
+                theme: AppTheme.light,
+                darkTheme: AppTheme.dark,
+                // themeMode: themeManager.materialThemeMode,
+                themeMode: ThemeMode.light,
+                builder: (context,child) {
+                  return ConnectivityWrapper(child: child ?? Container());
+                },
+              );
+            }
           );
         },
       ),

@@ -47,7 +47,6 @@ class _YearInPixelsPageState extends State<YearInPixelsPage> {
       builder: (context, state) {
         final List<AverageDailyMoodModel> moodList =
         state is MoodDataLoaded ? state.moods : [];
-        // Create a map date->mood for quick lookup
         final moodMap = {for (var m in moodList) m.date: m.mood};
 
         return Container(

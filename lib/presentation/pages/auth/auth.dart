@@ -23,6 +23,7 @@ class Auth extends StatelessWidget {
     return Scaffold(
           backgroundColor: const Color(0xffFFFFFF),
           appBar: AppBar(
+            surfaceTintColor: Colors.transparent,
             backgroundColor: Colors.transparent,
           ),
           extendBodyBehindAppBar: true,
@@ -56,91 +57,102 @@ class Auth extends StatelessWidget {
             child: Container(
               width: 1.sw,
               padding: const EdgeInsets.only(left: 24, right: 24, top: 30),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Column(
-                    children: <Widget>[
-                      Image.asset(
-                        "assets/logo_white.png",
-                        width: 0.5.sw,
-                      ),
-                      Text(
-                        "Let's Get Started!",
-                        style: GoogleFonts.urbanist(
-                            color: const Color(0xff212121),
-                            fontSize: 32.sp,
-                            height: 1.4,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      Text(
-                        "Let's dive into your account",
-                        style: GoogleFonts.urbanist(
-                          fontWeight: FontWeight.w400,
-                          fontSize: 18.sp,
-                          height: 1.4,
-                          color: const Color(0xff616161),
+              child: SingleChildScrollView(
+                child: Column(
+                  spacing: 10,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Column(
+                      children: <Widget>[
+                        Image.asset(
+                          "assets/logo_white.png",
+                          width: 0.5.sw,
                         ),
-                      )
-                    ],
-                  ),
-                  Column(
-                    children: <Widget>[
-                      SocialButton(
-                        text: "Continue with Google",
-                        bgColor: Colors.transparent,
-                        onClick: () async{
-                          context.read<AuthBloc>().add(GoogleSignInRequested());
+                        Text(
+                          "Let's Get Started!",
+                          style: GoogleFonts.urbanist(
+                              color: const Color(0xff212121),
+                              fontSize: 32.sp,
+                              height: 1.4,
+                              fontWeight: FontWeight.bold),
+                        ),
+                        Text(
+                          "Let's dive into your account",
+                          style: GoogleFonts.urbanist(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 18.sp,
+                            height: 1.4,
+                            color: const Color(0xff616161),
+                          ),
+                        )
+                      ],
+                    ),
+                    Column(
+                      spacing: 10,
+                      children: <Widget>[
+                        SocialButton(
+                          text: "Continue with Google",
+                          bgColor: Colors.transparent,
+                          onClick: () async{
+                            context.read<AuthBloc>().add(GoogleSignInRequested());
+                            },
+                          icon: "assets/images/google.png",
+                        ),
+
+                        // SocialButton(
+                        //   text: "Continue with Apple",
+                        //   bgColor: Colors.transparent,
+                        //   onClick: () {},
+                        //   icon: "assets/images/apple.png",
+                        // ),
+                        // const SizedBox(
+                        //   height: 10,
+                        // ),
+                        SocialButton(
+                          text: "Continue with Facebook",
+                          bgColor: Colors.transparent,
+                          onClick: () async{
+                            context.read<AuthBloc>().add(FacebookSignInRequested());
+                            },
+                          icon: "assets/images/facebook.png",
+                        ),
+                        SocialButton(
+                          text: "Guest Mode",
+                          bgColor: Colors.transparent,
+                          onClick: () async{
+                            context.read<AuthBloc>().add(GuestModeSignUpRequested());
                           },
-                        icon: "assets/images/google.png",
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      // SocialButton(
-                      //   text: "Continue with Apple",
-                      //   bgColor: Colors.transparent,
-                      //   onClick: () {},
-                      //   icon: "assets/images/apple.png",
-                      // ),
-                      // const SizedBox(
-                      //   height: 10,
-                      // ),
-                      SocialButton(
-                        text: "Continue with Facebook",
-                        bgColor: Colors.transparent,
-                        onClick: () async{
-                          context.read<AuthBloc>().add(FacebookSignInRequested());
+                          icon: "assets/images/guest_mode.png",
+                        ),
+                      ],
+                    ),
+                    Column(
+                      children: <Widget>[
+                        CustomButton(
+                          onClick: () {
+                            context.push("/sign_up");
                           },
-                        icon: "assets/images/facebook.png",
-                      )
-                    ],
-                  ),
-                  Column(
-                    children: <Widget>[
-                      CustomButton(
-                        onClick: () {
-                          context.push("/sign_up");
-                        },
-                        text: "Sign Up",
-                        bgColor: LightMode.main,
-                        color: Colors.white,
-                      ),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      CustomButton(
-                        onClick: () {
-                          context.push("/sign_in");
-                        },
-                        text: "Sign In",
-                        bgColor: LightMode.main.withOpacity(0.1),
-                        color: LightMode.main,
-                      )
-                    ],
-                  )
-                ],
+                          text: "Sign Up",
+                          bgColor: LightMode.main,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(
+                          height: 15,
+                        ),
+                        CustomButton(
+                          onClick: () {
+                            context.push("/sign_in");
+                          },
+                          text: "Sign In",
+                          bgColor: LightMode.main.withOpacity(0.1),
+                          color: LightMode.main,
+                        )
+                
+                      ],
+                    )
+                  ],
+                ),
               ),
             ),
           ),

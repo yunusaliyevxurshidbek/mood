@@ -7,3 +7,5 @@ class AuthLogoutRequested extends AuthEvent {}
 class GoogleSignInRequested extends AuthEvent {}
 
 class FacebookSignInRequested extends AuthEvent {}
+
+class GuestModeSignUpRequested extends AuthEvent {}

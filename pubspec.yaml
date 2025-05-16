@@ -49,6 +49,7 @@ dependencies:
   syncfusion_flutter_gauges: ^29.1.38
   intl_phone_field: ^3.2.0
   syncfusion_flutter_charts: ^29.1.38
+  lottie: ^3.3.1
 
 
   # state_management
@@ -77,6 +78,10 @@ dependencies:
   flutter_sound: ^9.28.0
   permission_handler: ^12.0.0+1
   timezone: ^0.10.0
+
+  # internet_connection:
+  connectivity_plus: ^6.1.4
+  internet_connection_checker: ^3.0.1
 
 
 
@@ -108,3 +113,4 @@ flutter:
     - assets/icons/
     - assets/pack/
     - assets/ringtones/
+    - assets/animations/

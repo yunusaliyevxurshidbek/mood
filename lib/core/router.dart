@@ -1,10 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mood_tracker/presentation/pages/auth/otp_verification.dart';
 import 'package:mood_tracker/presentation/pages/auth/secure.dart';
 import 'package:mood_tracker/presentation/pages/auth/success_auth.dart';
 import 'package:mood_tracker/presentation/pages/feeling_selection/feeling_selection_page.dart';
 import 'package:mood_tracker/presentation/pages/home/home.dart';
-import 'package:mood_tracker/presentation/pages/record_daily_activity/add_more_details.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/daily_activity.dart';
 import '../presentation/pages/account_security/account_security.dart';
 import '../presentation/pages/appearance/appearance.dart';
@@ -19,6 +19,7 @@ import '../presentation/pages/gallery/gallery.dart';
 import '../presentation/pages/help/menus/privacy_plicy.dart';
 import '../presentation/pages/help/menus/terms_service.dart';
 import '../presentation/pages/help/support.dart';
+import '../presentation/pages/internet_connection/offline_page.dart';
 import '../presentation/pages/loader/loader.dart';
 import '../presentation/pages/main/main.dart';
 import '../presentation/pages/manage_activities/manage_activities.dart';
@@ -204,6 +205,13 @@ final router = GoRouter(
       name: "feeling_selection",
       path: "/feeling_selection",
       builder: (context,state) => const FeelingSelectionPage(),
+    ),
+    GoRoute(
+      name: "offline_mode",
+      path: "/offline_mode",
+      pageBuilder: (context,state) => const MaterialPage(
+        child: OfflinePage()
+      ),
     ),
   ],
 );

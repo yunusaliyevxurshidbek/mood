@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../data/repositories/check_user_login.dart';
@@ -57,7 +58,36 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(AuthFailure(e.toString()));
       }
     });
+
+    // Guest Sign Up:
+    on<GuestModeSignUpRequested>((event, emit) async {
+      emit(AuthLoading());
+      try {
+        final userCredential = await FirebaseAuth.instance.signInAnonymously();
+        final user = userCredential.user;
+
+        if (user != null) {
+          await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+            'email': null,
+            'createdAt': DateTime.now().toIso8601String(),
+            'userId': user.uid,
+            'lastLoginAt': DateTime.now().toIso8601String(),
+            'signUpMethod': 'guest',
+          }, SetOptions(merge: true));
+
+          emit(Authenticated(user));
+          emit(AuthSuccess("Guest login successful!"));
+        } else {
+          emit(AuthFailure("Guest sign-in failed: user is null"));
+        }
+      } catch (e) {
+        emit(AuthFailure("Guest sign-in failed: $e"));
+      }
+    });
+
   }
+
+
 
   @override
   Future<void> close() {
