@@ -17,7 +17,6 @@ Future<void> saveDeviceInfoToFirestore() async {
         .collection('devices')
         .doc(deviceDetails['deviceId'])
         .set(deviceDetails, SetOptions(merge: true));
-
   } catch (e) {
     print('Error in saving DeviceInfo: $e');
     throw Exception("Couldn't save DeviceInfo: $e");

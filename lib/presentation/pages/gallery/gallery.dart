@@ -9,7 +9,6 @@ import 'package:mood_tracker/core/constants/app_colors.dart';
 import '../../../data/models/photo_gallery_model.dart';
 import '../../blocs/photo_gallery/gallery_cubit.dart';
 
-
 class Gallery extends StatelessWidget {
   const Gallery({super.key});
 
@@ -83,7 +82,8 @@ class Gallery extends StatelessWidget {
                           ),
                           const SizedBox(height: 10),
                           GridView.builder(
-                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                            gridDelegate:
+                                const SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 4,
                               crossAxisSpacing: 5,
                               mainAxisSpacing: 5,
@@ -95,13 +95,19 @@ class Gallery extends StatelessWidget {
                               return Image.network(
                                 post.images[imageIndex],
                                 fit: BoxFit.cover,
-                                loadingBuilder: (context, child, loadingProgress) {
+                                loadingBuilder:
+                                    (context, child, loadingProgress) {
                                   if (loadingProgress == null) return child;
                                   return Center(
                                     child: CircularProgressIndicator(
-                                      value: loadingProgress.expectedTotalBytes != null
-                                          ? loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes!
-                                          : null,
+                                      value:
+                                          loadingProgress.expectedTotalBytes !=
+                                                  null
+                                              ? loadingProgress
+                                                      .cumulativeBytesLoaded /
+                                                  loadingProgress
+                                                      .expectedTotalBytes!
+                                              : null,
                                     ),
                                   );
                                 },

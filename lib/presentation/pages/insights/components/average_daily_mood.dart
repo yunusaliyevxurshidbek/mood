@@ -16,46 +16,47 @@ class AverageDailyMood extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-     return Container(
-       width: double.infinity,
-       padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 16),
-       decoration: BoxDecoration(
-         borderRadius: BorderRadius.circular(8.r),
-         color: context.colors.onPrimary
-       ),
-       child: Column(
-         crossAxisAlignment: CrossAxisAlignment.start,
-         children: [
-           Text(
-             "Average Daily Mood",
-             style: GoogleFonts.urbanist(
-               color: context.colors.scrim,
-               fontSize: 16.sp,
-               fontWeight: FontWeight.bold,
-             ),
-           ),
-           Divider(thickness: 1,color: context.colors.dividerLight,),
-           SizedBox(
-             height: 200,
-               child: BlocProvider(
-                 create: (_) => AverageDailyBloc()..add(LoadCurrentWeekMoodData()),
-                   child:  BlocBuilder<AverageDailyBloc, AverageDailyState>(
-                     builder: (context, state) {
-                       if (state is AverageDailyLoaded) {
-                         return AverageMoodChart(moods: state.moodList);
-                       } else if (state is AverageDailyError) {
-                         return Text('Error: ${state.message}');
-                       } else if (state is AverageDailyLoading) {
-                         return insightShimmerLoading(context);
-                       } else {
-                         return Container();
-                       }
-                     },
-                   )
-               )
-           ),
-         ],
-       ),
-     );
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8.r),
+          color: context.colors.onPrimary),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Average Daily Mood",
+            style: GoogleFonts.urbanist(
+              color: context.colors.scrim,
+              fontSize: 16.sp,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Divider(
+            thickness: 1,
+            color: context.colors.dividerLight,
+          ),
+          SizedBox(
+              height: 200,
+              child: BlocProvider(
+                  create: (_) =>
+                      AverageDailyBloc()..add(LoadCurrentWeekMoodData()),
+                  child: BlocBuilder<AverageDailyBloc, AverageDailyState>(
+                    builder: (context, state) {
+                      if (state is AverageDailyLoaded) {
+                        return AverageMoodChart(moods: state.moodList);
+                      } else if (state is AverageDailyError) {
+                        return Text('Error: ${state.message}');
+                      } else if (state is AverageDailyLoading) {
+                        return insightShimmerLoading(context);
+                      } else {
+                        return Container();
+                      }
+                    },
+                  ))),
+        ],
+      ),
+    );
   }
 }

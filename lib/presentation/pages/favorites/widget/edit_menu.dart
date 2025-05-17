@@ -11,7 +11,7 @@ Widget buildPopupMenu(context) {
     icon: SvgPicture.asset("assets/icons/dots.svg"),
     onSelected: (value) => _handleMenuSelection(value, context),
     itemBuilder: (context) => [
-       PopupMenuItem(
+      PopupMenuItem(
           value: 'edit',
           child: Column(
             spacing: 15,
@@ -26,60 +26,67 @@ Widget buildPopupMenu(context) {
                   Text(
                     'Edit',
                     style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 18.sp,
-                    color: context.colors.scrim,
-                  ),
+                      fontWeight: FontWeight.w600,
+                      fontSize: 18.sp,
+                      color: context.colors.scrim,
+                    ),
                   ),
                 ],
               ),
-              Divider(height: 1,color: context.colors.dividerLight,),
+              Divider(
+                height: 1,
+                color: context.colors.dividerLight,
+              ),
             ],
-          )
-      ),
-       PopupMenuItem(
-           value: 'remove',
-           child: Column(
-             spacing: 15,
-             children: [
-               Row(
-                 mainAxisAlignment: MainAxisAlignment.start,
-                 spacing: 10,
-                 children: [
-                   SvgPicture.asset(
-                     "assets/icons/star_filled.svg",
-                   ),
-                   Text('Remove from Favorites',style: GoogleFonts.urbanist(
-                     fontWeight: FontWeight.w600,
-                     fontSize: 18.sp,
-                     color: context.colors.scrim,
-                   ),
-                   ),
-                 ],
-               ),
-               Divider(height: 1,color: context.colors.dividerLight,),
-
-             ],
-           )),
-       PopupMenuItem(
-           value: 'delete',
-           child: Row(
-             mainAxisAlignment: MainAxisAlignment.start,
-             spacing: 10,
-             children: [
-               SvgPicture.asset(
-                 "assets/icons/bin.svg",
-                 color: context.colors.alert,
-               ),
-               Text('Delete',style: GoogleFonts.urbanist(
-                 fontWeight: FontWeight.w600,
-                 fontSize: 18.sp,
-                 color: context.colors.alert,
-               ),
-               ),
-             ],
-           )
-       ),
+          )),
+      PopupMenuItem(
+          value: 'remove',
+          child: Column(
+            spacing: 15,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                spacing: 10,
+                children: [
+                  SvgPicture.asset(
+                    "assets/icons/star_filled.svg",
+                  ),
+                  Text(
+                    'Remove from Favorites',
+                    style: GoogleFonts.urbanist(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 18.sp,
+                      color: context.colors.scrim,
+                    ),
+                  ),
+                ],
+              ),
+              Divider(
+                height: 1,
+                color: context.colors.dividerLight,
+              ),
+            ],
+          )),
+      PopupMenuItem(
+          value: 'delete',
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            spacing: 10,
+            children: [
+              SvgPicture.asset(
+                "assets/icons/bin.svg",
+                color: context.colors.alert,
+              ),
+              Text(
+                'Delete',
+                style: GoogleFonts.urbanist(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18.sp,
+                  color: context.colors.alert,
+                ),
+              ),
+            ],
+          )),
     ],
   );
 }
@@ -87,13 +94,13 @@ Widget buildPopupMenu(context) {
 void _handleMenuSelection(String value, BuildContext context) {
   switch (value) {
     case 'edit':
-    // Edit logikasi
+      // Edit logikasi
       break;
     case 'delete':
-    // Delete logikasi
+      // Delete logikasi
       break;
     case 'share':
-    // Share logikasi
+      // Share logikasi
       break;
   }
 }

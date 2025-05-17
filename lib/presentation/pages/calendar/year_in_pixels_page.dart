@@ -13,7 +13,8 @@ import '../../blocs/calendar/calendar_event.dart';
 class YearInPixelsPage extends StatefulWidget {
   final DateTime initialYear;
 
-  const YearInPixelsPage({Key? key, required this.initialYear}) : super(key: key);
+  const YearInPixelsPage({Key? key, required this.initialYear})
+      : super(key: key);
 
   @override
   _YearInPixelsPageState createState() => _YearInPixelsPageState();
@@ -46,7 +47,7 @@ class _YearInPixelsPageState extends State<YearInPixelsPage> {
     return BlocBuilder<CalendarBloc, MoodDataState>(
       builder: (context, state) {
         final List<AverageDailyMoodModel> moodList =
-        state is MoodDataLoaded ? state.moods : [];
+            state is MoodDataLoaded ? state.moods : [];
         final moodMap = {for (var m in moodList) m.date: m.mood};
 
         return Container(
@@ -96,19 +97,33 @@ class _YearInPixelsPageState extends State<YearInPixelsPage> {
               //! months:
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: ['', 'J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
+                children: [
+                  '',
+                  'J',
+                  'F',
+                  'M',
+                  'A',
+                  'M',
+                  'J',
+                  'J',
+                  'A',
+                  'S',
+                  'O',
+                  'N',
+                  'D'
+                ]
                     .map((m) => SizedBox(
-                  width: 20,
-                  height: 22,
-                  child: Text(
-                    m,
-                    style: GoogleFonts.urbanist(
-                      fontSize: 12.sp,
-                      color: const Color(0xff616161),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ))
+                          width: 20,
+                          height: 22,
+                          child: Text(
+                            m,
+                            style: GoogleFonts.urbanist(
+                              fontSize: 12.sp,
+                              color: const Color(0xff616161),
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ))
                     .toList(),
               ),
 
@@ -134,7 +149,8 @@ class _YearInPixelsPageState extends State<YearInPixelsPage> {
               //! moods_count:
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: List.generate(5, (i) => _buildMoodLegendItem(i, moodList)),
+                children:
+                    List.generate(5, (i) => _buildMoodLegendItem(i, moodList)),
               ),
 
               Padding(

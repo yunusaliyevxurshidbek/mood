@@ -11,10 +11,10 @@ import 'package:mood_tracker/presentation/pages/insights/mood_chart/mood_chart.d
 import '../../../blocs/mood_chart/mood_chart_bloc.dart';
 import '../../../blocs/mood_chart/mood_chart_state.dart';
 
-
 class BarChartOfMoodChart extends StatefulWidget {
   final DateTime startDate;
-  const BarChartOfMoodChart({Key? key, required this.startDate}) : super(key: key);
+  const BarChartOfMoodChart({Key? key, required this.startDate})
+      : super(key: key);
 
   static const Map<String, double> moodValues = {
     'Bad': 0.5,
@@ -99,8 +99,10 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
                 if (moodForDay.isNotEmpty) {
                   final mood = moodForDay.first.mood;
                   final cleanMood = _cleanMoodString(mood);
-                  final moodValue = BarChartOfMoodChart.moodValues[cleanMood] ?? 0;
-                  final color = BarChartOfMoodChart.moodColors[cleanMood] ?? Colors.grey;
+                  final moodValue =
+                      BarChartOfMoodChart.moodValues[cleanMood] ?? 0;
+                  final color =
+                      BarChartOfMoodChart.moodColors[cleanMood] ?? Colors.grey;
                   moodDataList.add(MoodData(labels[i], moodValue, color));
                 } else {
                   moodDataList.add(MoodData(labels[i], 0, Colors.grey));
@@ -110,7 +112,8 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
 
             case 2: // Yearly
               labels = List.generate(7, (index) {
-                final monthDate = DateTime(widget.startDate.year, widget.startDate.month - index);
+                final monthDate = DateTime(
+                    widget.startDate.year, widget.startDate.month - index);
                 return DateFormat("MMM").format(monthDate);
               }).reversed.toList();
 
@@ -127,8 +130,10 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
                 if (moodForMonth.isNotEmpty) {
                   final mood = moodForMonth.first.mood;
                   final cleanMood = _cleanMoodString(mood);
-                  final moodValue = BarChartOfMoodChart.moodValues[cleanMood] ?? 0;
-                  final color = BarChartOfMoodChart.moodColors[cleanMood] ?? Colors.grey;
+                  final moodValue =
+                      BarChartOfMoodChart.moodValues[cleanMood] ?? 0;
+                  final color =
+                      BarChartOfMoodChart.moodColors[cleanMood] ?? Colors.grey;
                   moodDataList.add(MoodData(labels[i], moodValue, color));
                 } else {
                   moodDataList.add(MoodData(labels[i], 0, Colors.grey));
@@ -155,8 +160,10 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
                 if (moodForDay.isNotEmpty) {
                   final mood = moodForDay.first.mood;
                   final cleanMood = _cleanMoodString(mood);
-                  final moodValue = BarChartOfMoodChart.moodValues[cleanMood] ?? 0;
-                  final color = BarChartOfMoodChart.moodColors[cleanMood] ?? Colors.grey;
+                  final moodValue =
+                      BarChartOfMoodChart.moodValues[cleanMood] ?? 0;
+                  final color =
+                      BarChartOfMoodChart.moodColors[cleanMood] ?? Colors.grey;
                   moodDataList.add(MoodData(labels[i], moodValue, color));
                 } else {
                   moodDataList.add(MoodData(labels[i], 0, Colors.grey));
@@ -193,12 +200,18 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
                           final moodValue = moodData[groupIndex].moodLevel;
                           String moodText = '';
 
-                          if (moodValue == 0.5) moodText = 'Bad';
-                          else if (moodValue == 1.4) moodText = 'Not Good';
-                          else if (moodValue == 2.3) moodText = 'Okay';
-                          else if (moodValue == 3.2) moodText = 'Good';
-                          else if (moodValue == 4.1) moodText = 'Great';
-                          else moodText = 'No mood';
+                          if (moodValue == 0.5)
+                            moodText = 'Bad';
+                          else if (moodValue == 1.4)
+                            moodText = 'Not Good';
+                          else if (moodValue == 2.3)
+                            moodText = 'Okay';
+                          else if (moodValue == 3.2)
+                            moodText = 'Good';
+                          else if (moodValue == 4.1)
+                            moodText = 'Great';
+                          else
+                            moodText = 'No mood';
 
                           return BarTooltipItem(
                             moodText,
@@ -219,7 +232,8 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
                         sideTitles: SideTitles(
                           showTitles: true,
                           getTitlesWidget: (value, meta) {
-                            if (value.toInt() >= 0 && value.toInt() < moodData.length) {
+                            if (value.toInt() >= 0 &&
+                                value.toInt() < moodData.length) {
                               return Container(
                                 margin: const EdgeInsets.only(top: 8),
                                 child: Text(
@@ -281,7 +295,9 @@ class _BarChartOfMoodChartState extends State<BarChartOfMoodChart> {
         SvgPicture.asset('assets/pack/1_3.svg', height: 30, width: 30),
         SvgPicture.asset('assets/pack/1_2.svg', height: 30, width: 30),
         SvgPicture.asset('assets/pack/1_1.svg', height: 30, width: 30),
-        SizedBox(height: 20,)
+        SizedBox(
+          height: 20,
+        )
       ],
     );
   }

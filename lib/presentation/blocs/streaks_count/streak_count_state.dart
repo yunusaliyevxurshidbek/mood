@@ -9,7 +9,7 @@ class StreakCountLoaded extends StreakCountState {
   final int longestStreak;
   final int currentStreak;
 
-  StreakCountLoaded(this.lifetime,this.longestStreak,this.currentStreak);
+  StreakCountLoaded(this.lifetime, this.longestStreak, this.currentStreak);
 }
 
 class StreakCountError extends StreakCountState {}

@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/pages/account_security/widget/account_security_widget.dart';
 
-
 class AccountSecurity extends StatelessWidget {
   const AccountSecurity({super.key});
 
@@ -35,9 +34,9 @@ class AccountSecurity extends StatelessWidget {
         ),
       ),
       body: const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24,vertical: 8.0),
+        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8.0),
         child: AccountSecurityWidget(),
-      ) ,
+      ),
     );
   }
 }

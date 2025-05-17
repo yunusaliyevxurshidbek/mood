@@ -13,7 +13,8 @@ class Calendar extends StatefulWidget {
   State<Calendar> createState() => _CalendarState();
 }
 
-class _CalendarState extends State<Calendar> with SingleTickerProviderStateMixin {
+class _CalendarState extends State<Calendar>
+    with SingleTickerProviderStateMixin {
   int currentIndex = 0;
   late TabController _tabController;
 
@@ -107,7 +108,8 @@ class _CalendarState extends State<Calendar> with SingleTickerProviderStateMixin
           text,
           style: GoogleFonts.urbanist(
             fontSize: 14.sp,
-            color: currentIndex == index ? Colors.white : const Color(0xff212121),
+            color:
+                currentIndex == index ? Colors.white : const Color(0xff212121),
             fontWeight: FontWeight.w600,
           ),
         ),

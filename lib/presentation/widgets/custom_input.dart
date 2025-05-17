@@ -5,7 +5,11 @@ import 'package:google_fonts/google_fonts.dart';
 class CustomInput extends StatelessWidget {
   final TextEditingController? controller;
   final Function(String)? onChanged;
-  const CustomInput({super.key, this.controller,  this.onChanged, });
+  const CustomInput({
+    super.key,
+    this.controller,
+    this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,8 +19,7 @@ class CustomInput extends StatelessWidget {
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
           border: Border.all(width: 1, color: const Color(0xffeeeeee)),
-          color: const Color(0xffFAFAFA)
-      ),
+          color: const Color(0xffFAFAFA)),
       alignment: Alignment.center,
       child: TextField(
         controller: controller,
@@ -25,7 +28,8 @@ class CustomInput extends StatelessWidget {
         textAlign: TextAlign.center,
         style: GoogleFonts.urbanist(
             color: const Color(0xff212121),
-            fontSize: 32.sp, fontWeight: FontWeight.w700),
+            fontSize: 32.sp,
+            fontWeight: FontWeight.w700),
         decoration: InputDecoration(
             hintText: "Nickname",
             hintStyle: GoogleFonts.urbanist(

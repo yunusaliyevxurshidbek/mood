@@ -10,7 +10,6 @@ class UpdateAge extends SetupEvent {
   UpdateAge(this.age);
 }
 
-
 class UpdateGender extends SetupEvent {
   final String gender;
   UpdateGender(this.gender);
@@ -18,13 +17,14 @@ class UpdateGender extends SetupEvent {
 
 class UpdateEmojiTheme extends SetupEvent {
   final String emojiThemeId;
-   UpdateEmojiTheme(this.emojiThemeId);
+  UpdateEmojiTheme(this.emojiThemeId);
 }
 
 class UpdateColorPalette extends SetupEvent {
   final String colorPaletteId;
   UpdateColorPalette(this.colorPaletteId);
 }
+
 class UpdateRecordType extends SetupEvent {
   final String typeId;
   UpdateRecordType(this.typeId);
@@ -39,20 +39,16 @@ class UpdateReminderMinute extends SetupEvent {
   final int minute;
   UpdateReminderMinute(this.minute);
 }
+
 class UpdateSocialId extends SetupEvent {
   final String id;
   UpdateSocialId(this.id);
 }
 
-
-
-
 class ValidateStep extends SetupEvent {}
-
 
 class NextStep extends SetupEvent {}
 
 class PreviousStep extends SetupEvent {}
 
 class NavigateToPersonalizingPage extends SetupEvent {}
-

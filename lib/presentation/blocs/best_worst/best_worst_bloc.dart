@@ -5,22 +5,21 @@ import 'package:mood_tracker/presentation/blocs/best_worst/best_worst_event.dart
 import 'package:mood_tracker/presentation/blocs/best_worst/best_worst_state.dart';
 import '../../../data/models/insight_models/activity_count.dart';
 
-
-
-class FilteredActivityCountBloc extends Bloc<FilteredActivityCountEvent, FilteredActivityCountState> {
+class FilteredActivityCountBloc
+    extends Bloc<FilteredActivityCountEvent, FilteredActivityCountState> {
   FilteredActivityCountBloc() : super(FilteredActivityCountInitial()) {
     on<LoadFilteredActivities>(_onLoadFilteredActivities);
   }
 
   Future<void> _onLoadFilteredActivities(
-      LoadFilteredActivities event,
-      Emitter<FilteredActivityCountState> emit,
-      ) async {
+    LoadFilteredActivities event,
+    Emitter<FilteredActivityCountState> emit,
+  ) async {
     emit(FilteredActivityCountLoading());
     try {
       final user = FirebaseAuth.instance.currentUser;
       if (user == null) {
-        emit( FilteredActivityCountError("User not logged in!"));
+        emit(FilteredActivityCountError("User not logged in!"));
         return;
       }
 
@@ -69,5 +68,3 @@ class FilteredActivityCountBloc extends Bloc<FilteredActivityCountEvent, Filtere
     }
   }
 }
-
-

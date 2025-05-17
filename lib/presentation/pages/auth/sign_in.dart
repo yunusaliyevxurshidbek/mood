@@ -15,7 +15,6 @@ import '../../widgets/email_input.dart';
 import '../../widgets/password_input.dart';
 import '../../widgets/social_button.dart';
 
-
 class SignIn extends StatefulWidget {
   const SignIn({super.key});
 
@@ -37,13 +36,13 @@ class _SignInState extends State<SignIn> {
     _loadSavedCredentials();
   }
 
-  Future<void> _loadSavedCredentials() async{
+  Future<void> _loadSavedCredentials() async {
     final prefs = await SharedPreferences.getInstance();
     final savedEmail = prefs.getString("saved_email");
     final savedPassword = prefs.getString("saved_password");
     final rememberMe = prefs.getBool("remember_me") ?? false;
 
-    if(rememberMe && savedEmail != null && savedPassword != null) {
+    if (rememberMe && savedEmail != null && savedPassword != null) {
       setState(() {
         emailController.text = savedEmail;
         passwordController.text = savedPassword;
@@ -54,9 +53,9 @@ class _SignInState extends State<SignIn> {
     }
   }
 
-  Future<void> _saveCredentials() async{
+  Future<void> _saveCredentials() async {
     final prefs = await SharedPreferences.getInstance();
-    if(isChecked) {
+    if (isChecked) {
       await prefs.setString("saved_email", email);
       await prefs.setString("saved_password", password);
       await prefs.setBool("remember_me", true);
@@ -82,22 +81,24 @@ class _SignInState extends State<SignIn> {
         ),
       ),
       body: BlocListener<SignInBloc, SignInState>(
-        listener: (context,state) async{
+        listener: (context, state) async {
           if (state is SignInLoading) {
             showDialog(
               context: context,
               barrierDismissible: false,
-              builder: (context) => const Center(child: CircularProgressIndicator()),
+              builder: (context) =>
+                  const Center(child: CircularProgressIndicator()),
             );
-          } else if (state is SignInSuccess){
+          } else if (state is SignInSuccess) {
             try {
               await saveDeviceInfoToFirestore();
               LogService.i("Device info saved & Navigated to loader");
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(state.successMessage ?? "Login Successful!")),
+                SnackBar(
+                    content: Text(state.successMessage ?? "Login Successful!")),
               );
               context.go("/loader");
-            } catch (e){
+            } catch (e) {
               LogService.e("Error: $e");
             }
           } else if (state is SignInFailure) {
@@ -233,9 +234,10 @@ class _SignInState extends State<SignIn> {
                   SocialButton(
                     width: 80,
                     bgColor: Colors.transparent,
-                    onClick: () async{
-                      context.read<SignInBloc>().add(const GoogleSignUpRequested());
-
+                    onClick: () async {
+                      context
+                          .read<SignInBloc>()
+                          .add(const GoogleSignUpRequested());
                     },
                     icon: "assets/images/google.png",
                   ),
@@ -254,9 +256,10 @@ class _SignInState extends State<SignIn> {
                   SocialButton(
                     width: 80,
                     bgColor: Colors.transparent,
-                    onClick: () async{
-                      context.read<SignInBloc>().add(const FacebookSignUpRequested());
-
+                    onClick: () async {
+                      context
+                          .read<SignInBloc>()
+                          .add(const FacebookSignUpRequested());
                     },
                     icon: "assets/images/facebook.png",
                   )
@@ -269,8 +272,8 @@ class _SignInState extends State<SignIn> {
       bottomNavigationBar: Container(
         padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
         child: CustomButton(
-          onClick: () async{
-            if(isChecked) {
+          onClick: () async {
+            if (isChecked) {
               await _saveCredentials();
             }
             context.read<SignInBloc>().add(SignInRequested(
@@ -284,6 +287,7 @@ class _SignInState extends State<SignIn> {
       ),
     );
   }
+
   @override
   void dispose() {
     emailController.dispose();

@@ -20,7 +20,6 @@ class _FaqWidgetState extends State<FaqWidget> {
       child: Column(
         spacing: 15,
         children: [
-
           // search_field:
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -69,23 +68,28 @@ class _FaqWidgetState extends State<FaqWidget> {
           ),
           ExpandableContainer(
             title: "How does Lumio work?",
-            info: "Lumio is a mood tracking app that helps you monitor your emotions, log activities, and gain insights into your mental well-being.",
+            info:
+                "Lumio is a mood tracking app that helps you monitor your emotions, log activities, and gain insights into your mental well-being.",
           ),
           ExpandableContainer(
             title: "Is Lumio free to use?",
-            info: "Lumio is a mood tracking app that helps you monitor your emotions, log activities, and gain insights into your mental well-being.",
+            info:
+                "Lumio is a mood tracking app that helps you monitor your emotions, log activities, and gain insights into your mental well-being.",
           ),
           ExpandableContainer(
             title: "Can I use Lumio offline?",
-            info: "Lumio is a mood tracking app that helps you monitor your emotions, log activities, and gain insights into your mental well-being.",
+            info:
+                "Lumio is a mood tracking app that helps you monitor your emotions, log activities, and gain insights into your mental well-being.",
           ),
           ExpandableContainer(
             title: "Is my data secure with Lumio?",
-            info: "Lumio is a mood tracking app that helps you monitor your emotions, log activities, and gain insights into your mental well-being.",
+            info:
+                "Lumio is a mood tracking app that helps you monitor your emotions, log activities, and gain insights into your mental well-being.",
           ),
           ExpandableContainer(
             title: "Can I export my Lumio data?",
-            info: "Lumio is a mood tracking app that helps you monitor your emotions, log activities, and gain insights into your mental well-being.",
+            info:
+                "Lumio is a mood tracking app that helps you monitor your emotions, log activities, and gain insights into your mental well-being.",
           ),
         ],
       ),

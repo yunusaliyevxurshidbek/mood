@@ -5,16 +5,15 @@ import 'package:mood_tracker/data/models/insight_models/activity_count.dart';
 import 'package:mood_tracker/presentation/blocs/activity_count/activity_count_event.dart';
 import 'package:mood_tracker/presentation/blocs/activity_count/activity_count_state.dart';
 
-
 class ActivityCountBloc extends Bloc<ActivityCountEvent, ActivityCountState> {
   ActivityCountBloc() : super(ActivityCountInitial()) {
     on<LoadActivities>(_onLoadActivities);
   }
 
   Future<void> _onLoadActivities(
-      LoadActivities event,
-      Emitter<ActivityCountState> emit,
-      ) async {
+    LoadActivities event,
+    Emitter<ActivityCountState> emit,
+  ) async {
     emit(ActivityCountLoading());
     try {
       final user = FirebaseAuth.instance.currentUser;
@@ -43,8 +42,7 @@ class ActivityCountBloc extends Bloc<ActivityCountEvent, ActivityCountState> {
                 emojiData as Map<String, dynamic>,
               );
               allActivities.add(activity);
-            } catch (e) {
-            }
+            } catch (e) {}
           }
         }
       }

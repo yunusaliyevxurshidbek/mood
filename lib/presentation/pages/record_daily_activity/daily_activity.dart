@@ -22,15 +22,17 @@ class DailyActivity extends StatefulWidget {
 }
 
 class _DailyActivityState extends State<DailyActivity> {
-   @override
+  @override
   void initState() {
     super.initState();
     context.read<DailyActivityBloc>().add(LoadCategories());
   }
+
   @override
   Widget build(BuildContext context) {
     final moodBloc = context.read<FeelingSelectionBloc>();
-    final selectedMood = context.watch<FeelingSelectionBloc>().state.selectedMood;
+    final selectedMood =
+        context.watch<FeelingSelectionBloc>().state.selectedMood;
 
     return Scaffold(
       backgroundColor: context.colors.onSecondary,
@@ -48,42 +50,43 @@ class _DailyActivityState extends State<DailyActivity> {
         ),
       ),
       body: Stack(
-        children:[
+        children: [
           Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                "What have you done?",
-                style: GoogleFonts.urbanist(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 25.sp,
-                  color: context.colors.scrim,
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  "What have you done?",
+                  style: GoogleFonts.urbanist(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 25.sp,
+                    color: context.colors.scrim,
+                  ),
                 ),
-              ),
-              SizedBox(height: 20.h),
+                SizedBox(height: 20.h),
+                Expanded(
+                  child: BlocBuilder<DailyActivityBloc, DailyActivityState>(
+                    builder: (context, state) {
+                      final List<String> defaultCategory = ["Emotions", "Work"];
 
-              Expanded(
-                child: BlocBuilder<DailyActivityBloc, DailyActivityState>(
-                  builder: (context,state) {
-                    final List<String> defaultCategory = ["Emotions", "Work"];
+                      if (state is DailyActivityLoading) {
+                        return buildShimmerLoading(defaultCategory, context);
+                      } else if (state is DailyActivityError) {
+                        return Center(
+                          child: Text("Error: ${state.error}"),
+                        );
+                      } else if (state is DailyActivityLoaded) {
+                        return buildCategoriesList(state, context);
+                      }
 
-                    if (state is DailyActivityLoading) {
-                      return buildShimmerLoading(defaultCategory,context);
-                    } else if(state is DailyActivityError) {
-                      return Center(child: Text("Error: ${state.error}"),);
-                    } else if(state is DailyActivityLoaded) {
-                      return buildCategoriesList(state,context);
-                    }
-
-                    return const SizedBox();
-                  },
+                      return const SizedBox();
+                    },
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
           Positioned(
             left: 0,
             right: 0,
@@ -93,30 +96,35 @@ class _DailyActivityState extends State<DailyActivity> {
               color: context.colors.onPrimary,
               child: BlocConsumer<DailyActivityBloc, DailyActivityState>(
                 listener: (context, state) {
-                  if (state is DailyActivityLoaded && state.saveSuccess == true) {
+                  if (state is DailyActivityLoaded &&
+                      state.saveSuccess == true) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Your mood & emojis saved!")),
+                      const SnackBar(
+                          content: Text("Your mood & emojis saved!")),
                     );
-                  } else if (state is DailyActivityLoaded && state.saveError != null) {
+                  } else if (state is DailyActivityLoaded &&
+                      state.saveError != null) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text("Error: ${state.saveError}")),
                     );
                   }
                 },
                 builder: (context, state) {
-                  final isSaving = state is DailyActivityLoaded && state.isSaving;
+                  final isSaving =
+                      state is DailyActivityLoaded && state.isSaving;
 
                   return GestureDetector(
                     onTap: () {
-                      context.read<DailyActivityBloc>().add( const SaveSelectedEmojis());
-                       moodBloc.add(SaveMoodToFirestore(
-                        DateTime.now(),
-                        selectedMood
-                      ));
+                      context
+                          .read<DailyActivityBloc>()
+                          .add(const SaveSelectedEmojis());
+                      moodBloc.add(
+                          SaveMoodToFirestore(DateTime.now(), selectedMood));
                       context.push("/addmoredetails");
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 15, horizontal: 30),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(1000),

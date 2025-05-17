@@ -24,19 +24,26 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
 
   Color _getButtonColor(String text, BuildContext context) {
     switch (text) {
-      case 'Bad': return const Color(0xFFF54336);
-      case 'Not Good': return const Color(0xFFFF981F);
-      case 'Okay': return const Color(0xFFFFC02D);
-      case 'Good': return const Color(0xFF8BC255);
-      case 'Great': return const Color(0xFF4AAF57);
-      default: return context.colors.primary;
+      case 'Bad':
+        return const Color(0xFFF54336);
+      case 'Not Good':
+        return const Color(0xFFFF981F);
+      case 'Okay':
+        return const Color(0xFFFFC02D);
+      case 'Good':
+        return const Color(0xFF8BC255);
+      case 'Great':
+        return const Color(0xFF4AAF57);
+      default:
+        return context.colors.primary;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final moodBloc = context.read<FeelingSelectionBloc>();
-    final selectedMood = context.watch<FeelingSelectionBloc>().state.selectedMood;
+    final selectedMood =
+        context.watch<FeelingSelectionBloc>().state.selectedMood;
 
     final data = GoRouterState.of(context).extra as Map<String, dynamic>?;
     final rawDate = data?['selectedDate'] as DateTime?;
@@ -46,9 +53,12 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
     String dateLabel = '';
     if (rawDate != null) {
       final now = DateTime.now();
-      final isToday = rawDate.year == now.year && rawDate.month == now.month && rawDate.day == now.day;
+      final isToday = rawDate.year == now.year &&
+          rawDate.month == now.month &&
+          rawDate.day == now.day;
       final fmt = DateFormat('MMM d').format(rawDate);
-      dateLabel = isToday ? 'Today, $fmt' : DateFormat('MMM d, y').format(rawDate);
+      dateLabel =
+          isToday ? 'Today, $fmt' : DateFormat('MMM d, y').format(rawDate);
     }
 
     return Scaffold(
@@ -86,7 +96,6 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
                 ),
               ],
             ),
-
             Row(
               spacing: 5,
               children: [
@@ -100,12 +109,10 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
                 ),
                 SvgPicture.asset(
                   "assets/icons/clock.svg",
-
                   color: context.colors.scrim,
                 ),
               ],
             ),
-
           ],
         ),
       ),
@@ -148,7 +155,8 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
                   context.push('/daily_activity');
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),
@@ -171,4 +179,3 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
     );
   }
 }
-

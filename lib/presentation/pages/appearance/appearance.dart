@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/pages/appearance/widget/appearance_widget.dart';
 
-
 class AppAppearance extends StatefulWidget {
   const AppAppearance({super.key});
 
@@ -14,7 +13,6 @@ class AppAppearance extends StatefulWidget {
 }
 
 class _AppAppearanceState extends State<AppAppearance> {
-
   callAccountPage() {
     Navigator.pop(context);
   }
@@ -50,9 +48,8 @@ class _AppAppearanceState extends State<AppAppearance> {
       ),
       body: const SingleChildScrollView(
         child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24,vertical: 8),
-            child: AppearanceWidget()
-        ),
+            padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            child: AppearanceWidget()),
       ),
     );
   }

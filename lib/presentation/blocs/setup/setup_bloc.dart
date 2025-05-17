@@ -37,7 +37,6 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
       emit(state.copyWith(recordTypeIds: currentIds));
     });
 
-
     on<UpdateReminderHour>((event, emit) {
       emit(state.copyWith(reminderHour: event.hour));
     });
@@ -74,8 +73,8 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
     emit(state.copyWith(name: event.name, errorMessage: null));
   }
 
-
-  Future<void> _onValidateStep(ValidateStep event, Emitter<SetupState> emit) async {
+  Future<void> _onValidateStep(
+      ValidateStep event, Emitter<SetupState> emit) async {
     if (state.currentStep == 0) {
       if (state.name.isEmpty) {
         emit(state.copyWith(errorMessage: "Please,enter your Nickname!"));
@@ -84,7 +83,8 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
 
       bool isUnique = await isNicknameUnique(state.name);
       if (!isUnique) {
-        emit(state.copyWith(errorMessage: "This nickname is taken! Choose another one!"));
+        emit(state.copyWith(
+            errorMessage: "This nickname is taken! Choose another one!"));
         return;
       }
     }
@@ -99,11 +99,11 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
 
   void _onNextStep(NextStep event, Emitter<SetupState> emit) {
     if (state.currentStep < 8) {
-      pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.ease);
+      pageController.nextPage(
+          duration: const Duration(milliseconds: 300), curve: Curves.ease);
       emit(state.copyWith(currentStep: state.currentStep + 1));
     }
   }
-
 
   bool _isCurrentStepValid(int step) {
     switch (step) {
@@ -114,9 +114,11 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
       case 2:
         return state.age > 0;
       case 3:
-        return state.emojiThemeId != null && state.emojiThemeId!.trim().isNotEmpty;
+        return state.emojiThemeId != null &&
+            state.emojiThemeId!.trim().isNotEmpty;
       case 4:
-        return state.colorPaletteId != null && state.colorPaletteId!.trim().isNotEmpty;
+        return state.colorPaletteId != null &&
+            state.colorPaletteId!.trim().isNotEmpty;
       case 5:
         return state.recordTypeIds.isNotEmpty;
 
@@ -128,5 +130,4 @@ class SetupBloc extends Bloc<SetupEvent, SetupState> {
         return true;
     }
   }
-
 }

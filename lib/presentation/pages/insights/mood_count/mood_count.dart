@@ -22,7 +22,7 @@ class MoodCount extends StatefulWidget {
   State<MoodCount> createState() => _MoodCountState();
 }
 
-class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
+class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin {
   DateTime selectedDate = DateTime.now();
   late TabController _topTabController;
   late TabController _tabController;
@@ -50,9 +50,7 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
       selectedDate = newDate;
     });
     context.read<MoodCountBloc>().add(LoadMoodCountData(
-        selectedDate: selectedDate,
-        selectedTabIndex: selectedTabIndex
-    ));
+        selectedDate: selectedDate, selectedTabIndex: selectedTabIndex));
     LogService.w('Building chart with date: $selectedDate');
   }
 
@@ -61,49 +59,47 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
       selectedDate = newDate;
     });
     context.read<MoodCountBloc>().add(LoadMoodCountData(
-        selectedDate: selectedDate,
-        selectedTabIndex: selectedTabIndex
-    ));
+        selectedDate: selectedDate, selectedTabIndex: selectedTabIndex));
     LogService.w('Building chart with date: $selectedDate');
   }
+
   void _changeYear(DateTime newDate, BuildContext context) {
     setState(() {
       selectedDate = newDate;
     });
     context.read<MoodCountBloc>().add(LoadMoodCountData(
-        selectedDate: selectedDate,
-        selectedTabIndex: selectedTabIndex
-    ));
+        selectedDate: selectedDate, selectedTabIndex: selectedTabIndex));
     LogService.w('Building chart with date: $selectedDate');
   }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => MoodCountBloc()..add(LoadMoodCountData(
-        selectedDate: selectedDate,
-        selectedTabIndex: selectedTabIndex,
-      )),
-      child: Builder(
-        builder: (context) {
-          return BlocBuilder<MoodCountBloc,MoodCountBlocState>(
-            builder: (context ,state) {
-              if(state is MoodCountLoading) {
-                return Center(child: CircularProgressIndicator(),);
-              } else if(state is MoodCountLoaded) {
-                return _buildMoodCount(context);
-              } else if (state is MoodCountError) {
-                   return Center(child: Text("Xatolik: ${state.message}"));
-              }
-              return const SizedBox();
-            }
-          );
-        }
-      ),
+      create: (context) => MoodCountBloc()
+        ..add(LoadMoodCountData(
+          selectedDate: selectedDate,
+          selectedTabIndex: selectedTabIndex,
+        )),
+      child: Builder(builder: (context) {
+        return BlocBuilder<MoodCountBloc, MoodCountBlocState>(
+            builder: (context, state) {
+          if (state is MoodCountLoading) {
+            return Center(
+              child: CircularProgressIndicator(),
+            );
+          } else if (state is MoodCountLoaded) {
+            return _buildMoodCount(context);
+          } else if (state is MoodCountError) {
+            return Center(child: Text("Xatolik: ${state.message}"));
+          }
+          return const SizedBox();
+        });
+      }),
     );
   }
 
   Widget _buildMoodCount(BuildContext context) {
-   return Container(
+    return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(6.r),
@@ -144,13 +140,18 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
                         margin: const EdgeInsets.symmetric(horizontal: 2),
                         height: 32,
                         decoration: BoxDecoration(
-                          color: isSelected ? context.colors.primary : context.colors.onSecondary,
+                          color: isSelected
+                              ? context.colors.primary
+                              : context.colors.onSecondary,
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 6, horizontal: 12),
                         child: SvgPicture.asset(
                           iconPaths[index],
-                          color: isSelected ? context.colors.onPrimary : context.colors.component,
+                          color: isSelected
+                              ? context.colors.onPrimary
+                              : context.colors.component,
                         ),
                       ),
                     );
@@ -160,9 +161,7 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
             ],
           ),
 
-
           const Divider(color: Color(0xffEEEEEE)),
-
 
           //! timer_tab_bar:
           Container(
@@ -173,57 +172,57 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
               borderRadius: BorderRadius.circular(6),
             ),
             child: TabBar(
-              controller: _tabController,
-              isScrollable: false,
-              labelPadding: EdgeInsets.zero,
-              indicatorPadding: EdgeInsets.zero,
-              indicatorColor: Colors.transparent,
-              dividerHeight: 0,
-              tabs: List.generate(4, (index) {
-                final labels = ['Weekly', 'Monthly', 'Yearly', 'Lifetime'];
-                final isSelected = _tabController.index == index;
-                return Tab(
-                  child: Container(
-                    alignment: Alignment.center,
-                    height: 42,
-                    decoration: BoxDecoration(
-                      color: isSelected ? context.colors.primary : context.colors.onSecondary,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      labels[index],
-                      style: GoogleFonts.urbanist(
-                          color: isSelected ? context.colors.onPrimary : context.colors.scrim,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15.sp
+                controller: _tabController,
+                isScrollable: false,
+                labelPadding: EdgeInsets.zero,
+                indicatorPadding: EdgeInsets.zero,
+                indicatorColor: Colors.transparent,
+                dividerHeight: 0,
+                tabs: List.generate(4, (index) {
+                  final labels = ['Weekly', 'Monthly', 'Yearly', 'Lifetime'];
+                  final isSelected = _tabController.index == index;
+                  return Tab(
+                    child: Container(
+                      alignment: Alignment.center,
+                      height: 42,
+                      decoration: BoxDecoration(
+                        color: isSelected
+                            ? context.colors.primary
+                            : context.colors.onSecondary,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        labels[index],
+                        style: GoogleFonts.urbanist(
+                            color: isSelected
+                                ? context.colors.onPrimary
+                                : context.colors.scrim,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15.sp),
                       ),
                     ),
-                  ),
-                );
-              }),
+                  );
+                }),
                 onTap: (index) {
                   setState(() {
                     selectedTabIndex = index;
                   });
                   context.read<MoodCountBloc>().add(LoadMoodCountData(
-                    selectedDate: selectedDate,
-                    selectedTabIndex: selectedTabIndex,
-                  ));
-                }
-            ),
+                        selectedDate: selectedDate,
+                        selectedTabIndex: selectedTabIndex,
+                      ));
+                }),
           ),
-
 
           //! week_navigator
           getNavigatorWidget(context),
-
 
           //! tab_bar_pages:
           SizedBox(
             height: 400,
             child: TabBarView(
               controller: _topTabController,
-              children:  [
+              children: [
                 MoodCountTab1(),
                 MoodCountTab2(),
                 MoodCountTab3(),
@@ -240,25 +239,28 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin{
       case 0: // Weekly
         return WeekNavigator(
           selectedDate: selectedDate,
-          onWeekChanged: (newDate) => _changeWeek(newDate,context),
+          onWeekChanged: (newDate) => _changeWeek(newDate, context),
         );
       case 1: // Monthly
         return MonthNavigator(
           selectedDate: selectedDate,
-          onMonthChanged: (newDate) => _changeMonth(newDate,context),
+          onMonthChanged: (newDate) => _changeMonth(newDate, context),
         );
       case 2: // Yearly
         return YearNavigator(
           selectedDate: selectedDate,
-          onYearChanged:  (newDate) => _changeYear(newDate,context),
+          onYearChanged: (newDate) => _changeYear(newDate, context),
         );
       default:
         return Center(
-          child: Text("Overall",style: GoogleFonts.urbanist(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w600,
-            color: context.colors.scrim,
-          ),),
+          child: Text(
+            "Overall",
+            style: GoogleFonts.urbanist(
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w600,
+              color: context.colors.scrim,
+            ),
+          ),
         );
     }
   }

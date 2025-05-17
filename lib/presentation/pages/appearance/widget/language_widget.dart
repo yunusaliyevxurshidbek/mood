@@ -12,9 +12,7 @@ class LanguageWidget extends StatefulWidget {
 }
 
 class _LanguageWidgetState extends State<LanguageWidget> {
-
   int? selectedIndex = 0;
-
 
   List<String> listOfLanguages = [
     'English',
@@ -42,20 +40,19 @@ class _LanguageWidgetState extends State<LanguageWidget> {
       child: ListView.separated(
           shrinkWrap: true,
           itemCount: listOfLanguages.length,
-          separatorBuilder: (context,index) {
+          separatorBuilder: (context, index) {
             return index > -1
                 ? Divider(
-              thickness: 1,
-              color: context.colors.dividerLight,
-            )
+                    thickness: 1,
+                    color: context.colors.dividerLight,
+                  )
                 : const SizedBox.shrink();
           },
-          itemBuilder: (context,index) {
+          itemBuilder: (context, index) {
             return GestureDetector(
-              onTap: (){
+              onTap: () {
                 setState(() {
                   selectedIndex = index;
-
                 });
               },
               child: Column(
@@ -72,21 +69,20 @@ class _LanguageWidgetState extends State<LanguageWidget> {
                           fontSize: 20.sp,
                         ),
                       ),
-
-                      if (selectedIndex ==index)
+                      if (selectedIndex == index)
                         SvgPicture.asset(
                           "assets/icons/confirm.svg",
                           color: context.colors.primary,
                         ),
                     ],
                   ),
-                  const SizedBox(height: 10,),
+                  const SizedBox(
+                    height: 10,
+                  ),
                 ],
               ),
             );
-          }
-
-      ),
+          }),
     );
   }
 }

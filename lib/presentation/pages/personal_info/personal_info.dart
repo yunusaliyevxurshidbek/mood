@@ -12,7 +12,6 @@ class PersonalInfo extends StatefulWidget {
 }
 
 class _PersonalInfoState extends State<PersonalInfo> {
-
   callAccountPage() {
     Navigator.pop(context);
   }
@@ -49,7 +48,7 @@ class _PersonalInfoState extends State<PersonalInfo> {
       ),
       body: const SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24,vertical: 8),
+          padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
           child: PersonalInfoWidget(),
         ),
       ),

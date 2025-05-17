@@ -13,9 +13,9 @@ class AverageDailyBloc extends Bloc<AverageDailyEvent, AverageDailyState> {
   }
 
   Future<void> _onLoadCurrentWeekMoodData(
-      LoadCurrentWeekMoodData event,
-      Emitter<AverageDailyState> emit,
-      ) async {
+    LoadCurrentWeekMoodData event,
+    Emitter<AverageDailyState> emit,
+  ) async {
     emit(AverageDailyLoading());
 
     try {
@@ -62,10 +62,12 @@ class AverageDailyBloc extends Bloc<AverageDailyEvent, AverageDailyState> {
           weeklyMoods.add(AverageDailyMoodModel(
             date: dateKey,
             mood: 'None',
-          ));        }
+          ));
+        }
       }
 
-      LogService.i("Weekly moods: ${weeklyMoods.map((e) => e.toJson()).toList()}");
+      LogService.i(
+          "Weekly moods: ${weeklyMoods.map((e) => e.toJson()).toList()}");
       emit(AverageDailyLoaded(weeklyMoods));
     } catch (e) {
       emit(AverageDailyError(e.toString()));

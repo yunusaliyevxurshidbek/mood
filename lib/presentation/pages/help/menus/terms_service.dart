@@ -45,11 +45,9 @@ class _TermsServiceState extends State<TermsService> {
         ),
       ),
       body: const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24,vertical: 8),
+        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
         child: TermsServiceWidget(),
-
       ),
-
     );
   }
 }

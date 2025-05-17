@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
-
 abstract class AuthState {}
 
 class AuthInitial extends AuthState {}
@@ -12,6 +11,7 @@ class Authenticated extends AuthState {
 
   Authenticated(this.user);
 }
+
 class AuthSuccess extends AuthState {
   final String successMessage;
   AuthSuccess(this.successMessage);
@@ -24,4 +24,3 @@ class AuthFailure extends AuthState {
 
   AuthFailure(this.errorMessage);
 }
-

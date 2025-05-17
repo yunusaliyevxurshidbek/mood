@@ -14,7 +14,6 @@ import '../../select_date/select_date_bottom_sheet.dart';
 import '../../splash/components/clip_shadow.dart';
 import 'add_mood_dialog_shape.dart';
 
-
 class AddMoodButton extends StatefulWidget {
   const AddMoodButton({super.key});
 
@@ -58,9 +57,12 @@ class _AddMoodButtonState extends State<AddMoodButton> {
                     GestureDetector(
                       onTap: () {
                         final today = DateTime.now();
-                        final selectedDate = DateTime(today.year, today.month, today.day);
+                        final selectedDate =
+                            DateTime(today.year, today.month, today.day);
 
-                        context.read<DailyActivityBloc>().add(DateSelected(selectedDate));
+                        context
+                            .read<DailyActivityBloc>()
+                            .add(DateSelected(selectedDate));
                         LogService.i("Today: $selectedDate");
 
                         context.go(
@@ -71,7 +73,6 @@ class _AddMoodButtonState extends State<AddMoodButton> {
                           },
                         );
                       },
-
                       child: Row(
                         children: <Widget>[
                           SvgPicture.asset(
@@ -85,8 +86,7 @@ class _AddMoodButtonState extends State<AddMoodButton> {
                               style: GoogleFonts.urbanist(
                                   fontSize: 14.sp,
                                   color: Colors.black,
-                                  fontWeight: FontWeight.w500
-                              ),
+                                  fontWeight: FontWeight.w500),
                             ),
                           )
                         ],

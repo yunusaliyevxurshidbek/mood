@@ -13,7 +13,8 @@ class Birthday extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selectedAge = context.watch<SetupBloc>().state.age;
-    final controller = FixedExtentScrollController(initialItem: selectedAge - 5);
+    final controller =
+        FixedExtentScrollController(initialItem: selectedAge - 5);
 
     return Container(
       alignment: Alignment.topCenter,
@@ -54,8 +55,12 @@ class Birthday extends StatelessWidget {
                     child: Container(
                       decoration: BoxDecoration(
                         border: Border(
-                          top: BorderSide(width:2,color: context.colors.primary.withOpacity(0.8)),
-                          bottom: BorderSide(width:2,color: context.colors.primary.withOpacity(0.8)),
+                          top: BorderSide(
+                              width: 2,
+                              color: context.colors.primary.withOpacity(0.8)),
+                          bottom: BorderSide(
+                              width: 2,
+                              color: context.colors.primary.withOpacity(0.8)),
                         ),
                       ),
                     ),
@@ -71,7 +76,9 @@ class Birthday extends StatelessWidget {
                         "$age",
                         style: GoogleFonts.urbanist(
                           height: 1.5,
-                          color: selectedAge == age ? context.colors.primary : context.colors.scrim,
+                          color: selectedAge == age
+                              ? context.colors.primary
+                              : context.colors.scrim,
                           fontSize: 24.sp,
                           fontWeight: FontWeight.w700,
                         ),
@@ -97,5 +104,4 @@ class Birthday extends StatelessWidget {
       ),
     );
   }
-
 }

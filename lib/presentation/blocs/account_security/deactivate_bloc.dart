@@ -15,9 +15,9 @@ class AccountBloc extends Bloc<AccountEvent, AccountState> {
   }
 
   Future<void> _onDeactivateAccountRequested(
-      DeactivateAccountRequested event,
-      Emitter<AccountState> emit,
-      ) async {
+    DeactivateAccountRequested event,
+    Emitter<AccountState> emit,
+  ) async {
     emit(AccountLoading());
     try {
       final uid = FirebaseAuth.instance.currentUser?.uid;
@@ -39,22 +39,22 @@ class AccountBloc extends Bloc<AccountEvent, AccountState> {
   }
 
   Future<void> _onDeleteAccountRequested(
-      DeleteAccountRequested event,
-      Emitter<AccountState> emit,
-      ) async{
+    DeleteAccountRequested event,
+    Emitter<AccountState> emit,
+  ) async {
     emit(AccountLoading());
-    try{
+    try {
       final user = _auth.currentUser;
       if (user != null) {
         await _firestore.collection("users").doc(user.uid).delete();
-        
+
         await user.delete();
-        
+
         emit(AccountSuccess());
       } else {
         emit(const AccountFailure("User not found!"));
       }
-    } catch(e) {
+    } catch (e) {
       emit(AccountFailure(e.toString()));
     }
   }

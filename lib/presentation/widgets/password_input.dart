@@ -13,7 +13,8 @@ class PasswordInput extends StatelessWidget {
     super.key,
     this.text,
     required this.onChanged,
-    this.controller, this.obscureText,
+    this.controller,
+    this.obscureText,
   });
 
   @override
@@ -57,4 +58,3 @@ class PasswordInput extends StatelessWidget {
     );
   }
 }
-

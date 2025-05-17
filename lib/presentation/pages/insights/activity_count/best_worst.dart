@@ -67,7 +67,7 @@ class _BestWorstState extends State<BestWorst> {
               "Good",
               context.colors.primary,
               _isGoodExpanded,
-                  () => setState(() => _isGoodExpanded = !_isGoodExpanded),
+              () => setState(() => _isGoodExpanded = !_isGoodExpanded),
             ),
             const SizedBox(height: 12),
 
@@ -77,7 +77,7 @@ class _BestWorstState extends State<BestWorst> {
               "Bad",
               context.colors.error,
               _isBadExpanded,
-                  () => setState(() => _isBadExpanded = !_isBadExpanded),
+              () => setState(() => _isBadExpanded = !_isBadExpanded),
             ),
           ],
         ),
@@ -86,12 +86,12 @@ class _BestWorstState extends State<BestWorst> {
   }
 
   Widget _buildMoodSection(
-      BuildContext context,
-      String mood,
-      Color badgeColor,
-      bool expanded,
-      VoidCallback onToggle,
-      ) {
+    BuildContext context,
+    String mood,
+    Color badgeColor,
+    bool expanded,
+    VoidCallback onToggle,
+  ) {
     return BlocBuilder<FilteredActivityCountBloc, FilteredActivityCountState>(
       builder: (context, state) {
         if (state is FilteredActivityCountLoading) {
@@ -167,10 +167,10 @@ class _BestWorstState extends State<BestWorst> {
 
     final items = counts.entries
         .map((e) => ActivityCountItem(
-      emoji: e.key,
-      label: labels[e.key]!,
-      value: e.value,
-    ))
+              emoji: e.key,
+              label: labels[e.key]!,
+              value: e.value,
+            ))
         .toList();
 
     items.sort((a, b) => b.value.compareTo(a.value));
@@ -178,10 +178,10 @@ class _BestWorstState extends State<BestWorst> {
   }
 
   Widget _buildActivityGrid(
-      BuildContext context,
-      List<ActivityCountItem> items,
-      Color badgeColor,
-      ) {
+    BuildContext context,
+    List<ActivityCountItem> items,
+    Color badgeColor,
+  ) {
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),

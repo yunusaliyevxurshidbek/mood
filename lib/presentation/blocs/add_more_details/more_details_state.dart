@@ -17,18 +17,17 @@ class AddMoreDetailsState {
     required this.recordedFilePath,
     required this.note,
     required this.isSaving,
-
   });
 
   factory AddMoreDetailsState.initial() => AddMoreDetailsState(
-    selectedImages: [],
-    isRecording: false,
-    hasAudio: false,
-    isPlaying: false,
-    recordedFilePath: null,
-    note: '',
-    isSaving: false,
-  );
+        selectedImages: [],
+        isRecording: false,
+        hasAudio: false,
+        isPlaying: false,
+        recordedFilePath: null,
+        note: '',
+        isSaving: false,
+      );
 
   AddMoreDetailsState copyWith({
     List<File>? selectedImages,

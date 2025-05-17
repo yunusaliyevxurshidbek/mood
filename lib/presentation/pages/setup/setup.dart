@@ -110,9 +110,12 @@ class Setup extends StatelessWidget {
                       onClick: () {
                         if (state.currentStep == 7) {
                           saveToFirebase(context);
-                          context.read<SetupBloc>().add(NavigateToPersonalizingPage());
+                          context
+                              .read<SetupBloc>()
+                              .add(NavigateToPersonalizingPage());
                         } else {
-                          if (state.name.isNotEmpty && state.errorMessage == null) {
+                          if (state.name.isNotEmpty &&
+                              state.errorMessage == null) {
                             context.read<SetupBloc>().add(ValidateStep());
                           } else {
                             return null;

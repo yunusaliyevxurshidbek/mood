@@ -7,8 +7,6 @@ import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/blocs/volume/volume_cubit.dart';
 import '../../../../data/models/ringtone_model.dart';
 
-
-
 class RingtoneListPage extends StatefulWidget {
   final Ringtone? selectedRingtone;
 
@@ -25,7 +23,6 @@ class _RingtoneListPageState extends State<RingtoneListPage> {
     Ringtone(name: "Default", fileName: "notification_sound"),
   ];
 
-
   final AudioPlayer _audioPlayer = AudioPlayer();
   String? _playingRingtone;
 
@@ -39,15 +36,14 @@ class _RingtoneListPageState extends State<RingtoneListPage> {
       final volume = context.read<VolumeCubit>().state;
       await _audioPlayer.setVolume(volume);
 
-      await _audioPlayer.play(AssetSource('ringtones/${ringtone.fileName}.mp3'));
+      await _audioPlayer
+          .play(AssetSource('ringtones/${ringtone.fileName}.mp3'));
 
       setState(() {
         _playingRingtone = ringtone.name;
       });
     }
   }
-
-
 
   @override
   void dispose() {
@@ -74,7 +70,8 @@ class _RingtoneListPageState extends State<RingtoneListPage> {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         child: ListView.separated(
           itemCount: ringtones.length,
-          separatorBuilder: (_, __) => Divider(color: context.colors.dividerLight),
+          separatorBuilder: (_, __) =>
+              Divider(color: context.colors.dividerLight),
           itemBuilder: (context, index) {
             final ringtone = ringtones[index];
             final isSelected = widget.selectedRingtone?.name == ringtone.name;

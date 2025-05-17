@@ -32,8 +32,8 @@ class AverageDailyMoodModel {
   }
 
   Map<String, dynamic> toJson() => {
-    'date': date,
-    'mood': mood,
-    'value': value,
-  };
+        'date': date,
+        'mood': mood,
+        'value': value,
+      };
 }

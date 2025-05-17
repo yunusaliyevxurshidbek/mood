@@ -31,8 +31,6 @@ extension ContextExtensions on BuildContext {
   ColorScheme get colors => Theme.of(this).colorScheme;
 }
 
-
-
 //! for background: onSecondary
 //! for body containers: onPrimary
 
@@ -52,8 +50,6 @@ extension CustomColorScheme on ColorScheme {
   Color? get grey100 => Colors.grey[100];
   Color? get orange => const Color(0xFFFF981F);
 }
-
-
 
 final ColorScheme _lightColorScheme = const ColorScheme(
   brightness: Brightness.light,
@@ -155,4 +151,3 @@ final ColorScheme _darkColorScheme = const ColorScheme(
   inversePrimary: Color(0xFF4A5A6B),
   surfaceTint: Color(0xFF9FC9FF),
 );
-

@@ -13,9 +13,6 @@ class Monthly extends StatefulWidget {
 }
 
 class _MonthlyState extends State<Monthly> {
-
-
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -95,10 +92,10 @@ class _MonthlyState extends State<Monthly> {
                       context,
                       MaterialPageRoute(builder: (context) => PaymentPage()),
                     );
-
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 15, horizontal: 30),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(1000),
@@ -108,7 +105,7 @@ class _MonthlyState extends State<Monthly> {
                       r"Continue - $4.99",
                       style: GoogleFonts.urbanist(
                         fontWeight: FontWeight.w700,
-                        color:  Color(0xFFFFFFFF),
+                        color: Color(0xFFFFFFFF),
                         fontSize: 14.sp,
                       ),
                     ),

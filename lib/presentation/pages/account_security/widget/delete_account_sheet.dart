@@ -16,22 +16,28 @@ void confirmDelete(BuildContext context) {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child:  Text("Cancel",style: GoogleFonts.urbanist(
-            fontWeight: FontWeight.w600,
-            fontSize: 20.sp,
-            color: context.colors.scrim,
-          ),),
+          child: Text(
+            "Cancel",
+            style: GoogleFonts.urbanist(
+              fontWeight: FontWeight.w600,
+              fontSize: 20.sp,
+              color: context.colors.scrim,
+            ),
+          ),
         ),
         TextButton(
           onPressed: () {
             Navigator.pop(ctx);
             context.read<AccountBloc>().add(DeleteAccountRequested());
           },
-          child:  Text("Delete",style: GoogleFonts.urbanist(
-            fontWeight: FontWeight.w600,
-            fontSize: 20.sp,
-            color: context.colors.error,
-          ),),
+          child: Text(
+            "Delete",
+            style: GoogleFonts.urbanist(
+              fontWeight: FontWeight.w600,
+              fontSize: 20.sp,
+              color: context.colors.error,
+            ),
+          ),
         ),
       ],
     ),

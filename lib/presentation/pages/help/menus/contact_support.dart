@@ -44,8 +44,8 @@ class _ContactSupportState extends State<ContactSupport> {
           ),
         ),
       ),
-      body:  Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24,vertical: 8),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
         child: Column(
           spacing: 15,
           children: [
@@ -73,11 +73,9 @@ class _ContactSupportState extends State<ContactSupport> {
               icon: "assets/icons/instagram-3.svg",
               title: "Instagram",
             ),
-
           ],
         ),
       ),
-
     );
   }
 }

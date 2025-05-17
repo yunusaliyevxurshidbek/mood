@@ -7,7 +7,6 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/constants/menu_constants.dart';
 import 'logout_dialog.dart';
 
-
 class Menu3 extends StatelessWidget {
   const Menu3({super.key});
 

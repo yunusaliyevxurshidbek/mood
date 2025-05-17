@@ -16,14 +16,13 @@ import '../../widgets/custom_button.dart';
 import 'components/clip_shadow.dart';
 import 'components/custom_container.dart';
 
-
 class Splash extends StatelessWidget {
   const Splash({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<SplashBloc,SplashState>(
-      builder: (context,state) {
+    return BlocBuilder<SplashBloc, SplashState>(
+      builder: (context, state) {
         final bloc = context.read<SplashBloc>();
         return Scaffold(
             backgroundColor: LightMode.main,
@@ -41,13 +40,13 @@ class Splash extends StatelessWidget {
                     children: <Widget>[
                       Container(
                         width: 0.6.sw,
-                        padding: const EdgeInsets.only(left: 10, right: 10, top: 12),
+                        padding:
+                            const EdgeInsets.only(left: 10, right: 10, top: 12),
                         clipBehavior: Clip.hardEdge,
                         decoration: const BoxDecoration(
                             image: DecorationImage(
-                                image: AssetImage("assets/images/iphone14.png")
-                            )
-                        ),
+                                image:
+                                    AssetImage("assets/images/iphone14.png"))),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(30),
                           child: Image.asset(
@@ -60,23 +59,19 @@ class Splash extends StatelessWidget {
                     ],
                   ),
                 ),
-
                 Positioned(
                     bottom: 0.5.sh,
                     child: ClipShadowPath(
                       shadow: Shadow(
                           blurRadius: 24.0,
-                          color: const Color(0xff181A20).withOpacity(0.12)
-                      ),
+                          color: const Color(0xff181A20).withOpacity(0.12)),
                       clipper: CustomContainer(),
                       child: Container(
                         width: 1.sw,
                         height: 60,
                         color: context.colors.onPrimary,
                       ),
-                    )
-                ),
-
+                    )),
                 Positioned(
                   bottom: 0,
                   child: Container(
@@ -96,12 +91,15 @@ class Splash extends StatelessWidget {
                             child: PageView.builder(
                               controller: bloc.pageController,
                               onPageChanged: (index) {
-                                context.read<SplashBloc>().add(PageChanged(index));
+                                context
+                                    .read<SplashBloc>()
+                                    .add(PageChanged(index));
                               },
                               itemCount: splash.length,
                               itemBuilder: (context, index) {
                                 return Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 24),
                                   child: Column(
                                     children: <Widget>[
                                       Text(
@@ -117,7 +115,8 @@ class Splash extends StatelessWidget {
                                       Padding(
                                         padding: const EdgeInsets.only(top: 10),
                                         child: Text(
-                                          splash[index]["description"],     // error in lozalization:
+                                          splash[index][
+                                              "description"], // error in lozalization:
                                           textAlign: TextAlign.center,
                                           style: GoogleFonts.urbanist(
                                             fontWeight: FontWeight.w400,
@@ -131,8 +130,7 @@ class Splash extends StatelessWidget {
                                   ),
                                 );
                               },
-                            )
-                        ),
+                            )),
 
                         // Page indicator
                         Flexible(
@@ -145,19 +143,19 @@ class Splash extends StatelessWidget {
                                   effect: WormEffect(
                                       dotWidth: 10,
                                       dotHeight: 10,
-                                      activeDotColor: context.colors.primary
-                                  ),
+                                      activeDotColor: context.colors.primary),
                                   onDotClicked: (index) {
-                                    context.read<SplashBloc>().add(PageChanged(index));
+                                    context
+                                        .read<SplashBloc>()
+                                        .add(PageChanged(index));
                                     bloc.pageController.animateToPage(
                                       index,
-                                      duration: const Duration(milliseconds: 300),
+                                      duration:
+                                          const Duration(milliseconds: 300),
                                       curve: Curves.easeInOut,
                                     );
-                                  }
-                              ),
-                            )
-                        )
+                                  }),
+                            ))
                       ],
                     ),
                   ),
@@ -169,39 +167,40 @@ class Splash extends StatelessWidget {
               padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
               child: state.currentPage == 2
                   ? CustomButton(
-                text: "Let's Get Started",
-                onClick: () {
-                  context.read<SplashBloc>().add(StartPressed(context));
-                },
-                width: 0.5.sw - 30,
-                bgColor: context.colors.primary,
-                color: context.colors.onPrimary,
-              )
+                      text: "Let's Get Started",
+                      onClick: () {
+                        context.read<SplashBloc>().add(StartPressed(context));
+                      },
+                      width: 0.5.sw - 30,
+                      bgColor: context.colors.primary,
+                      color: context.colors.onPrimary,
+                    )
                   : Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  CustomButton(
-                    text: "Skip",
-                    onClick: () {
-                      context.read<SplashBloc>().add(SkipPressed(context));
-                    },
-                    width: 0.5.sw - 30,
-                    bgColor: context.colors.secondary,
-                    color: context.colors.primary,
-                  ),
-                  CustomButton(
-                    text: "Continue",
-                    onClick: () {
-                      context.read<SplashBloc>().add(ContinuePressed());
-                    },
-                    width: 0.5.sw - 30,
-                    bgColor: context.colors.primary,
-                    color: context.colors.onPrimary,
-                  )
-                ],
-              ),
-            )
-        );
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        CustomButton(
+                          text: "Skip",
+                          onClick: () {
+                            context
+                                .read<SplashBloc>()
+                                .add(SkipPressed(context));
+                          },
+                          width: 0.5.sw - 30,
+                          bgColor: context.colors.secondary,
+                          color: context.colors.primary,
+                        ),
+                        CustomButton(
+                          text: "Continue",
+                          onClick: () {
+                            context.read<SplashBloc>().add(ContinuePressed());
+                          },
+                          width: 0.5.sw - 30,
+                          bgColor: context.colors.primary,
+                          color: context.colors.onPrimary,
+                        )
+                      ],
+                    ),
+            ));
       },
     );
   }

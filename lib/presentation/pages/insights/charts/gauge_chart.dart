@@ -23,10 +23,7 @@ class GaugeChart extends StatelessWidget {
       }
     }
 
-    final svgItems = moodTypes
-        .asMap()
-        .entries
-        .map((e) {
+    final svgItems = moodTypes.asMap().entries.map((e) {
       final idx = e.key;
       final label = e.value;
       return SvgItem(
@@ -66,7 +63,6 @@ class GaugeChart extends StatelessWidget {
                         radius: 40.0,
                         showTitle: false,
                       ),
-
                     PieChartSectionData(
                       value: total > 0 ? total.toDouble() : 1.0,
                       color: Colors.black,
@@ -91,10 +87,7 @@ class GaugeChart extends StatelessWidget {
         // Legend icons with counts
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: svgItems
-              .asMap()
-              .entries
-              .map((entry) {
+          children: svgItems.asMap().entries.map((entry) {
             final idx = entry.key;
             final item = entry.value;
             return Stack(
@@ -117,10 +110,7 @@ class GaugeChart extends StatelessWidget {
                         color: colors[idx],
                         border: Border.all(
                           width: 1,
-                          color: Theme
-                              .of(context)
-                              .colorScheme
-                              .onPrimary,
+                          color: Theme.of(context).colorScheme.onPrimary,
                         ),
                       ),
                       child: Text(

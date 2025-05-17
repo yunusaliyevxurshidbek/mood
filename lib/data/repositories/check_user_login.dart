@@ -16,7 +16,8 @@ class AuthRepositoryLogin {
     if (googleUser == null) {
       throw Exception('Google sign-in aborted');
     }
-    final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+    final GoogleSignInAuthentication googleAuth =
+        await googleUser.authentication;
     final credential = GoogleAuthProvider.credential(
       accessToken: googleAuth.accessToken,
       idToken: googleAuth.idToken,
@@ -27,7 +28,8 @@ class AuthRepositoryLogin {
   Future<void> signInWithFacebook() async {
     final result = await FacebookAuth.instance.login();
     if (result.status == LoginStatus.success) {
-      final credential = FacebookAuthProvider.credential(result.accessToken!.token);
+      final credential =
+          FacebookAuthProvider.credential(result.accessToken!.token);
       await _firebaseAuth.signInWithCredential(credential);
     } else {
       throw Exception('Facebook sign-in failed');

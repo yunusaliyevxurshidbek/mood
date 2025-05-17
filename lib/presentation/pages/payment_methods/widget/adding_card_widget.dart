@@ -54,7 +54,6 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
     return Column(
       spacing: 20,
       children: [
-
         // card_field:
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,7 +137,6 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
         Row(
           spacing: 15,
           children: [
-
             // expiry_date:
             Expanded(
               child: Column(
@@ -153,7 +151,8 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 10),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
                       color: context.colors.outline,
@@ -178,10 +177,6 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
                       ),
                     ),
                   ),
-
-
-
-
                 ],
               ),
             ),
@@ -192,7 +187,7 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "CVV",                           // tr() no need:
+                    "CVV", // tr() no need:
                     style: GoogleFonts.urbanist(
                       fontWeight: FontWeight.w600,
                       color: context.colors.scrim,
@@ -200,7 +195,8 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 10),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
                       color: context.colors.outline,
@@ -224,14 +220,9 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
                       ),
                     ),
                   ),
-
-
-
-
                 ],
               ),
             ),
-
           ],
         ),
 
@@ -285,7 +276,6 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
             ),
           ],
         ),
-
       ],
     );
   }

@@ -4,23 +4,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/streaks_count/streak_count_event.dart';
 import 'package:mood_tracker/presentation/blocs/streaks_count/streak_count_state.dart';
 
-class StreakCountBloc extends Bloc<StreakCountEvent,StreakCountState> {
+class StreakCountBloc extends Bloc<StreakCountEvent, StreakCountState> {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   StreakCountBloc() : super(StreakCountInitial()) {
-    on<LoadLifeTimeDaysEvent> (_onLoadLifeTimeDaysEvent);
+    on<LoadLifeTimeDaysEvent>(_onLoadLifeTimeDaysEvent);
   }
 
   Future<void> _onLoadLifeTimeDaysEvent(
-      LoadLifeTimeDaysEvent event,
-      Emitter<StreakCountState> emit) async {
+      LoadLifeTimeDaysEvent event, Emitter<StreakCountState> emit) async {
     emit(StreakCountLoading());
 
     try {
       final user = _auth.currentUser;
 
-      if(user == null) {
+      if (user == null) {
         emit(StreakCountError());
         return;
       }
@@ -36,7 +35,10 @@ class StreakCountBloc extends Bloc<StreakCountEvent,StreakCountState> {
       final now = DateTime.now();
       final lifetimeDays = now.difference(createdAt).inDays + 1;
 
-      final dailyCol = _firestore.collection("users").doc(user.uid).collection("daily_activity");
+      final dailyCol = _firestore
+          .collection("users")
+          .doc(user.uid)
+          .collection("daily_activity");
       final snapshot = await dailyCol.get();
 
       final positiveDocs = snapshot.docs.where((doc) {
@@ -51,7 +53,7 @@ class StreakCountBloc extends Bloc<StreakCountEvent,StreakCountState> {
       DateTime? prevDate;
       for (var doc in positiveDocs) {
         final date = DateTime.parse(doc.id);
-        if (prevDate != null && date.difference(prevDate).inDays ==1) {
+        if (prevDate != null && date.difference(prevDate).inDays == 1) {
           tempStreak += 1;
         } else {
           tempStreak = 1;
@@ -62,9 +64,8 @@ class StreakCountBloc extends Bloc<StreakCountEvent,StreakCountState> {
         prevDate = date;
       }
 
-      final positiveDates = positiveDocs
-          .map((d) => DateTime.parse(d.id))
-          .toSet();
+      final positiveDates =
+          positiveDocs.map((d) => DateTime.parse(d.id)).toSet();
 
       int currentStreak = 0;
       DateTime checkDate = DateTime(now.year, now.month, now.day);
@@ -73,13 +74,14 @@ class StreakCountBloc extends Bloc<StreakCountEvent,StreakCountState> {
         checkDate = checkDate.subtract(const Duration(days: 1));
       }
 
-      emit(StreakCountLoaded(
-        lifetimeDays.toString(),
-        maxStreak,
-        currentStreak,
-      ),
+      emit(
+        StreakCountLoaded(
+          lifetimeDays.toString(),
+          maxStreak,
+          currentStreak,
+        ),
       );
-    } catch(e) {
+    } catch (e) {
       emit(StreakCountError());
     }
   }

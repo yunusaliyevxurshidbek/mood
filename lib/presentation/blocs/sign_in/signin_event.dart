@@ -1,5 +1,4 @@
-
-abstract class SignInEvent  {
+abstract class SignInEvent {
   const SignInEvent();
 
   @override

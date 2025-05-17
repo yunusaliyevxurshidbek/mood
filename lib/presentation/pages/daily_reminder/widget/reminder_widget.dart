@@ -12,8 +12,6 @@ import '../../../../core/services/notification_service.dart';
 import '../../../../data/models/ringtone_model.dart';
 import '../../../blocs/ringtone/ringtone_cubit.dart';
 
-
-
 class ReminderWidget extends StatefulWidget {
   const ReminderWidget({super.key});
 
@@ -30,7 +28,6 @@ class _ReminderWidgetState extends State<ReminderWidget> {
   bool isSwitched = true;
   bool isTurned = false;
   Ringtone? selectedRingtone;
-
 
   @override
   void initState() {
@@ -54,7 +51,8 @@ class _ReminderWidgetState extends State<ReminderWidget> {
       });
     } else {
       setState(() {
-        selectedRingtone = Ringtone(name: "Default", fileName: "notification_sound");
+        selectedRingtone =
+            Ringtone(name: "Default", fileName: "notification_sound");
       });
       await _saveSelectedRingtone(selectedRingtone!);
     }
@@ -114,7 +112,8 @@ class _ReminderWidgetState extends State<ReminderWidget> {
     final selected = await Navigator.push<Ringtone>(
       context,
       MaterialPageRoute(
-        builder: (context) => RingtoneListPage(selectedRingtone: selectedRingtone),
+        builder: (context) =>
+            RingtoneListPage(selectedRingtone: selectedRingtone),
       ),
     );
 
@@ -125,7 +124,6 @@ class _ReminderWidgetState extends State<ReminderWidget> {
       }
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -140,21 +138,26 @@ class _ReminderWidgetState extends State<ReminderWidget> {
               Row(
                 spacing: 10,
                 children: [
-                  Text("Daily Log Reminder",style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20.sp,
-                    color: context.colors.scrim,
-                  ),),
+                  Text(
+                    "Daily Log Reminder",
+                    style: GoogleFonts.urbanist(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 20.sp,
+                      color: context.colors.scrim,
+                    ),
+                  ),
                   const Spacer(),
                   Transform.scale(
                     scale: 0.7,
                     child: Switch(
                       value: isSwitched,
-                      onChanged: (value) async{
+                      onChanged: (value) async {
                         setState(() => isSwitched = value);
                         await _saveSwitchState(value);
-                        if(value) await _scheduleNotification();
-                        else await _notificationService.cancelAllNotifications();
+                        if (value)
+                          await _scheduleNotification();
+                        else
+                          await _notificationService.cancelAllNotifications();
                       },
                       activeColor: context.colors.onPrimary,
                       activeTrackColor: context.colors.primary,
@@ -162,7 +165,6 @@ class _ReminderWidgetState extends State<ReminderWidget> {
                   ),
                 ],
               ),
-
               Divider(
                 thickness: 1,
                 color: context.colors.dividerLight,
@@ -219,17 +221,23 @@ class _ReminderWidgetState extends State<ReminderWidget> {
             child: Row(
               spacing: 10,
               children: [
-                Text("Ringtone",style: GoogleFonts.urbanist(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 20.sp,
-                  color: context.colors.scrim,
-                ),),
+                Text(
+                  "Ringtone",
+                  style: GoogleFonts.urbanist(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 20.sp,
+                    color: context.colors.scrim,
+                  ),
+                ),
                 const Spacer(),
-                Text(selectedRingtone?.name ?? "Default",style: GoogleFonts.urbanist(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 18.sp,
-                  color: context.colors.scrim,
-                ),),
+                Text(
+                  selectedRingtone?.name ?? "Default",
+                  style: GoogleFonts.urbanist(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 18.sp,
+                    color: context.colors.scrim,
+                  ),
+                ),
                 SvgPicture.asset(
                   "assets/icons/arrow_right.svg",
                   height: 20,
@@ -269,11 +277,14 @@ class _ReminderWidgetState extends State<ReminderWidget> {
           Row(
             spacing: 10,
             children: [
-              Text("Vibration",style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w600,
-                fontSize: 20.sp,
-                color: context.colors.scrim,
-              ),),
+              Text(
+                "Vibration",
+                style: GoogleFonts.urbanist(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 20.sp,
+                  color: context.colors.scrim,
+                ),
+              ),
               const Spacer(),
               Transform.scale(
                 scale: 0.7,
@@ -290,7 +301,6 @@ class _ReminderWidgetState extends State<ReminderWidget> {
               ),
             ],
           ),
-
         ],
       ),
     );

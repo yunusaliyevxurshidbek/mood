@@ -15,14 +15,16 @@ class WeekNavigator extends StatelessWidget {
   }) : super(key: key);
 
   String getWeekRange() {
-    DateTime startOfWeek = selectedDate.subtract(Duration(days: selectedDate.weekday - 1));
+    DateTime startOfWeek =
+        selectedDate.subtract(Duration(days: selectedDate.weekday - 1));
     DateTime endOfWeek = startOfWeek.add(const Duration(days: 6));
     String formattedStart = DateFormat("MMM d").format(startOfWeek);
     String formattedEnd = DateFormat("MMM d, y").format(endOfWeek);
     return "$formattedStart - $formattedEnd";
   }
 
-  void previousWeek() => onWeekChanged(selectedDate.subtract(const Duration(days: 7)));
+  void previousWeek() =>
+      onWeekChanged(selectedDate.subtract(const Duration(days: 7)));
 
   void nextWeek() => onWeekChanged(selectedDate.add(const Duration(days: 7)));
 
@@ -33,15 +35,18 @@ class WeekNavigator extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: previousWeek,
-          child: SvgPicture.asset("assets/icons/arrow_left.svg", height: 20, width: 20),
+          child: SvgPicture.asset("assets/icons/arrow_left.svg",
+              height: 20, width: 20),
         ),
         Text(
           getWeekRange(),
-          style: GoogleFonts.urbanist(fontSize: 18.sp, fontWeight: FontWeight.w600),
+          style: GoogleFonts.urbanist(
+              fontSize: 18.sp, fontWeight: FontWeight.w600),
         ),
         GestureDetector(
           onTap: nextWeek,
-          child: SvgPicture.asset("assets/icons/arrow_right.svg", height: 20, width: 20),
+          child: SvgPicture.asset("assets/icons/arrow_right.svg",
+              height: 20, width: 20),
         ),
       ],
     );

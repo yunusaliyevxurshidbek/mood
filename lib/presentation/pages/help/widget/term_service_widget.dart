@@ -11,7 +11,6 @@ class TermsServiceWidget extends StatefulWidget {
 }
 
 class _TermsServiceWidgetState extends State<TermsServiceWidget> {
-
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -38,7 +37,6 @@ class _TermsServiceWidgetState extends State<TermsServiceWidget> {
                     color: context.colors.greyScale,
                     fontWeight: FontWeight.w500,
                   ),
-
                 ),
               ],
             ),
@@ -58,36 +56,38 @@ class _TermsServiceWidgetState extends State<TermsServiceWidget> {
                 Column(
                   spacing: 5,
                   children: [
-                    Text("•  You must be at least 13 years old to use the App",
+                    Text(
+                      "•  You must be at least 13 years old to use the App",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text("•   You are responsible for maintaining the confidentiality of your account information and password.",
+                    Text(
+                      "•   You are responsible for maintaining the confidentiality of your account information and password.",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text("•   You are responsible for all activity that occurs under your account.",
+                    Text(
+                      "•   You are responsible for all activity that occurs under your account.",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-
-                    Text("•   You agree not to use the App for any illegal or unauthorized purpose.",
+                    Text(
+                      "•   You agree not to use the App for any illegal or unauthorized purpose.",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-
                   ],
                 ),
               ],
@@ -108,7 +108,8 @@ class _TermsServiceWidgetState extends State<TermsServiceWidget> {
                 Column(
                   spacing: 5,
                   children: [
-                    Text("•   The App and all content contained therein, including trademarks, copyrights, and other intellectual property rights, are the property of Lumio or its licensors.",
+                    Text(
+                      "•   The App and all content contained therein, including trademarks, copyrights, and other intellectual property rights, are the property of Lumio or its licensors.",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
@@ -135,7 +136,8 @@ class _TermsServiceWidgetState extends State<TermsServiceWidget> {
                 Column(
                   spacing: 5,
                   children: [
-                    Text("•   We may terminate your access to the App for any reason, at any time, without notice.",
+                    Text(
+                      "•   We may terminate your access to the App for any reason, at any time, without notice.",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
@@ -146,8 +148,6 @@ class _TermsServiceWidgetState extends State<TermsServiceWidget> {
                 ),
               ],
             ),
-
-
           ],
         ),
       ],

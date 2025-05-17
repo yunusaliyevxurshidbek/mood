@@ -9,8 +9,21 @@ Future<List<EmojiCategoryModel>> getAllEmojis() async {
       .doc('ZmEESjdZmUq9kASxWwcD')
       .get();
 
-  final categories = ['emotions', 'work', 'school', "health", "sleep", "food",
-    "hobbies", "social", "better-me", "productivity", "chores", "weather", "sports"];
+  final categories = [
+    'emotions',
+    'work',
+    'school',
+    "health",
+    "sleep",
+    "food",
+    "hobbies",
+    "social",
+    "better-me",
+    "productivity",
+    "chores",
+    "weather",
+    "sports"
+  ];
 
   List<EmojiCategoryModel> result = [];
 
@@ -22,11 +35,9 @@ Future<List<EmojiCategoryModel>> getAllEmojis() async {
         .orderBy('index')
         .get();
 
-    final emojis = emojiSnapshot.docs
-        .map((doc) {
+    final emojis = emojiSnapshot.docs.map((doc) {
       return DailyActivityModel.fromJson(doc.data());
-    })
-        .toList();
+    }).toList();
 
     result.add(
       EmojiCategoryModel(
@@ -38,6 +49,3 @@ Future<List<EmojiCategoryModel>> getAllEmojis() async {
 
   return result;
 }
-
-
-

@@ -11,7 +11,8 @@ import '../mood_chart/mood_chart.dart';
 
 class LineChartOfMoodChart extends StatefulWidget {
   final DateTime startDate;
-  const LineChartOfMoodChart({Key? key, required this.startDate}) : super(key: key);
+  const LineChartOfMoodChart({Key? key, required this.startDate})
+      : super(key: key);
 
   @override
   State<LineChartOfMoodChart> createState() => _LineChartOfMoodChartState();
@@ -57,10 +58,13 @@ class _LineChartOfMoodChartState extends State<LineChartOfMoodChart> {
               final days = [1, 4, 8, 12, 16, 20, 24];
               labels = days.map((d) => d.toString()).toList();
               for (var d in days) {
-                final date = DateTime(widget.startDate.year, widget.startDate.month, d);
+                final date =
+                    DateTime(widget.startDate.year, widget.startDate.month, d);
                 final entry = moodList.where((m) {
                   final dt = DateTime.parse(m.date.toString());
-                  return dt.year == date.year && dt.month == date.month && dt.day == date.day;
+                  return dt.year == date.year &&
+                      dt.month == date.month &&
+                      dt.day == date.day;
                 }).toList();
                 final level = entry.isNotEmpty ? mValue(entry.first.mood) : 0.0;
                 dataPoints.add(MoodData(d.toString(), level, mColor(level)));
@@ -68,7 +72,8 @@ class _LineChartOfMoodChartState extends State<LineChartOfMoodChart> {
               break;
             case 2: // Yearly
               final months = List.generate(7, (i) {
-                final dt = DateTime(widget.startDate.year, widget.startDate.month - i);
+                final dt =
+                    DateTime(widget.startDate.year, widget.startDate.month - i);
                 return DateFormat('MMM').format(dt);
               }).reversed.toList();
               labels = months;
@@ -76,23 +81,29 @@ class _LineChartOfMoodChartState extends State<LineChartOfMoodChart> {
                 final monthNum = DateFormat.MMM().parse(m).month;
                 final entry = moodList.where((e) {
                   final dt = DateTime.parse(e.date.toString());
-                  return dt.year == widget.startDate.year && dt.month == monthNum;
+                  return dt.year == widget.startDate.year &&
+                      dt.month == monthNum;
                 }).toList();
                 final level = entry.isNotEmpty ? mValue(entry.first.mood) : 0.0;
                 dataPoints.add(MoodData(m, level, mColor(level)));
               }
               break;
             default: // Weekly
-              final monday = widget.startDate.subtract(Duration(days: widget.startDate.weekday - 1));
-              labels = List.generate(7, (i) => (monday.add(Duration(days: i)).day).toString());
+              final monday = widget.startDate
+                  .subtract(Duration(days: widget.startDate.weekday - 1));
+              labels = List.generate(
+                  7, (i) => (monday.add(Duration(days: i)).day).toString());
               for (int i = 0; i < 7; i++) {
                 final date = monday.add(Duration(days: i));
                 final entry = moodList.where((m) {
                   final dt = DateTime.parse(m.date.toString());
-                  return dt.year == date.year && dt.month == date.month && dt.day == date.day;
+                  return dt.year == date.year &&
+                      dt.month == date.month &&
+                      dt.day == date.day;
                 }).toList();
                 final level = entry.isNotEmpty ? mValue(entry.first.mood) : 0.0;
-                dataPoints.add(MoodData(date.day.toString(), level, mColor(level)));
+                dataPoints
+                    .add(MoodData(date.day.toString(), level, mColor(level)));
               }
           }
 
@@ -121,7 +132,8 @@ class _LineChartOfMoodChartState extends State<LineChartOfMoodChart> {
     return Colors.grey;
   }
 
-  Widget _buildLineChart(List<String> labels, List<MoodData> data, BuildContext context) {
+  Widget _buildLineChart(
+      List<String> labels, List<MoodData> data, BuildContext context) {
     return Column(
       children: [
         const SizedBox(height: 20),
@@ -133,12 +145,19 @@ class _LineChartOfMoodChartState extends State<LineChartOfMoodChart> {
               Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  SvgPicture.asset('assets/pack/1_5.svg', height: 30, width: 30),
-                  SvgPicture.asset('assets/pack/1_4.svg', height: 30, width: 30),
-                  SvgPicture.asset('assets/pack/1_3.svg', height: 30, width: 30),
-                  SvgPicture.asset('assets/pack/1_2.svg', height: 30, width: 30),
-                  SvgPicture.asset('assets/pack/1_1.svg', height: 30, width: 30),
-                  const SizedBox(height: 15,)
+                  SvgPicture.asset('assets/pack/1_5.svg',
+                      height: 30, width: 30),
+                  SvgPicture.asset('assets/pack/1_4.svg',
+                      height: 30, width: 30),
+                  SvgPicture.asset('assets/pack/1_3.svg',
+                      height: 30, width: 30),
+                  SvgPicture.asset('assets/pack/1_2.svg',
+                      height: 30, width: 30),
+                  SvgPicture.asset('assets/pack/1_1.svg',
+                      height: 30, width: 30),
+                  const SizedBox(
+                    height: 15,
+                  )
                 ],
               ),
               Expanded(
@@ -152,13 +171,22 @@ class _LineChartOfMoodChartState extends State<LineChartOfMoodChart> {
                         getTooltipItems: (spots) => spots.map((spot) {
                           final lvl = data[spot.x.toInt()].moodLevel;
                           String txt;
-                          if (lvl == 4.1) txt = 'Great';
-                          else if (lvl == 3.2) txt = 'Good';
-                          else if (lvl == 2.3) txt = 'Okay';
-                          else if (lvl == 1.4) txt = 'Not Good';
-                          else if (lvl == 0.5) txt = 'Bad';
-                          else txt = 'No data';
-                          return LineTooltipItem(txt, const TextStyle(color: Colors.white, fontSize: 18));
+                          if (lvl == 4.1)
+                            txt = 'Great';
+                          else if (lvl == 3.2)
+                            txt = 'Good';
+                          else if (lvl == 2.3)
+                            txt = 'Okay';
+                          else if (lvl == 1.4)
+                            txt = 'Not Good';
+                          else if (lvl == 0.5)
+                            txt = 'Bad';
+                          else
+                            txt = 'No data';
+                          return LineTooltipItem(
+                              txt,
+                              const TextStyle(
+                                  color: Colors.white, fontSize: 18));
                         }).toList(),
                       ),
                     ),
@@ -167,19 +195,28 @@ class _LineChartOfMoodChartState extends State<LineChartOfMoodChart> {
                         sideTitles: SideTitles(
                           showTitles: true,
                           getTitlesWidget: (value, meta) {
-                            return Text(labels[value.toInt()], style: const TextStyle(fontSize: 12));
+                            return Text(labels[value.toInt()],
+                                style: const TextStyle(fontSize: 12));
                           },
                         ),
                       ),
-                      topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                      rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                      leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      topTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false)),
+                      rightTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false)),
+                      leftTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false)),
                     ),
                     borderData: FlBorderData(show: false),
                     gridData: const FlGridData(show: false),
                     lineBarsData: [
                       LineChartBarData(
-                        spots: data.asMap().entries.map((e) => FlSpot(e.key.toDouble(), e.value.moodLevel)).toList(),
+                        spots: data
+                            .asMap()
+                            .entries
+                            .map((e) =>
+                                FlSpot(e.key.toDouble(), e.value.moodLevel))
+                            .toList(),
                         isCurved: false,
                         color: const Color(0xFF8BC34A),
                         dotData: const FlDotData(show: true),
@@ -217,5 +254,3 @@ class MoodData {
 
   MoodData(this.label, this.moodLevel, this.color);
 }
-
-

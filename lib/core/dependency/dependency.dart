@@ -9,7 +9,7 @@ class AppDependency {
   });
 
   String locale;
-  bool theme ;
+  bool theme;
 
   final SharedPreferences shp;
 // final Dio dio;

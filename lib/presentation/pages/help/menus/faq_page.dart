@@ -44,10 +44,9 @@ class _FaqPageState extends State<FaqPage> {
         ),
       ),
       body: const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24,vertical: 8),
+        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
         child: FaqWidget(),
       ),
-
     );
   }
 }

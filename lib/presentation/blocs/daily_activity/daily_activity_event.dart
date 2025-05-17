@@ -1,4 +1,3 @@
-
 import 'package:equatable/equatable.dart';
 
 abstract class DailyActivityEvent extends Equatable {
@@ -35,6 +34,7 @@ class SaveSelectedEmojis extends DailyActivityEvent {
   @override
   List<Object> get props => [];
 }
+
 class DateSelected extends DailyActivityEvent {
   final DateTime date;
   const DateSelected(this.date);

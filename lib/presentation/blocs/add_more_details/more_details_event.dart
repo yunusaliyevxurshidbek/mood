@@ -16,8 +16,6 @@ class StopPlayingEvent extends AddMoreDetailsEvent {}
 
 class SaveDetailsToFirestoreEvent extends AddMoreDetailsEvent {}
 
-
-
 class PickImageEvent extends AddMoreDetailsEvent {
   final ImageSource source;
   PickImageEvent(this.source);

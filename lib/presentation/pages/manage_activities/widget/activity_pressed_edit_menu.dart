@@ -36,10 +36,12 @@ Widget ActivityPressedEditMenu(context) {
                   ),
                 ],
               ),
-              Divider(height: 1,color: context.colors.dividerLight,),
+              Divider(
+                height: 1,
+                color: context.colors.dividerLight,
+              ),
             ],
-          )
-      ),
+          )),
       PopupMenuItem(
           value: 'delete',
           child: Row(
@@ -50,15 +52,16 @@ Widget ActivityPressedEditMenu(context) {
                 "assets/icons/bin.svg",
                 color: context.colors.alert,
               ),
-              Text('Delete',style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w600,
-                fontSize: 18.sp,
-                color: context.colors.alert,
-              ),
+              Text(
+                'Delete',
+                style: GoogleFonts.urbanist(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18.sp,
+                  color: context.colors.alert,
+                ),
               ),
             ],
-          )
-      ),
+          )),
     ],
   );
 }
@@ -70,9 +73,10 @@ void _handleMenuSelection(String value, BuildContext context) {
         context: context,
         backgroundColor: Colors.transparent,
         builder: (BuildContext context) {
-          return  EditActivitySheet();
+          return EditActivitySheet();
         },
-      );      break;
+      );
+      break;
     case 'delete':
       showModalBottomSheet(
         context: context,

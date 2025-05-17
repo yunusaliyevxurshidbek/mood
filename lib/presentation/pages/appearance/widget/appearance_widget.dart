@@ -16,11 +16,10 @@ class AppearanceWidget extends StatefulWidget {
 }
 
 class _AppearanceWidgetState extends State<AppearanceWidget> {
-
-  callLanguageList(){
+  callLanguageList() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) =>  Language()),
+      MaterialPageRoute(builder: (context) => Language()),
     );
   }
 
@@ -42,27 +41,32 @@ class _AppearanceWidgetState extends State<AppearanceWidget> {
               children: [
                 // 1:
                 InkWell(
-                  onTap: (){
+                  onTap: () {
                     // Biron bir widget ichida
-                    AppearanceThemeBottomSheet.show(context, Provider.of<ThemeManager>(context, listen: false));
-
-
+                    AppearanceThemeBottomSheet.show(context,
+                        Provider.of<ThemeManager>(context, listen: false));
                   },
                   child: Container(
                     child: Row(
                       spacing: 10,
                       children: [
-                        Text("Theme",style: GoogleFonts.urbanist(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 20.sp,
-                          color: context.colors.scrim,
-                        ),),
+                        Text(
+                          "Theme",
+                          style: GoogleFonts.urbanist(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 20.sp,
+                            color: context.colors.scrim,
+                          ),
+                        ),
                         const Spacer(),
-                        Text("Light",style: GoogleFonts.urbanist(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 18.sp,
-                          color: context.colors.scrim,
-                        ),),
+                        Text(
+                          "Light",
+                          style: GoogleFonts.urbanist(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 18.sp,
+                            color: context.colors.scrim,
+                          ),
+                        ),
                         SvgPicture.asset(
                           "assets/icons/arrow_right.svg",
                           height: 20,
@@ -76,24 +80,31 @@ class _AppearanceWidgetState extends State<AppearanceWidget> {
 
                 // 2:
                 InkWell(
-                  onTap: (){
+                  onTap: () {
                     callLanguageList();
                   },
                   child: Container(
                     child: Row(
                       spacing: 10,
                       children: [
-                        Text("App Language",style: GoogleFonts.urbanist(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 20.sp,
-                          color: context.colors.scrim,
-                        ),),
+                        Text(
+                          "App Language",
+                          style: GoogleFonts.urbanist(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 20.sp,
+                            color: context.colors.scrim,
+                          ),
+                        ),
                         const Spacer(),
-                        Text("English",style: GoogleFonts.urbanist(        // tr() no need:
-                          fontWeight: FontWeight.w600,
-                          fontSize: 18.sp,
-                          color: context.colors.scrim,
-                        ),),
+                        Text(
+                          "English",
+                          style: GoogleFonts.urbanist(
+                            // tr() no need:
+                            fontWeight: FontWeight.w600,
+                            fontSize: 18.sp,
+                            color: context.colors.scrim,
+                          ),
+                        ),
                         SvgPicture.asset(
                           "assets/icons/arrow_right.svg",
                           height: 20,
@@ -104,11 +115,9 @@ class _AppearanceWidgetState extends State<AppearanceWidget> {
                     ),
                   ),
                 ),
-
               ],
             ),
           ),
-
         ],
       ),
     );

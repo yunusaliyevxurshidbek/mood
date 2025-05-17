@@ -18,6 +18,7 @@ class Gender extends StatelessWidget {
     void _selectGender(String gender) {
       context.read<SetupBloc>().add(UpdateGender(gender));
     }
+
     return Container(
       alignment: Alignment.topCenter,
       height: 0.6.sh,
@@ -72,8 +73,8 @@ class Gender extends StatelessWidget {
                           child: SvgPicture.asset(
                             "assets/icons/man_icon.svg",
                             color: selectedGender == "Male"
-                            ? context.colors.onPrimary
-                            : context.colors.scrim,
+                                ? context.colors.onPrimary
+                                : context.colors.scrim,
                             width: 60,
                           ),
                         ),
@@ -139,15 +140,15 @@ class Gender extends StatelessWidget {
                   borderRadius: BorderRadius.circular(100),
                   onTap: () => _selectGender("Prefer not to say"),
                   child: Container(
-                    padding:
-                    const EdgeInsets.symmetric(vertical: 10, horizontal: 24),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 10, horizontal: 24),
                     decoration: BoxDecoration(
-                        border: Border.all(width: 1, color: const Color(0xffe0e0e0)),
+                        border: Border.all(
+                            width: 1, color: const Color(0xffe0e0e0)),
                         borderRadius: BorderRadius.circular(100),
-                      color: selectedGender == "Prefer not to say"
-                          ? context.colors.primary
-                          : context.colors.onPrimary
-                    ),
+                        color: selectedGender == "Prefer not to say"
+                            ? context.colors.primary
+                            : context.colors.onPrimary),
                     child: Text(
                       "Prefer not to say",
                       textAlign: TextAlign.center,
@@ -168,4 +169,3 @@ class Gender extends StatelessWidget {
     );
   }
 }
-

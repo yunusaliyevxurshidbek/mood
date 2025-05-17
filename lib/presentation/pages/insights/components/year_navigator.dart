@@ -7,11 +7,13 @@ class YearNavigator extends StatelessWidget {
   final DateTime selectedDate;
   final ValueChanged<DateTime> onYearChanged;
 
-  const YearNavigator({required this.selectedDate, required this.onYearChanged, super.key});
+  const YearNavigator(
+      {required this.selectedDate, required this.onYearChanged, super.key});
 
   String getYearRange() {
     return selectedDate.year.toString();
   }
+
   void previousYear() => onYearChanged(DateTime(selectedDate.year - 1));
   void nextYear() => onYearChanged(DateTime(selectedDate.year + 1));
 
@@ -22,15 +24,18 @@ class YearNavigator extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: previousYear,
-          child: SvgPicture.asset("assets/icons/arrow_left.svg", height: 20, width: 20),
+          child: SvgPicture.asset("assets/icons/arrow_left.svg",
+              height: 20, width: 20),
         ),
         Text(
           "${selectedDate.year}",
-          style: GoogleFonts.urbanist(fontSize: 18.sp, fontWeight: FontWeight.w600),
+          style: GoogleFonts.urbanist(
+              fontSize: 18.sp, fontWeight: FontWeight.w600),
         ),
         GestureDetector(
           onTap: nextYear,
-          child: SvgPicture.asset("assets/icons/arrow_right.svg", height: 20, width: 20),
+          child: SvgPicture.asset("assets/icons/arrow_right.svg",
+              height: 20, width: 20),
         ),
       ],
     );

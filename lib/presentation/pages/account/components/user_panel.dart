@@ -149,5 +149,3 @@ class UserPanel extends StatelessWidget {
     );
   }
 }
-
-

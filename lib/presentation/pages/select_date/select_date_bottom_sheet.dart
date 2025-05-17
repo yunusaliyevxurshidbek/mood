@@ -23,7 +23,7 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24,vertical: 8 ),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
       decoration: BoxDecoration(
         color: context.colors.onPrimary,
         borderRadius: BorderRadius.only(
@@ -34,9 +34,8 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
       child: Column(
         spacing: 16,
         mainAxisSize: MainAxisSize.min,
-         children: [
-
-           const SizedBox(),
+        children: [
+          const SizedBox(),
           Text(
             'Select Date',
             style: GoogleFonts.urbanist(
@@ -46,13 +45,16 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
             ),
           ),
 
-          Divider(thickness: 1,color: context.colors.dividerLight,),
+          Divider(
+            thickness: 1,
+            color: context.colors.dividerLight,
+          ),
 
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: context.colors.onPrimary,
-              border: Border.all(width: 1,color: context.colors.dividerLight),
+              border: Border.all(width: 1, color: context.colors.dividerLight),
               borderRadius: BorderRadius.circular(12.r),
             ),
             child: Column(
@@ -72,7 +74,6 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
                         color: context.colors.scrim,
                       ),
                     ),
-
                     Text(
                       '${_getMonthName(_currentMonth.month)}, ${_currentMonth.year}',
                       style: GoogleFonts.urbanist(
@@ -81,7 +82,6 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
                         color: context.colors.scrim,
                       ),
                     ),
-
                     InkWell(
                       borderRadius: BorderRadius.circular(100),
                       onTap: () {
@@ -95,31 +95,28 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
                   ],
                 ),
 
-
                 // weekdays:
                 Row(
                   children: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
                       .map((day) => Expanded(
-                    child: Center(
-                      child: Text(
-                        day,
-                        style: GoogleFonts.urbanist(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 18.sp,
-                          color: context.colors.scrim,
-                        ),
-                      ),
-                    ),
-                  ))
+                            child: Center(
+                              child: Text(
+                                day,
+                                style: GoogleFonts.urbanist(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 18.sp,
+                                  color: context.colors.scrim,
+                                ),
+                              ),
+                            ),
+                          ))
                       .toList(),
                 ),
-
 
                 // calendar:
                 Column(
                   children: _buildCalendar(),
                 ),
-
               ],
             ),
           ),
@@ -129,30 +126,32 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
             spacing: 10,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-
               // cancel_button:
               Expanded(
                 child: InkWell(
                   borderRadius: BorderRadius.circular(100),
-                  onTap: (){
+                  onTap: () {
                     Navigator.pop(context);
                   },
                   child: Container(
                     alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 15),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(100),
                       color: context.colors.onSecondary,
                     ),
-                    child:Text('Cancel',style: GoogleFonts.urbanist(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
-                      color: context.colors.primary,
-                    ),),
+                    child: Text(
+                      'Cancel',
+                      style: GoogleFonts.urbanist(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w700,
+                        color: context.colors.primary,
+                      ),
+                    ),
                   ),
                 ),
               ),
-
 
               // continue_button:
               Expanded(
@@ -176,30 +175,32 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
                       "/feeling_selection",
                       extra: <String, dynamic>{
                         'selectedDate': picked,
-                        'tag': 'picked',  // o‘zingiz xohlagan matn, masalan “that”
+                        'tag':
+                            'picked', // o‘zingiz xohlagan matn, masalan “that”
                       },
                     );
                   },
-
-
                   child: Container(
                     alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 15),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(100),
                       color: context.colors.primary,
                     ),
-                    child:Text('Continue',style: GoogleFonts.urbanist(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
-                      color: context.colors.onPrimary,
-                    ),),
+                    child: Text(
+                      'Continue',
+                      style: GoogleFonts.urbanist(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w700,
+                        color: context.colors.onPrimary,
+                      ),
+                    ),
                   ),
                 ),
               ),
             ],
           ),
-
 
           const SizedBox(height: 10),
         ],
@@ -212,7 +213,8 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
     List<DateTime> days = _getDaysInMonth(_currentMonth);
 
     for (int i = 0; i < days.length; i += 7) {
-      List<DateTime> week = days.sublist(i, i + 7 > days.length ? days.length : i + 7);
+      List<DateTime> week =
+          days.sublist(i, i + 7 > days.length ? days.length : i + 7);
 
       while (week.length < 7) {
         week.add(DateTime(0));
@@ -247,9 +249,7 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
           padding: const EdgeInsets.symmetric(vertical: 8),
           margin: const EdgeInsets.all(2),
           decoration: BoxDecoration(
-            color: isSelected
-                ? context.colors.primary
-                : Colors.transparent,
+            color: isSelected ? context.colors.primary : Colors.transparent,
             shape: BoxShape.circle,
           ),
           child: Center(
@@ -257,8 +257,7 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
               '${day.day}',
               style: GoogleFonts.urbanist(
                 color: isCurrentMonth
-                    ? (
-                    isSelected
+                    ? (isSelected
                         ? context.colors.onPrimary
                         : context.colors.scrim)
                     : context.colors.textLight,
@@ -269,7 +268,6 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
       ),
     );
   }
-
 
   void _selectDate(DateTime day) {
     setState(() {
@@ -289,8 +287,18 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
 
   String _getMonthName(int month) {
     return [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December'
     ][month - 1];
   }
 

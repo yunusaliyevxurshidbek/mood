@@ -7,7 +7,6 @@ import 'package:mood_tracker/presentation/pages/manage_activities/widget/rename_
 
 import 'delete_bottom_sheet.dart';
 
-
 Widget ActivitiesEditMenu(context) {
   return PopupMenuButton<String>(
     borderRadius: BorderRadius.circular(10.r),
@@ -37,10 +36,12 @@ Widget ActivitiesEditMenu(context) {
                   ),
                 ],
               ),
-              Divider(height: 1,color: context.colors.dividerLight,),
+              Divider(
+                height: 1,
+                color: context.colors.dividerLight,
+              ),
             ],
-          )
-      ),
+          )),
       PopupMenuItem(
           value: 'rename',
           child: Column(
@@ -53,16 +54,20 @@ Widget ActivitiesEditMenu(context) {
                   SvgPicture.asset(
                     "assets/icons/paper_pencil.svg",
                   ),
-                  Text('Rename',style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 18.sp,
-                    color: context.colors.scrim,
-                  ),
+                  Text(
+                    'Rename',
+                    style: GoogleFonts.urbanist(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 18.sp,
+                      color: context.colors.scrim,
+                    ),
                   ),
                 ],
               ),
-              Divider(height: 1,color: context.colors.dividerLight,),
-
+              Divider(
+                height: 1,
+                color: context.colors.dividerLight,
+              ),
             ],
           )),
       PopupMenuItem(
@@ -75,15 +80,16 @@ Widget ActivitiesEditMenu(context) {
                 "assets/icons/bin.svg",
                 color: context.colors.alert,
               ),
-              Text('Delete',style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w600,
-                fontSize: 18.sp,
-                color: context.colors.alert,
-              ),
+              Text(
+                'Delete',
+                style: GoogleFonts.urbanist(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18.sp,
+                  color: context.colors.alert,
+                ),
               ),
             ],
-          )
-      ),
+          )),
     ],
   );
 }

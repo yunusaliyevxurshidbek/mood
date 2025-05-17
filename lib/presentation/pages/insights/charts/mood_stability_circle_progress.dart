@@ -16,7 +16,8 @@ class MoodStabilityCircleProgress extends StatelessWidget {
 
   double _calculateMoodPercentage(List<AverageDailyMoodModel> moods) {
     final totalMoods = moods.where((m) => m.mood != "None").length;
-    final goodMoods = moods.where((m) => m.mood == "Good" || m.mood == "Great").length;
+    final goodMoods =
+        moods.where((m) => m.mood == "Good" || m.mood == "Great").length;
 
     if (totalMoods == 0) return 0;
     return (goodMoods / totalMoods) * 100;
@@ -57,7 +58,8 @@ class _MoodStabilityChart extends StatefulWidget {
   State<_MoodStabilityChart> createState() => _MoodStabilityChartState();
 }
 
-class _MoodStabilityChartState extends State<_MoodStabilityChart> with SingleTickerProviderStateMixin {
+class _MoodStabilityChartState extends State<_MoodStabilityChart>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
@@ -70,7 +72,8 @@ class _MoodStabilityChartState extends State<_MoodStabilityChart> with SingleTic
       duration: const Duration(seconds: 4),
     );
 
-    _animation = Tween<double>(begin: 0, end: widget.percentValue / 100).animate(_controller)
+    _animation = Tween<double>(begin: 0, end: widget.percentValue / 100)
+        .animate(_controller)
       ..addListener(() {
         setState(() {});
       });
@@ -87,7 +90,8 @@ class _MoodStabilityChartState extends State<_MoodStabilityChart> with SingleTic
   @override
   void didUpdateWidget(covariant _MoodStabilityChart oldWidget) {
     if (oldWidget.percentValue != widget.percentValue) {
-      _animation = Tween<double>(begin: 0, end: widget.percentValue / 100).animate(_controller);
+      _animation = Tween<double>(begin: 0, end: widget.percentValue / 100)
+          .animate(_controller);
       _controller.reset();
       _controller.forward();
     }
@@ -135,5 +139,3 @@ class _MoodStabilityChartState extends State<_MoodStabilityChart> with SingleTic
     );
   }
 }
-
-

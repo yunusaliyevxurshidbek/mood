@@ -5,7 +5,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 class EmailInput extends StatelessWidget {
   final TextEditingController? controller;
-  const EmailInput({super.key, this.title, required this.onChanged, this.controller});
+  const EmailInput(
+      {super.key, this.title, required this.onChanged, this.controller});
 
   final String? title;
   final Function(String) onChanged;

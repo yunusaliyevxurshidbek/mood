@@ -13,9 +13,9 @@ class MoodCountBloc extends Bloc<MoodCountEvent, MoodCountBlocState> {
   }
 
   Future<void> _onLoadMoodCountData(
-      LoadMoodCountData event,
-      Emitter<MoodCountBlocState> emit,
-      ) async {
+    LoadMoodCountData event,
+    Emitter<MoodCountBlocState> emit,
+  ) async {
     emit(MoodCountLoading());
 
     try {
@@ -35,8 +35,10 @@ class MoodCountBloc extends Bloc<MoodCountEvent, MoodCountBlocState> {
           endDate = event.selectedDate.add(Duration(days: 7 - weekDay));
           break;
         case 1: // monthly
-          startDate = DateTime(event.selectedDate.year, event.selectedDate.month, 1);
-          endDate = DateTime(event.selectedDate.year, event.selectedDate.month + 1, 0);
+          startDate =
+              DateTime(event.selectedDate.year, event.selectedDate.month, 1);
+          endDate = DateTime(
+              event.selectedDate.year, event.selectedDate.month + 1, 0);
           break;
         case 2: // yearly
           startDate = DateTime(event.selectedDate.year, 1, 1);

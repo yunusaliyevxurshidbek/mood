@@ -16,7 +16,6 @@ import '../../../blocs/personal_info/personal_info_state.dart';
 import 'birth_date_picker.dart';
 import 'gender_picker_bottomsheet.dart';
 
-
 class PersonalInfoWidget extends StatefulWidget {
   const PersonalInfoWidget({super.key});
 
@@ -25,7 +24,6 @@ class PersonalInfoWidget extends StatefulWidget {
 }
 
 class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
-
   File? _selectedImage;
 
   Future<void> _pickImage(ImageSource source) async {
@@ -41,7 +39,8 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
   Future<String?> _uploadImage(File imageFile) async {
     try {
       final uid = FirebaseAuth.instance.currentUser!.uid;
-      final storageRef = FirebaseStorage.instance.ref().child('profile_photos/$uid.jpg');
+      final storageRef =
+          FirebaseStorage.instance.ref().child('profile_photos/$uid.jpg');
 
       await storageRef.putFile(imageFile);
       final downloadUrl = await storageRef.getDownloadURL();
@@ -51,7 +50,6 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
       return null;
     }
   }
-
 
   bool isEditMode = false;
   bool isLoading = false;
@@ -75,17 +73,14 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
         emailController.text = state.user.email;
         phoneController.text = state.user.phoneNumber;
 
-
         selectedGender = state.user.gender;
         selectedBirthDate = state.user.birthDate;
       }
       return _buildUserUI(state);
-    }
-    else {
+    } else {
       return const SizedBox.shrink();
     }
   }
-
 
   Widget _buildUserUI(UserLoaded state) {
     return Column(
@@ -98,23 +93,24 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
             ClipOval(
               child: _selectedImage != null
                   ? Image.file(
-                _selectedImage!,
-                height: 80.h,
-                width: 70.w,
-                fit: BoxFit.cover,
-              )
-                  : state.user.profilePhoto != null && state.user.profilePhoto!.isNotEmpty
-                  ? Image.network(
-                state.user.profilePhoto!,
-                height: 80.h,
-                width: 80.w,
-                fit: BoxFit.cover,
-              )
-                  : SvgPicture.asset(
-                "assets/icons/user.svg",
-                height: 80.h,
-                width: 80.w,
-              ),
+                      _selectedImage!,
+                      height: 80.h,
+                      width: 70.w,
+                      fit: BoxFit.cover,
+                    )
+                  : state.user.profilePhoto != null &&
+                          state.user.profilePhoto!.isNotEmpty
+                      ? Image.network(
+                          state.user.profilePhoto!,
+                          height: 80.h,
+                          width: 80.w,
+                          fit: BoxFit.cover,
+                        )
+                      : SvgPicture.asset(
+                          "assets/icons/user.svg",
+                          height: 80.h,
+                          width: 80.w,
+                        ),
             ),
             Positioned(
               bottom: 0,
@@ -131,9 +127,8 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
           ],
         ),
 
-
         // profile_photo:
-        if(isEditMode)
+        if (isEditMode)
           Row(
             spacing: 15,
             children: [
@@ -149,14 +144,16 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
                   child: Opacity(
                     opacity: isCameraPressed ? 0.7 : 1.0,
                     child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 30,vertical: 10),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12.r),
-                  color: context.colors.onPrimary,
-                  border: Border.all(width: 1,color: context.colors.primary),
-                ),
-                child: SvgPicture.asset("assets/icons/camera.svg"),
-                            ),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 30, vertical: 10),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12.r),
+                        color: context.colors.onPrimary,
+                        border:
+                            Border.all(width: 1, color: context.colors.primary),
+                      ),
+                      child: SvgPicture.asset("assets/icons/camera.svg"),
+                    ),
                   ),
                 ),
               ),
@@ -169,15 +166,17 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
                   onTapCancel: () => setState(() => isGalleryPressed = false),
                   onTap: () {
                     _pickImage(ImageSource.gallery);
-                    },
+                  },
                   child: Opacity(
                     opacity: isGalleryPressed ? 0.7 : 1.0,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 30,vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 30, vertical: 10),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12.r),
                         color: context.colors.onPrimary,
-                        border: Border.all(width: 1,color: context.colors.primary),
+                        border:
+                            Border.all(width: 1, color: context.colors.primary),
                       ),
                       child: SvgPicture.asset("assets/icons/gallery.svg"),
                     ),
@@ -222,7 +221,8 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
                 ),
-                builder: (BuildContext context) => const GenderPickerBottomsheet(),
+                builder: (BuildContext context) =>
+                    const GenderPickerBottomsheet(),
               );
 
               if (gender != null) {
@@ -231,7 +231,6 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
                 });
               }
             },
-
             child: SvgPicture.asset("assets/icons/arrow_down.svg"),
           ),
         ),
@@ -292,7 +291,7 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
     });
 
     try {
-      String? imageUrl;                   // TODO:
+      String? imageUrl; // TODO:
       if (_selectedImage != null) {
         imageUrl = await _uploadImage(_selectedImage!);
       }
@@ -318,7 +317,10 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
         updateData['profilePhoto'] = imageUrl;
       }
 
-      await FirebaseFirestore.instance.collection('users').doc(uid).update(updateData);
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(uid)
+          .update(updateData);
 
       context.read<PersonalInfoCubit>().fetchUserData();
 
@@ -339,7 +341,6 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
       );
     }
   }
-
 
   Widget _buildInfoField({
     required String label,
@@ -377,22 +378,23 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
               Expanded(
                 child: isEditable && controller != null
                     ? TextField(
-                  controller: controller,
-                  decoration: const InputDecoration.collapsed(hintText: ""),
-                  style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFF212121),
-                    fontSize: 18.sp,
-                  ),
-                )
+                        controller: controller,
+                        decoration:
+                            const InputDecoration.collapsed(hintText: ""),
+                        style: GoogleFonts.urbanist(
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF212121),
+                          fontSize: 18.sp,
+                        ),
+                      )
                     : Text(
-                  value,
-                  style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFF212121),
-                    fontSize: 18.sp,
-                  ),
-                ),
+                        value,
+                        style: GoogleFonts.urbanist(
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF212121),
+                          fontSize: 18.sp,
+                        ),
+                      ),
               ),
               if (suffixIcon != null) suffixIcon,
             ],
@@ -402,6 +404,3 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
     );
   }
 }
-
-
-

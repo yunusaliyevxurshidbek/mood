@@ -50,7 +50,9 @@ class _FaqFilterButtonsState extends State<FaqFilterButtons> {
                 child: Text(
                   filter,
                   style: GoogleFonts.urbanist(
-                    color: selectedIndex == index ? context.colors.onPrimary : context.colors.scrim,
+                    color: selectedIndex == index
+                        ? context.colors.onPrimary
+                        : context.colors.scrim,
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w600,
                   ),
@@ -59,8 +61,8 @@ class _FaqFilterButtonsState extends State<FaqFilterButtons> {
             );
           },
           separatorBuilder: (context, index) => const SizedBox(
-            width: 12,
-          )),
+                width: 12,
+              )),
     );
   }
 }

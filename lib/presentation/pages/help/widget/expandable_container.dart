@@ -14,7 +14,6 @@ class ExpandableContainer extends StatefulWidget {
 }
 
 class _ExpandableContainerState extends State<ExpandableContainer> {
-
   bool isExpanded = false;
 
   @override
@@ -67,15 +66,11 @@ class _ExpandableContainerState extends State<ExpandableContainer> {
                 ),
               ),
             ),
-
             if (isExpanded)
               Divider(
                 thickness: 1,
                 color: context.colors.dividerLight,
               ),
-
-
-
             AnimatedSize(
               duration: const Duration(milliseconds: 300),
               curve: Curves.fastOutSlowIn,

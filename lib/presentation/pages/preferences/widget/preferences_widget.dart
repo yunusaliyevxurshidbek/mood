@@ -23,7 +23,7 @@ class _PreferencesWidgetState extends State<PreferencesWidget> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async{
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final prefs = await SharedPreferences.getInstance();
       LogService.i('SharedPreferences keys: ${prefs.getKeys()}');
       _loadCacheSize();
@@ -57,22 +57,28 @@ class _PreferencesWidgetState extends State<PreferencesWidget> {
           content: const Text("You want to clear cache?"),
           actions: <Widget>[
             TextButton(
-              child: Text("Cancel",style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w600,
-                fontSize: 20.sp,
-                color: context.colors.scrim,
-              ),),
+              child: Text(
+                "Cancel",
+                style: GoogleFonts.urbanist(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 20.sp,
+                  color: context.colors.scrim,
+                ),
+              ),
               onPressed: () {
                 Navigator.of(context).pop();
               },
             ),
             TextButton(
-              child:  Text("Clear",style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w600,
-                fontSize: 20.sp,
-                color: context.colors.error,
-              ),),
-              onPressed: () async{
+              child: Text(
+                "Clear",
+                style: GoogleFonts.urbanist(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 20.sp,
+                  color: context.colors.error,
+                ),
+              ),
+              onPressed: () async {
                 await clearSharedPreferences();
                 await _loadCacheSize();
 
@@ -262,11 +268,14 @@ class _PreferencesWidgetState extends State<PreferencesWidget> {
                 Row(
                   spacing: 10,
                   children: [
-                    Text("Restart All Progress",style: GoogleFonts.urbanist(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 20.sp,
-                      color: context.colors.scrim,
-                    ),),
+                    Text(
+                      "Restart All Progress",
+                      style: GoogleFonts.urbanist(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 20.sp,
+                        color: context.colors.scrim,
+                      ),
+                    ),
                     const Spacer(),
                     SvgPicture.asset(
                       "assets/icons/arrow_right.svg",
@@ -283,17 +292,23 @@ class _PreferencesWidgetState extends State<PreferencesWidget> {
                   child: Row(
                     spacing: 10,
                     children: [
-                      Text("Clear Cache",style: GoogleFonts.urbanist(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 20.sp,
-                        color: context.colors.scrim,
-                      ),),
+                      Text(
+                        "Clear Cache",
+                        style: GoogleFonts.urbanist(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20.sp,
+                          color: context.colors.scrim,
+                        ),
+                      ),
                       const Spacer(),
-                      Text("${cacheSize.toStringAsFixed(2)} MB",style: GoogleFonts.urbanist(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 18.sp,
-                        color: context.colors.scrim,
-                      ),),
+                      Text(
+                        "${cacheSize.toStringAsFixed(2)} MB",
+                        style: GoogleFonts.urbanist(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 18.sp,
+                          color: context.colors.scrim,
+                        ),
+                      ),
                       SvgPicture.asset(
                         "assets/icons/arrow_right.svg",
                         height: 20,

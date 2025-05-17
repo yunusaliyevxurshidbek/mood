@@ -67,7 +67,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         final user = userCredential.user;
 
         if (user != null) {
-          await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+          await FirebaseFirestore.instance
+              .collection('users')
+              .doc(user.uid)
+              .set({
             'email': null,
             'createdAt': DateTime.now().toIso8601String(),
             'userId': user.uid,
@@ -84,10 +87,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(AuthFailure("Guest sign-in failed: $e"));
       }
     });
-
   }
-
-
 
   @override
   Future<void> close() {

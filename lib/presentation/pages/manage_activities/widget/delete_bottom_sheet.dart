@@ -34,7 +34,6 @@ class DeleteBottomSheet extends StatelessWidget {
             thickness: 1,
             color: context.colors.dividerLight,
           ),
-
           Container(
             padding: EdgeInsets.symmetric(horizontal: 24),
             child: Column(
@@ -50,7 +49,7 @@ class DeleteBottomSheet extends StatelessWidget {
                 ),
                 Text(
                   "Deleting group will remove all activities (8) "
-                      "within. This action cannot be undone.",
+                  "within. This action cannot be undone.",
                   style: GoogleFonts.urbanist(
                     fontWeight: FontWeight.w400,
                     fontSize: 16.sp,
@@ -60,7 +59,6 @@ class DeleteBottomSheet extends StatelessWidget {
               ],
             ),
           ),
-
           Divider(
             thickness: 1,
             color: context.colors.dividerLight,

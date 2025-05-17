@@ -16,7 +16,6 @@ class DotsChart extends StatefulWidget {
   final DateTime startDate;
   const DotsChart({Key? key, required this.startDate}) : super(key: key);
 
-
   static const Map<int, Color> moodColors = {
     1: Color(0xFFF44336), // Bad
     2: Color(0xFFFF9800), // Not Good
@@ -43,7 +42,8 @@ class _DotsChartState extends State<DotsChart> {
     super.didUpdateWidget(oldWidget);
     final parent = context.findAncestorStateOfType<MoodChartState>();
     final newMode = parent?.selectedTabIndex ?? 0;
-    if (!DateUtils.isSameDay(oldWidget.startDate, widget.startDate) || newMode != displayMode) {
+    if (!DateUtils.isSameDay(oldWidget.startDate, widget.startDate) ||
+        newMode != displayMode) {
       setState(() {
         displayMode = newMode;
       });
@@ -61,12 +61,18 @@ class _DotsChartState extends State<DotsChart> {
 
   int _getMoodLevel(String cleanMood) {
     switch (cleanMood) {
-      case 'Bad': return 1;
-      case 'Not Good': return 2;
-      case 'Okay': return 3;
-      case 'Good': return 4;
-      case 'Great': return 5;
-      default: return 0;
+      case 'Bad':
+        return 1;
+      case 'Not Good':
+        return 2;
+      case 'Okay':
+        return 3;
+      case 'Good':
+        return 4;
+      case 'Great':
+        return 5;
+      default:
+        return 0;
     }
   }
 
@@ -93,15 +99,19 @@ class _DotsChartState extends State<DotsChart> {
               final days = [1, 4, 8, 12, 16, 20, 24];
               labels = days.map((d) => d.toString()).toList();
               for (var d in days) {
-                final date = DateTime(widget.startDate.year, widget.startDate.month, d);
+                final date =
+                    DateTime(widget.startDate.year, widget.startDate.month, d);
                 final entry = moodList.where((m) {
                   final dt = DateTime.parse(m.date.toString());
-                  return dt.year == date.year && dt.month == date.month && dt.day == date.day;
+                  return dt.year == date.year &&
+                      dt.month == date.month &&
+                      dt.day == date.day;
                 }).toList();
                 if (entry.isNotEmpty) {
                   final clean = _cleanMood(entry.first.mood);
                   final level = _getMoodLevel(clean);
-                  moodDataList.add(MoodData(d.toString(), level, DotsChart.moodColors[level]!));
+                  moodDataList.add(MoodData(
+                      d.toString(), level, DotsChart.moodColors[level]!));
                 } else {
                   moodDataList.add(MoodData(d.toString(), 0, Colors.grey));
                 }
@@ -109,36 +119,43 @@ class _DotsChartState extends State<DotsChart> {
               break;
             case 2: // Yearly
               labels = List.generate(7, (i) {
-                final dt = DateTime(widget.startDate.year, widget.startDate.month - i);
+                final dt =
+                    DateTime(widget.startDate.year, widget.startDate.month - i);
                 return DateFormat('MMM').format(dt);
               }).reversed.toList();
               for (var m in labels) {
                 final monthNum = DateFormat.MMM().parse(m).month;
                 final entry = moodList.where((e) {
                   final dt = DateTime.parse(e.date.toString());
-                  return dt.year == widget.startDate.year && dt.month == monthNum;
+                  return dt.year == widget.startDate.year &&
+                      dt.month == monthNum;
                 }).toList();
                 if (entry.isNotEmpty) {
                   final clean = _cleanMood(entry.first.mood);
                   final level = _getMoodLevel(clean);
-                  moodDataList.add(MoodData(m, level, DotsChart.moodColors[level]!));
+                  moodDataList
+                      .add(MoodData(m, level, DotsChart.moodColors[level]!));
                 } else {
                   moodDataList.add(MoodData(m, 0, Colors.grey));
                 }
               }
               break;
             default: // Weekly
-              labels = List.generate(7, (i) => monday.add(Duration(days: i)).day.toString());
+              labels = List.generate(
+                  7, (i) => monday.add(Duration(days: i)).day.toString());
               for (int i = 0; i < labels.length; i++) {
                 final date = monday.add(Duration(days: i));
                 final entry = moodList.where((m) {
                   final dt = DateTime.parse(m.date.toString());
-                  return dt.year == date.year && dt.month == date.month && dt.day == date.day;
+                  return dt.year == date.year &&
+                      dt.month == date.month &&
+                      dt.day == date.day;
                 }).toList();
                 if (entry.isNotEmpty) {
                   final clean = _cleanMood(entry.first.mood);
                   final level = _getMoodLevel(clean);
-                  moodDataList.add(MoodData(labels[i], level, DotsChart.moodColors[level]!));
+                  moodDataList.add(
+                      MoodData(labels[i], level, DotsChart.moodColors[level]!));
                 } else {
                   moodDataList.add(MoodData(labels[i], 0, Colors.grey));
                 }
@@ -185,7 +202,9 @@ class _DotsChartState extends State<DotsChart> {
         SvgPicture.asset('assets/pack/1_3.svg', height: 30, width: 30),
         SvgPicture.asset('assets/pack/1_2.svg', height: 30, width: 30),
         SvgPicture.asset('assets/pack/1_1.svg', height: 30, width: 30),
-        const SizedBox(height: 15,)
+        const SizedBox(
+          height: 15,
+        )
       ],
     );
   }
@@ -200,13 +219,18 @@ class _DotsChartState extends State<DotsChart> {
         return Stack(
           children: [
             Row(
-              children: List.generate(numDays, (_) => Expanded(
-                child: Container(
-                  decoration: BoxDecoration(
-                    border: Border(right: BorderSide(color: Colors.grey.withOpacity(0.2), width: 1)),
-                  ),
-                ),
-              )),
+              children: List.generate(
+                  numDays,
+                  (_) => Expanded(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            border: Border(
+                                right: BorderSide(
+                                    color: Colors.grey.withOpacity(0.2),
+                                    width: 1)),
+                          ),
+                        ),
+                      )),
             ),
             Column(
               children: List.generate(numSections, (r) {
@@ -217,8 +241,13 @@ class _DotsChartState extends State<DotsChart> {
                       return Expanded(
                         child: Center(
                           child: d.moodLevel == level
-                              ? Container(width: circleSize, height: circleSize, decoration: BoxDecoration(color: d.color, shape: BoxShape.circle))
-                              : const SizedBox(width: circleSize, height: circleSize),
+                              ? Container(
+                                  width: circleSize,
+                                  height: circleSize,
+                                  decoration: BoxDecoration(
+                                      color: d.color, shape: BoxShape.circle))
+                              : const SizedBox(
+                                  width: circleSize, height: circleSize),
                         ),
                       );
                     }).toList(),
@@ -228,12 +257,18 @@ class _DotsChartState extends State<DotsChart> {
                 ..add(Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Row(
-                    children: moodData.map((d) => Expanded(
-                      child: Center(child: Text(
-                        d.label,
-                        style: GoogleFonts.urbanist(fontWeight: FontWeight.w500, fontSize: 15.sp, color: context.colors.greyScale700),
-                      )),
-                    )).toList(),
+                    children: moodData
+                        .map((d) => Expanded(
+                              child: Center(
+                                  child: Text(
+                                d.label,
+                                style: GoogleFonts.urbanist(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 15.sp,
+                                    color: context.colors.greyScale700),
+                              )),
+                            ))
+                        .toList(),
                   ),
                 )),
             ),
@@ -251,5 +286,3 @@ class MoodData {
 
   MoodData(this.label, this.moodLevel, this.color);
 }
-
-

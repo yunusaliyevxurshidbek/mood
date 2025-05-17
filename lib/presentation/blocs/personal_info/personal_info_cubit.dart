@@ -5,7 +5,6 @@ import 'package:mood_tracker/presentation/blocs/personal_info/personal_info_stat
 
 import '../../../data/models/user__personal_info_model.dart';
 
-
 class PersonalInfoCubit extends Cubit<PersonalInfoState> {
   PersonalInfoCubit() : super(UserInitial());
 
@@ -25,7 +24,6 @@ class PersonalInfoCubit extends Cubit<PersonalInfoState> {
     }
   }
 
-
   Future<void> fetchUserData() async {
     emit(UserLoading());
 
@@ -33,7 +31,7 @@ class PersonalInfoCubit extends Cubit<PersonalInfoState> {
       await Future.delayed(const Duration(milliseconds: 90));
       final uid = FirebaseAuth.instance.currentUser!.uid;
       final doc =
-      await FirebaseFirestore.instance.collection('users').doc(uid).get();
+          await FirebaseFirestore.instance.collection('users').doc(uid).get();
 
       if (doc.exists) {
         final user = PersonalInfoModel.fromMap(doc.data()!);

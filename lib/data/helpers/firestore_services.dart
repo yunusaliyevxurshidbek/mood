@@ -8,20 +8,18 @@ import '../models/imoji.dart';
 import '../models/imoji_item.dart';
 import '../models/social.dart';
 
-
 class FirestoreServices {
   final CollectionReference _imojisCollection =
-  FirebaseFirestore.instance.collection('imojis');
+      FirebaseFirestore.instance.collection('imojis');
 
   final CollectionReference _colorCollection =
-  FirebaseFirestore.instance.collection('colors');
+      FirebaseFirestore.instance.collection('colors');
 
   final CollectionReference _activityCollection =
-  FirebaseFirestore.instance.collection('activities');
+      FirebaseFirestore.instance.collection('activities');
 
   final CollectionReference _socialCollection =
-  FirebaseFirestore.instance.collection('social');
-
+      FirebaseFirestore.instance.collection('social');
 
   Stream<List<Imoji>> getImojis() {
     return _imojisCollection.orderBy("order").snapshots().map((snapshot) {
@@ -112,5 +110,4 @@ class FirestoreServices {
       }).toList();
     });
   }
-
 }

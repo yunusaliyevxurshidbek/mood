@@ -9,11 +9,13 @@ class PhotoGalleryCubit extends Cubit<List<PhotoGallery>> {
     emit([
       PhotoGallery(
         date: "December, 2024",
-        images: List.generate(24, (index) => "https://picsum.photos/seed/$index/200/300"),
+        images: List.generate(
+            24, (index) => "https://picsum.photos/seed/$index/200/300"),
       ),
       PhotoGallery(
         date: "November, 2024",
-        images: List.generate(24, (index) => "https://picsum.photos/seed/${index+24}/200/300"),
+        images: List.generate(
+            24, (index) => "https://picsum.photos/seed/${index + 24}/200/300"),
       ),
     ]);
   }

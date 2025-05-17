@@ -61,7 +61,8 @@ class _RecordTypeState extends State<RecordType> {
     );
   }
 
-  Widget _buildMainUI(BuildContext context, Map<String, List<String>> data, SetupState state) {
+  Widget _buildMainUI(
+      BuildContext context, Map<String, List<String>> data, SetupState state) {
     return Container(
       height: 1.sh,
       padding: EdgeInsets.all(16.w),
@@ -91,20 +92,22 @@ class _RecordTypeState extends State<RecordType> {
                 final entry = data.entries.elementAt(index);
                 final isSelected = state.recordTypeIds.contains(entry.key);
 
-
                 return GestureDetector(
                   onTap: () {
                     context.read<SetupBloc>().add(UpdateRecordType(entry.key));
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 16),
                     margin: EdgeInsets.symmetric(vertical: 8.h),
                     decoration: BoxDecoration(
                       color: context.colors.onPrimary,
                       borderRadius: BorderRadius.circular(8.r),
                       border: Border.all(
                         width: 1,
-                        color: isSelected ? context.colors.primary : context.colors.dividerLight,
+                        color: isSelected
+                            ? context.colors.primary
+                            : context.colors.dividerLight,
                       ),
                     ),
                     child: Row(
@@ -180,4 +183,3 @@ class _RecordTypeState extends State<RecordType> {
     );
   }
 }
-

@@ -43,8 +43,12 @@ class DailyActivityLoaded extends DailyActivityState {
   }) {
     return DailyActivityLoaded(
       categories: categories ?? this.categories,
-      expandedStates: expandedStates != null ? Map.from(expandedStates) : this.expandedStates,
-      selectedEmojis: selectedEmojis != null ? Set.from(selectedEmojis) : this.selectedEmojis,
+      expandedStates: expandedStates != null
+          ? Map.from(expandedStates)
+          : this.expandedStates,
+      selectedEmojis: selectedEmojis != null
+          ? Set.from(selectedEmojis)
+          : this.selectedEmojis,
       selectedDate: selectedDate ?? this.selectedDate,
       isSaving: isSaving ?? this.isSaving,
       saveSuccess: saveSuccess ?? this.saveSuccess,
@@ -54,15 +58,16 @@ class DailyActivityLoaded extends DailyActivityState {
 
   @override
   List<Object?> get props => [
-    categories,
-    expandedStates,
-    selectedEmojis,
-    selectedDate,
-    isSaving,
-    saveSuccess,
-    saveError,
-  ];
+        categories,
+        expandedStates,
+        selectedEmojis,
+        selectedDate,
+        isSaving,
+        saveSuccess,
+        saveError,
+      ];
 }
+
 class DailyActivityError extends DailyActivityState {
   final String error;
   const DailyActivityError({required this.error});

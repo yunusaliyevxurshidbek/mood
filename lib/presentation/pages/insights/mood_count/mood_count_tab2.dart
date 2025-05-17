@@ -16,17 +16,16 @@ class MoodCountTab2 extends StatefulWidget {
 class _MoodCountTab2State extends State<MoodCountTab2> {
   @override
   Widget build(BuildContext context) {
-    return  BlocBuilder<MoodCountBloc,MoodCountBlocState>(
-        builder: (context,state) {
-          if(state is MoodCountLoading) {
-            return insightShimmerLoading(context);
-          } else if(state is MoodCountLoaded) {
-            return RadarChartPage(moodData:state.moodList);
-          } else if(state is MoodCountError) {
-            return Center(child: Text(state.message));
-          }
-          return const SizedBox();
-        }
-    );
+    return BlocBuilder<MoodCountBloc, MoodCountBlocState>(
+        builder: (context, state) {
+      if (state is MoodCountLoading) {
+        return insightShimmerLoading(context);
+      } else if (state is MoodCountLoaded) {
+        return RadarChartPage(moodData: state.moodList);
+      } else if (state is MoodCountError) {
+        return Center(child: Text(state.message));
+      }
+      return const SizedBox();
+    });
   }
 }

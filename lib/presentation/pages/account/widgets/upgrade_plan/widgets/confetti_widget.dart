@@ -17,7 +17,8 @@ class _ConfettiWidgetCustomState extends State<ConfettiWidgetCustom> {
   void initState() {
     super.initState();
     _controllerLeft = ConfettiController(duration: const Duration(seconds: 2));
-    _controllerCenter = ConfettiController(duration: const Duration(seconds: 2));
+    _controllerCenter =
+        ConfettiController(duration: const Duration(seconds: 2));
     _controllerRight = ConfettiController(duration: const Duration(seconds: 2));
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -27,8 +28,10 @@ class _ConfettiWidgetCustomState extends State<ConfettiWidgetCustom> {
 
   void _playConfetti() {
     _controllerLeft.play();
-    Future.delayed(const Duration(milliseconds: 200), () => _controllerCenter.play());
-    Future.delayed(const Duration(milliseconds: 400), () => _controllerRight.play());
+    Future.delayed(
+        const Duration(milliseconds: 200), () => _controllerCenter.play());
+    Future.delayed(
+        const Duration(milliseconds: 400), () => _controllerRight.play());
   }
 
   @override
@@ -54,7 +57,13 @@ class _ConfettiWidgetCustomState extends State<ConfettiWidgetCustom> {
             numberOfParticles: 10,
             gravity: 0.5,
             shouldLoop: false,
-            colors: const [Colors.green, Colors.blue, Colors.pink, Colors.orange, Colors.purple],
+            colors: const [
+              Colors.green,
+              Colors.blue,
+              Colors.pink,
+              Colors.orange,
+              Colors.purple
+            ],
           ),
         ),
         Align(
@@ -68,7 +77,13 @@ class _ConfettiWidgetCustomState extends State<ConfettiWidgetCustom> {
             numberOfParticles: 10,
             gravity: 0.5,
             shouldLoop: false,
-            colors: const [Colors.green, Colors.blue, Colors.pink, Colors.orange, Colors.purple],
+            colors: const [
+              Colors.green,
+              Colors.blue,
+              Colors.pink,
+              Colors.orange,
+              Colors.purple
+            ],
           ),
         ),
         Align(
@@ -82,7 +97,13 @@ class _ConfettiWidgetCustomState extends State<ConfettiWidgetCustom> {
             numberOfParticles: 10,
             gravity: 0.5,
             shouldLoop: false,
-            colors: const [Colors.green, Colors.blue, Colors.pink, Colors.orange, Colors.purple],
+            colors: const [
+              Colors.green,
+              Colors.blue,
+              Colors.pink,
+              Colors.orange,
+              Colors.purple
+            ],
           ),
         ),
       ],

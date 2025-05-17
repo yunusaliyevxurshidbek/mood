@@ -49,7 +49,8 @@ class RadarChartPage extends StatelessWidget {
                     radarBorderData: BorderSide.none,
                     tickCount: 5,
                     tickBorderData: BorderSide(color: Colors.green, width: 0.5),
-                    gridBorderData: BorderSide(color: Colors.green.withOpacity(0.1), width: 1),
+                    gridBorderData: BorderSide(
+                        color: Colors.green.withOpacity(0.1), width: 1),
                     ticksTextStyle: const TextStyle(color: Colors.transparent),
                     titleTextStyle: const TextStyle(color: Colors.transparent),
                     dataSets: [
@@ -57,7 +58,9 @@ class RadarChartPage extends StatelessWidget {
                         fillColor: Colors.green.withOpacity(0.4),
                         borderColor: Colors.green,
                         entryRadius: 3,
-                        dataEntries: values.map((v) => RadarEntry(value: v.toDouble())).toList(),
+                        dataEntries: values
+                            .map((v) => RadarEntry(value: v.toDouble()))
+                            .toList(),
                       ),
                     ],
                   ),
@@ -73,7 +76,8 @@ class RadarChartPage extends StatelessWidget {
                   ),
                 ),
                 ...List.generate(values.length, (index) {
-                  final angle = (index * (2 * math.pi / values.length)) - math.pi / 2;
+                  final angle =
+                      (index * (2 * math.pi / values.length)) - math.pi / 2;
                   const radius = 105;
                   final dx = radius * math.cos(angle);
                   final dy = radius * math.sin(angle);
@@ -113,4 +117,3 @@ class RadarChartPage extends StatelessWidget {
     );
   }
 }
-

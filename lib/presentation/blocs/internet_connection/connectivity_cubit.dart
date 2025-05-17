@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,10 +12,9 @@ class ConnectivityCubit extends Cubit<ConnectivityStatus> {
     _initConnectivity();
 
     _connectivitySubscription = _connectivity.onConnectivityChanged.listen(
-          (List<ConnectivityResult> results) {
-        final result = results.isNotEmpty
-            ? results.first
-            : ConnectivityResult.none;
+      (List<ConnectivityResult> results) {
+        final result =
+            results.isNotEmpty ? results.first : ConnectivityResult.none;
         _updateConnectionStatus(result);
       },
     );

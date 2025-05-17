@@ -11,9 +11,6 @@ class SetupState {
   final String? socialId;
   final String gender;
 
-
-
-
   const SetupState({
     this.currentStep = 0,
     this.errorMessage,
@@ -26,9 +23,7 @@ class SetupState {
     this.reminderHour = 0,
     this.reminderMinute = 0,
     this.socialId = "",
-
   });
-
 
   SetupState copyWith({
     int? currentStep,
@@ -42,7 +37,6 @@ class SetupState {
     int? reminderHour,
     int? reminderMinute,
     String? socialId,
-
   }) {
     return SetupState(
       currentStep: currentStep ?? this.currentStep,
@@ -56,8 +50,6 @@ class SetupState {
       reminderHour: reminderHour ?? this.reminderHour,
       reminderMinute: reminderHour ?? this.reminderMinute,
       socialId: socialId ?? socialId,
-
     );
   }
 }
-

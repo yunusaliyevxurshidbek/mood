@@ -23,13 +23,12 @@ class _OfflinePageState extends State<OfflinePage> {
             Expanded(
               child: Center(
                 child: Lottie.asset(
-                    "assets/animations/offline_mode.json",
-                    height: 100,
-                     width: 100,
+                  "assets/animations/offline_mode.json",
+                  height: 100,
+                  width: 100,
                 ),
               ),
             ),
-
             Container(
               padding: const EdgeInsets.symmetric(vertical: 20),
               width: double.infinity,
@@ -52,5 +51,4 @@ class _OfflinePageState extends State<OfflinePage> {
       ),
     );
   }
-
 }

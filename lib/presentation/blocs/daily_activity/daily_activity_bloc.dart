@@ -10,17 +10,16 @@ import '../../../data/repositories/date_repository.dart';
 import 'daily_activity_event.dart';
 import 'daily_activity_state.dart';
 
-
 class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
   final DateRepository dateRepository;
 
-  DailyActivityBloc({required this.dateRepository}) : super(DailyActivityInitial()) {
+  DailyActivityBloc({required this.dateRepository})
+      : super(DailyActivityInitial()) {
     on<LoadCategories>(_onLoadCategories);
     on<ToggleCategoryExpansion>(_onToggleCategoryExpansion);
     on<ToggleEmojiSelection>(_onToggleEmojiSelection);
     on<SaveSelectedEmojis>(_onSaveSelectedEmojis);
     on<DateSelected>(_onDateSelected);
-
   }
 
   final Map<String, bool> _expandedStates = {};
@@ -34,10 +33,11 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
       emit(currentState.copyWith(selectedDate: event.date));
     }
   }
+
   Future<void> _onLoadCategories(
-      LoadCategories event,
-      Emitter<DailyActivityState> emit,
-      ) async {
+    LoadCategories event,
+    Emitter<DailyActivityState> emit,
+  ) async {
     emit(DailyActivityLoading());
     try {
       final categories = await getAllEmojis();
@@ -53,9 +53,9 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
   }
 
   void _onToggleCategoryExpansion(
-      ToggleCategoryExpansion event,
-      Emitter<DailyActivityState> emit,
-      ) {
+    ToggleCategoryExpansion event,
+    Emitter<DailyActivityState> emit,
+  ) {
     if (state is DailyActivityLoaded) {
       final currentState = state as DailyActivityLoaded;
       final currentMap = Map<String, bool>.from(currentState.expandedStates);
@@ -67,12 +67,10 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
     }
   }
 
-
-
   void _onToggleEmojiSelection(
-      ToggleEmojiSelection event,
-      Emitter<DailyActivityState> emit,
-      ) {
+    ToggleEmojiSelection event,
+    Emitter<DailyActivityState> emit,
+  ) {
     if (state is DailyActivityLoaded) {
       final currentState = state as DailyActivityLoaded;
       final newSelectedEmojis = Set<String>.from(currentState.selectedEmojis);
@@ -90,19 +88,18 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
     }
   }
 
-
   Future<void> _onSaveSelectedEmojis(
-      SaveSelectedEmojis event,
-      Emitter<DailyActivityState> emit,
-      ) async {
+    SaveSelectedEmojis event,
+    Emitter<DailyActivityState> emit,
+  ) async {
     if (state is DailyActivityLoaded) {
       final currentState = state as DailyActivityLoaded;
       emit(currentState.copyWith(isSaving: true));
 
       try {
         await _saveToFirebase(
-            currentState.selectedEmojis,
-            currentState.categories,
+          currentState.selectedEmojis,
+          currentState.categories,
           currentState.selectedDate,
         );
         emit(currentState.copyWith(
@@ -119,10 +116,10 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
   }
 
   Future<void> _saveToFirebase(
-      Set<String> selectedEmojis,
-      List<EmojiCategoryModel> categories,
-      DateTime? selectedDate,
-      ) async {
+    Set<String> selectedEmojis,
+    List<EmojiCategoryModel> categories,
+    DateTime? selectedDate,
+  ) async {
     final saveDate = selectedDate ?? DateTime.now();
     final dateString = DateFormat('yyyy-MM-dd').format(saveDate);
 
@@ -149,14 +146,14 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
           final emojiText = emojiKey.substring(categoryName.length + 1);
 
           final category = categories.firstWhere(
-                  (c) => c.categoryName.toLowerCase() == categoryName.toLowerCase(),
-              orElse: () => throw Exception("Category not found: $categoryName")
-          );
+              (c) => c.categoryName.toLowerCase() == categoryName.toLowerCase(),
+              orElse: () =>
+                  throw Exception("Category not found: $categoryName"));
 
           final emoji = category.emojis.firstWhere(
-                  (e) => e.text.toLowerCase() == emojiText.toLowerCase(),
-              orElse: () => throw Exception("Emoji not found: $emojiText in $categoryName")
-          );
+              (e) => e.text.toLowerCase() == emojiText.toLowerCase(),
+              orElse: () => throw Exception(
+                  "Emoji not found: $emojiText in $categoryName"));
 
           selectedEmojiDetails.add({
             'emoji_text': emoji.text,

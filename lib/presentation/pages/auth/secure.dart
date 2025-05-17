@@ -11,7 +11,6 @@ import '../../blocs/forgot_password/forgot_state.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/password_input.dart';
 
-
 class Secure extends StatefulWidget {
   final String? email;
   final String? otp;
@@ -24,7 +23,8 @@ class Secure extends StatefulWidget {
 
 class _SecureState extends State<Secure> {
   final TextEditingController newPasswordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
   String newPassword = "";
   String confirmPassword = "";
@@ -38,7 +38,7 @@ class _SecureState extends State<Secure> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<ForgotPasswordBloc,ForgotPasswordState>(
+    return BlocListener<ForgotPasswordBloc, ForgotPasswordState>(
       listener: (context, state) {
         if (state is PasswordResetSuccess) {
           context.go("/success_auth");
@@ -97,46 +97,44 @@ class _SecureState extends State<Secure> {
               PasswordInput(
                   text: "Confirm New Password",
                   controller: confirmPasswordController,
-                  onChanged: (text) {}
-              ),
+                  onChanged: (text) {}),
             ],
           ),
         ),
         bottomNavigationBar: Container(
           padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
-          child: BlocBuilder<ForgotPasswordBloc,ForgotPasswordState>(
-            builder: (context,state) {
-              return GestureDetector(
-                onTap: () {
-                  final newPassword = newPasswordController.text.trim();
-                  final confirmPassword = confirmPasswordController.text.trim();
+          child: BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
+              builder: (context, state) {
+            return GestureDetector(
+              onTap: () {
+                final newPassword = newPasswordController.text.trim();
+                final confirmPassword = confirmPasswordController.text.trim();
 
-                  if (newPassword != confirmPassword) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Passwords do not match!")),
-                    );
-                    return;
-                  }
-
-
-                  context.read<ForgotPasswordBloc>().add(
-                    ResetPasswordEvent(
-                      email: widget.email!,
-                      otp: widget.otp ?? '',
-                      newPassword: newPassword,
-                      confirmPassword: confirmPassword,
-                    ),
+                if (newPassword != confirmPassword) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Passwords do not match!")),
                   );
+                  return;
+                }
 
-                },
-                child: CustomButton(
-                  text: state is ForgotPasswordLoading ? "Saving..." : "Save New Password",
-                  bgColor: context.colors.primary,
-                  color: context.colors.onPrimary,
-                ),
-              );
-            }
-          ),
+                context.read<ForgotPasswordBloc>().add(
+                      ResetPasswordEvent(
+                        email: widget.email!,
+                        otp: widget.otp ?? '',
+                        newPassword: newPassword,
+                        confirmPassword: confirmPassword,
+                      ),
+                    );
+              },
+              child: CustomButton(
+                text: state is ForgotPasswordLoading
+                    ? "Saving..."
+                    : "Save New Password",
+                bgColor: context.colors.primary,
+                color: context.colors.onPrimary,
+              ),
+            );
+          }),
         ),
       ),
     );

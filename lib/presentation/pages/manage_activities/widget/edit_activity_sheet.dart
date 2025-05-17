@@ -4,16 +4,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/pages/manage_activities/widget/select_activity_emoji.dart';
 
-
 class EditActivitySheet extends StatefulWidget {
-   EditActivitySheet({Key? key}) : super(key: key);
+  EditActivitySheet({Key? key}) : super(key: key);
 
   @override
   State<EditActivitySheet> createState() => _EditActivitySheetState();
 }
 
 class _EditActivitySheetState extends State<EditActivitySheet> {
-  TextEditingController _fieldController = TextEditingController(text: "Overtime");
+  TextEditingController _fieldController =
+      TextEditingController(text: "Overtime");
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +43,6 @@ class _EditActivitySheetState extends State<EditActivitySheet> {
             thickness: 1,
             color: context.colors.dividerLight,
           ),
-
           InkWell(
             onTap: () {
               Navigator.push(
@@ -55,19 +54,20 @@ class _EditActivitySheetState extends State<EditActivitySheet> {
               padding: EdgeInsets.all(15),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(100),
-                border: Border.all(width: 1,color: context.colors.dividerLight),
+                border:
+                    Border.all(width: 1, color: context.colors.dividerLight),
               ),
-              child: Image.asset(
-                  "assets/images/clock_colored.png"
-              ),
+              child: Image.asset("assets/images/clock_colored.png"),
             ),
           ),
-          Text("Activity Emoji",style: GoogleFonts.urbanist(
-            fontSize: 15.sp,
-            fontWeight: FontWeight.w400,
-            color: context.colors.greyScale600,
-          ),),
-
+          Text(
+            "Activity Emoji",
+            style: GoogleFonts.urbanist(
+              fontSize: 15.sp,
+              fontWeight: FontWeight.w400,
+              color: context.colors.greyScale600,
+            ),
+          ),
           Column(
             spacing: 8,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,7 +81,9 @@ class _EditActivitySheetState extends State<EditActivitySheet> {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 20,),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 20,
+                ),
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: context.colors.onSecondary,
@@ -96,13 +98,11 @@ class _EditActivitySheetState extends State<EditActivitySheet> {
                         fontWeight: FontWeight.w400,
                         fontSize: 15.sp,
                         color: context.colors.component,
-                      )
-                  ),
+                      )),
                 ),
               ),
             ],
           ),
-
           Divider(
             thickness: 1,
             color: context.colors.dividerLight,

@@ -7,7 +7,6 @@ import 'package:mood_tracker/core/constants/app_colors.dart';
 import '../../../../core/services/log_service.dart';
 import '../../../../data/datasources/local/select_activity_emoji_list.dart';
 
-
 class EmojiSelectionScreen extends StatefulWidget {
   const EmojiSelectionScreen({super.key});
 
@@ -16,7 +15,6 @@ class EmojiSelectionScreen extends StatefulWidget {
 }
 
 class _EmojiSelectionScreenState extends State<EmojiSelectionScreen> {
-
   int? selectedEmojiIndex;
   int selectedCategoryIndex = 0;
   String searchQuery = '';
@@ -45,11 +43,13 @@ class _EmojiSelectionScreenState extends State<EmojiSelectionScreen> {
       appBar: AppBar(
         backgroundColor: context.colors.onPrimary,
         surfaceTintColor: context.colors.onPrimary,
-        title:  Text('Select Activity Emoji',style: GoogleFonts.urbanist(
-          fontWeight: FontWeight.w700,
-          fontSize: 24.sp,
-          color: context.colors.scrim
-        ),),
+        title: Text(
+          'Select Activity Emoji',
+          style: GoogleFonts.urbanist(
+              fontWeight: FontWeight.w700,
+              fontSize: 24.sp,
+              color: context.colors.scrim),
+        ),
         centerTitle: true,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16),
@@ -58,18 +58,16 @@ class _EmojiSelectionScreenState extends State<EmojiSelectionScreen> {
               Navigator.pop(context);
             },
             child: Container(
-              padding: EdgeInsets.all(10),
-                child: SvgPicture.asset("assets/icons/remove.svg")
-            ),
+                padding: EdgeInsets.all(10),
+                child: SvgPicture.asset("assets/icons/remove.svg")),
           ),
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: Column(
           spacing: 15,
           children: [
-
             // search_field:
             Container(
               alignment: Alignment.centerLeft,
@@ -91,7 +89,6 @@ class _EmojiSelectionScreenState extends State<EmojiSelectionScreen> {
                     child: SvgPicture.asset(
                       "assets/icons/search.svg",
                       color: context.colors.textLight,
-
                     ),
                   ),
                   prefixIconConstraints: BoxConstraints(
@@ -119,17 +116,21 @@ class _EmojiSelectionScreenState extends State<EmojiSelectionScreen> {
                   return Padding(
                     padding: const EdgeInsets.only(right: 8.0),
                     child: ChoiceChip(
-                      label: Text(emojiCategories[index].name,style: GoogleFonts.urbanist(
-                        color: selectedCategoryIndex == index
-                            ? context.colors.onPrimary
-                            : context.colors.scrim,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 18.sp,
-                      ),),
+                      label: Text(
+                        emojiCategories[index].name,
+                        style: GoogleFonts.urbanist(
+                          color: selectedCategoryIndex == index
+                              ? context.colors.onPrimary
+                              : context.colors.scrim,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 18.sp,
+                        ),
+                      ),
                       selected: selectedCategoryIndex == index,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(100),
-                        side: BorderSide(color: context.colors.border, width: 1),
+                        side:
+                            BorderSide(color: context.colors.border, width: 1),
                       ),
                       backgroundColor: context.colors.onPrimary,
                       selectedColor: context.colors.primary,
@@ -146,7 +147,6 @@ class _EmojiSelectionScreenState extends State<EmojiSelectionScreen> {
                 },
               ),
             ),
-
 
             Expanded(
               child: GridView.builder(

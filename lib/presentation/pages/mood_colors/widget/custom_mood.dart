@@ -83,18 +83,19 @@ class _CustomMoodState extends State<CustomMood> {
                                   ? BlendMode.srcATop
                                   : BlendMode.dst,
                             ),
-                            child: SvgPicture.asset("assets/pack/1_${index + 1}.svg"),
+                            child: SvgPicture.asset(
+                                "assets/pack/1_${index + 1}.svg"),
                           ),
                         ),
                       );
                     }),
                   ),
                   const SizedBox(height: 20),
-
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 5,
                       childAspectRatio: 1,
                       crossAxisSpacing: 8,
@@ -110,7 +111,8 @@ class _CustomMoodState extends State<CustomMood> {
                         onTap: () {
                           if (selectedEmojiIndex != null) {
                             setState(() {
-                              selectedColors[selectedEmojiIndex!] = currentColor;
+                              selectedColors[selectedEmojiIndex!] =
+                                  currentColor;
                             });
                           }
                         },
@@ -119,25 +121,26 @@ class _CustomMoodState extends State<CustomMood> {
                             color: currentColor,
                             borderRadius: BorderRadius.circular(100),
                             border: selectedEmojiIndex != null &&
-                                selectedColors[selectedEmojiIndex!] == currentColor
+                                    selectedColors[selectedEmojiIndex!] ==
+                                        currentColor
                                 ? Border.all(
-                              color: context.colors.primary,
-                              width: 2,
-                            )
+                                    color: context.colors.primary,
+                                    width: 2,
+                                  )
                                 : null,
                           ),
                           child: selectedEmojiIndex != null &&
-                              selectedColors[selectedEmojiIndex!] == currentColor
+                                  selectedColors[selectedEmojiIndex!] ==
+                                      currentColor
                               ? Icon(
-                            Icons.check,
-                            color: context.colors.onPrimary,
-                          )
+                                  Icons.check,
+                                  color: context.colors.onPrimary,
+                                )
                               : null,
                         ),
                       );
                     },
                   ),
-
                   const SizedBox(height: 80),
                 ],
               ),
@@ -155,7 +158,8 @@ class _CustomMoodState extends State<CustomMood> {
                   Navigator.pop(context, selectedColors);
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),

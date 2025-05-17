@@ -7,7 +7,6 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/constants/light_mode.dart';
 import '../widgets/upgrade_plan/pages/upgrade_plan.dart';
 
-
 class SubscriptionBanner extends StatelessWidget {
   const SubscriptionBanner({super.key});
 
@@ -19,11 +18,13 @@ class SubscriptionBanner extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => UpgradePlan()),
-        );      },
+        );
+      },
       child: Container(
         height: 84,
         width: 1.sw - 48,
-        padding: const EdgeInsets.only(top: 12, left: 12, bottom: 12, right: 16),
+        padding:
+            const EdgeInsets.only(top: 12, left: 12, bottom: 12, right: 16),
         decoration: BoxDecoration(
             color: LightMode.main, borderRadius: BorderRadius.circular(6)),
         child: Row(

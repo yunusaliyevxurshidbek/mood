@@ -5,8 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/presentation/pages/account/widgets/upgrade_plan/pages/yearly.dart';
 import 'monthly.dart';
 
-
-
 class UpgradePlan extends StatefulWidget {
   const UpgradePlan({super.key});
 
@@ -14,8 +12,8 @@ class UpgradePlan extends StatefulWidget {
   State<UpgradePlan> createState() => _UpgradePlanState();
 }
 
-class _UpgradePlanState extends State<UpgradePlan> with SingleTickerProviderStateMixin {
-
+class _UpgradePlanState extends State<UpgradePlan>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
@@ -27,12 +25,13 @@ class _UpgradePlanState extends State<UpgradePlan> with SingleTickerProviderStat
   @override
   void dispose() {
     _tabController.dispose();
-     super.dispose();
+    super.dispose();
   }
 
-  callSubscriptionBanner(BuildContext context){
+  callSubscriptionBanner(BuildContext context) {
     Navigator.pop(context);
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -91,7 +90,7 @@ class _UpgradePlanState extends State<UpgradePlan> with SingleTickerProviderStat
                   fontWeight: FontWeight.w600,
                   fontSize: 16.sp,
                 ),
-                tabs:  [
+                tabs: [
                   Tab(
                     child: Text("Monthly"),
                   ),
@@ -105,12 +104,12 @@ class _UpgradePlanState extends State<UpgradePlan> with SingleTickerProviderStat
         ),
       ),
       body: TabBarView(
-      controller: _tabController,
-      children:  const [
-        Monthly(),
-        Yearly(),
-      ],
-    ),
+        controller: _tabController,
+        children: const [
+          Monthly(),
+          Yearly(),
+        ],
+      ),
     );
   }
 }

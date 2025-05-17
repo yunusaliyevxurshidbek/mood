@@ -9,24 +9,24 @@ class NotificationService {
   NotificationService._internal();
 
   final FlutterLocalNotificationsPlugin _notificationsPlugin =
-  FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlugin();
 
   Future<void> initialize() async {
     tz.initializeTimeZones();
 
     const AndroidInitializationSettings initializationSettingsAndroid =
-    AndroidInitializationSettings('@mipmap/ic_launcher');
+        AndroidInitializationSettings('@mipmap/ic_launcher');
 
     const DarwinInitializationSettings initializationSettingsIOS =
-    DarwinInitializationSettings(
-        requestAlertPermission: true,
-        requestBadgePermission: true,
-        requestSoundPermission: true);
+        DarwinInitializationSettings(
+            requestAlertPermission: true,
+            requestBadgePermission: true,
+            requestSoundPermission: true);
 
     const InitializationSettings initializationSettings =
-    InitializationSettings(
-        android: initializationSettingsAndroid,
-        iOS: initializationSettingsIOS);
+        InitializationSettings(
+            android: initializationSettingsAndroid,
+            iOS: initializationSettingsIOS);
 
     await _notificationsPlugin.initialize(
       initializationSettings,
@@ -40,7 +40,7 @@ class NotificationService {
 
   Future<void> showInstantNotification({String? fileName}) async {
     final AndroidNotificationDetails androidPlatformChannelSpecifies =
-    AndroidNotificationDetails(
+        AndroidNotificationDetails(
       'instant_channel',
       'Instant Notifications',
       channelDescription: 'Channel for instant notifications',
@@ -51,7 +51,7 @@ class NotificationService {
     );
 
     final NotificationDetails platformChannelSpecifies =
-    NotificationDetails(android: androidPlatformChannelSpecifies);
+        NotificationDetails(android: androidPlatformChannelSpecifies);
 
     await _notificationsPlugin.show(
       0,
@@ -62,13 +62,14 @@ class NotificationService {
     );
   }
 
-  Future<void> scheduleNotification(DateTime scheduledDateTime,String? fileName) async {
+  Future<void> scheduleNotification(
+      DateTime scheduledDateTime, String? fileName) async {
     await _notificationsPlugin.cancelAll();
 
     final sound = fileName ?? 'notification_sound';
 
     final AndroidNotificationDetails androidPlatformChannelSpecifies =
-    AndroidNotificationDetails(
+        AndroidNotificationDetails(
       'reminder_channel_id',
       'Reminder Notifications',
       channelDescription: 'Channel for reminder notifications',

@@ -7,7 +7,8 @@ import 'package:mood_tracker/core/services/log_service.dart';
 import 'package:mood_tracker/presentation/blocs/forgot_password/forgot_event.dart';
 import 'package:mood_tracker/presentation/blocs/forgot_password/forgot_state.dart';
 
-class ForgotPasswordBloc extends Bloc<ForgotPasswordEvent, ForgotPasswordState> {
+class ForgotPasswordBloc
+    extends Bloc<ForgotPasswordEvent, ForgotPasswordState> {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
@@ -17,7 +18,8 @@ class ForgotPasswordBloc extends Bloc<ForgotPasswordEvent, ForgotPasswordState> 
     on<ResetPasswordEvent>(_resetPassword);
   }
 
-  Future<void> _sendOtp(SendOtpEvent event, Emitter<ForgotPasswordState> emit) async {
+  Future<void> _sendOtp(
+      SendOtpEvent event, Emitter<ForgotPasswordState> emit) async {
     emit(ForgotPasswordLoading());
     try {
       if (!event.email.contains('@')) {
@@ -59,7 +61,8 @@ class ForgotPasswordBloc extends Bloc<ForgotPasswordEvent, ForgotPasswordState> 
     }
   }
 
-  Future<void> _verifyOtp(VerifyOtpEvent event, Emitter<ForgotPasswordState> emit) async {
+  Future<void> _verifyOtp(
+      VerifyOtpEvent event, Emitter<ForgotPasswordState> emit) async {
     emit(ForgotPasswordLoading());
     try {
       if (event.otp.length != 4) {
@@ -99,7 +102,8 @@ class ForgotPasswordBloc extends Bloc<ForgotPasswordEvent, ForgotPasswordState> 
     }
   }
 
-  Future<void> _resetPassword(ResetPasswordEvent event, Emitter<ForgotPasswordState> emit) async {
+  Future<void> _resetPassword(
+      ResetPasswordEvent event, Emitter<ForgotPasswordState> emit) async {
     emit(ForgotPasswordLoading());
     try {
       if (event.newPassword != event.confirmPassword) {
@@ -126,10 +130,7 @@ class ForgotPasswordBloc extends Bloc<ForgotPasswordEvent, ForgotPasswordState> 
           .doc('code')
           .delete();
 
-      await _firestore
-          .collection('users')
-          .doc(userId)
-          .update({
+      await _firestore.collection('users').doc(userId).update({
         'password': event.newPassword,
       });
 
@@ -143,5 +144,4 @@ class ForgotPasswordBloc extends Bloc<ForgotPasswordEvent, ForgotPasswordState> 
       emit(ForgotPasswordError("Error changing password: $e"));
     }
   }
-
 }

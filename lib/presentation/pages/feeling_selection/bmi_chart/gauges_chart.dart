@@ -155,7 +155,8 @@ class _BMIScreenState extends State<BMIScreen> {
                   onAxisTapped: (details) {
                     setState(() {
                       _currentValue = details;
-                      final text = svgEmojis[_getSvgIndex(_currentValue)]['emojiText']!;
+                      final text =
+                          svgEmojis[_getSvgIndex(_currentValue)]['emojiText']!;
                       widget.onSelectedTextChanged(text);
                     });
                   },
@@ -170,7 +171,6 @@ class _BMIScreenState extends State<BMIScreen> {
               ],
             ),
           ),
-
         ],
       ),
     );
@@ -191,4 +191,3 @@ class _BMIScreenState extends State<BMIScreen> {
     );
   }
 }
-

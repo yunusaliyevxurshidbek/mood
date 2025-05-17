@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/core/services/theme_mode_type.dart';
 
-
 class AppearanceThemeBottomSheet extends StatefulWidget {
   const AppearanceThemeBottomSheet({super.key, required this.themeManager});
 
@@ -16,16 +15,18 @@ class AppearanceThemeBottomSheet extends StatefulWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
       ),
-      builder: (context) => AppearanceThemeBottomSheet(themeManager: themeManager),
+      builder: (context) =>
+          AppearanceThemeBottomSheet(themeManager: themeManager),
     );
   }
 
   @override
-  _AppearanceThemeBottomSheetState createState() => _AppearanceThemeBottomSheetState();
+  _AppearanceThemeBottomSheetState createState() =>
+      _AppearanceThemeBottomSheetState();
 }
 
-class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet> {
-
+class _AppearanceThemeBottomSheetState
+    extends State<AppearanceThemeBottomSheet> {
   late ThemeModeType selectedTheme;
 
   @override
@@ -34,14 +35,11 @@ class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet>
     selectedTheme = widget.themeManager.themeMode;
   }
 
-
   final List<(String, ThemeModeType)> _themes = const [
     ("Dark", ThemeModeType.dark),
     ("Light", ThemeModeType.light),
     ("System Default", ThemeModeType.system),
   ];
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -59,14 +57,13 @@ class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet>
             height: 10,
           ),
 
-
           Divider(
             thickness: 1,
             color: context.colors.dividerLight,
           ),
 
-          ..._themes.map((theme) => _buildRadioTile(theme.$1, theme.$2)),  // remove_String:
-
+          ..._themes.map(
+              (theme) => _buildRadioTile(theme.$1, theme.$2)), // remove_String:
 
           // _buildRadioTile('System Default', 'system'),
           // _buildRadioTile('Light', 'light'),
@@ -81,8 +78,6 @@ class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet>
             height: 10,
           ),
 
-
-
           Row(
             spacing: 15,
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -93,7 +88,8 @@ class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet>
                     Navigator.pop(context);
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 24, vertical: 10),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(100.r),
@@ -115,7 +111,8 @@ class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet>
                     Navigator.pop(context);
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 24, vertical: 10),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(100.r),
@@ -152,7 +149,7 @@ class _AppearanceThemeBottomSheetState extends State<AppearanceThemeBottomSheet>
         });
       },
       fillColor: WidgetStateProperty.resolveWith<Color>(
-            (Set<WidgetState> states) {
+        (Set<WidgetState> states) {
           return states.contains(WidgetState.selected)
               ? context.colors.primary
               : context.colors.primary;

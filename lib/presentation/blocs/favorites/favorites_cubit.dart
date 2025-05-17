@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../data/models/fav_post_model.dart';
 
-
 class PostCubit extends Cubit<List<Post>> {
   PostCubit() : super([]);
 

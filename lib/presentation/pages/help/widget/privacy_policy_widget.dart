@@ -11,8 +11,6 @@ class PrivacyPolicyWidget extends StatefulWidget {
 }
 
 class _PrivacyPolicyWidgetState extends State<PrivacyPolicyWidget> {
-
-
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -34,13 +32,12 @@ class _PrivacyPolicyWidgetState extends State<PrivacyPolicyWidget> {
                 ),
                 Text(
                   'At Lumio, your privacy is important to us. This Privacy Policy explains how we collect, '
-                      'use, and protect your personal information when you use our app.',
+                  'use, and protect your personal information when you use our app.',
                   style: GoogleFonts.urbanist(
                     fontSize: 15.sp,
                     color: context.colors.greyScale,
                     fontWeight: FontWeight.w500,
                   ),
-
                 ),
               ],
             ),
@@ -60,32 +57,36 @@ class _PrivacyPolicyWidgetState extends State<PrivacyPolicyWidget> {
                 Column(
                   spacing: 5,
                   children: [
-                    Text("•   Personal information: When you sign up, we collect your name, email address, date of birth, "
-                        "and other details you provide.",
+                    Text(
+                      "•   Personal information: When you sign up, we collect your name, email address, date of birth, "
+                      "and other details you provide.",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text("•   Health Data: We collect information about your menstrual cycle, symptoms, lifestyle habits, "
-                        "and other health-related data to provide personalized services.",
+                    Text(
+                      "•   Health Data: We collect information about your menstrual cycle, symptoms, lifestyle habits, "
+                      "and other health-related data to provide personalized services.",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text("•   Usage Data: We collect information on how you interact with the app, including pages viewed, "
-                        "features used, and time spent on the app.",
+                    Text(
+                      "•   Usage Data: We collect information on how you interact with the app, including pages viewed, "
+                      "features used, and time spent on the app.",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text("•   Device Information: We collect data about your device, such as your device model, "
-                        "operating system, and IP addres",
+                    Text(
+                      "•   Device Information: We collect data about your device, such as your device model, "
+                      "operating system, and IP addres",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
@@ -112,7 +113,8 @@ class _PrivacyPolicyWidgetState extends State<PrivacyPolicyWidget> {
                 Column(
                   spacing: 5,
                   children: [
-                    Text("•   Personalization: We use your health data to provide personalized insights,reminders, and recommendations.Improvement: We analyze usage data ...",
+                    Text(
+                      "•   Personalization: We use your health data to provide personalized insights,reminders, and recommendations.Improvement: We analyze usage data ...",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
@@ -121,24 +123,27 @@ class _PrivacyPolicyWidgetState extends State<PrivacyPolicyWidget> {
                     ),
 
                     //! random_text:
-                    Text("•   Health Data: We collect information about your menstrual cycle, symptoms, "
-                        "lifestyle habits, and other health-related data to provide personalized services.",
+                    Text(
+                      "•   Health Data: We collect information about your menstrual cycle, symptoms, "
+                      "lifestyle habits, and other health-related data to provide personalized services.",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text("•   Usage Data: We collect information on how you interact with the app, including pages viewed, "
-                        "features used, and time spent on the app.",
+                    Text(
+                      "•   Usage Data: We collect information on how you interact with the app, including pages viewed, "
+                      "features used, and time spent on the app.",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text("•   Device Information: We collect data about your device, such as your device model, "
-                        "operating system, and IP addres",
+                    Text(
+                      "•   Device Information: We collect data about your device, such as your device model, "
+                      "operating system, and IP addres",
                       style: GoogleFonts.urbanist(
                         fontSize: 15.sp,
                         color: context.colors.greyScale,
@@ -149,7 +154,6 @@ class _PrivacyPolicyWidgetState extends State<PrivacyPolicyWidget> {
                 ),
               ],
             ),
-
           ],
         ),
       ],

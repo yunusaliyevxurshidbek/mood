@@ -6,7 +6,6 @@ import '../../../../core/constants/light_mode.dart';
 import '../../../../core/services/logout.dart';
 import '../../../widgets/custom_button.dart';
 
-
 class LogoutDialog extends StatelessWidget {
   const LogoutDialog({super.key});
 

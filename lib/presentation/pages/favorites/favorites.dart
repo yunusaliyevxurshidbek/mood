@@ -10,8 +10,6 @@ import 'package:mood_tracker/presentation/pages/favorites/widget/edit_menu.dart'
 import '../../../data/models/fav_post_model.dart';
 import '../../blocs/favorites/favorites_cubit.dart';
 
-
-
 class Favorites extends StatelessWidget {
   Favorites({super.key});
 
@@ -75,18 +73,14 @@ class Favorites extends StatelessWidget {
                         spacing: 10,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           // top_part:
                           Row(
                             spacing: 10,
                             children: [
-
                               // main_icon:
                               SvgPicture.asset(
                                 post.icon,
-
                               ),
-
 
                               // title/time:
                               Column(
@@ -120,9 +114,8 @@ class Favorites extends StatelessWidget {
                               InkWell(
                                 borderRadius: BorderRadius.circular(100),
                                 onTap: () {},
-                                child: SvgPicture.asset(
-                                  "assets/icons/share.svg"
-                                ),
+                                child:
+                                    SvgPicture.asset("assets/icons/share.svg"),
                               ),
                               buildPopupMenu(context),
                             ],
@@ -143,7 +136,8 @@ class Favorites extends StatelessWidget {
                                       ),
                                       backgroundColor: context.colors.onPrimary,
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(100),
+                                        borderRadius:
+                                            BorderRadius.circular(100),
                                         side: BorderSide(
                                             width: 1,
                                             color: context.colors.border),
@@ -184,10 +178,12 @@ class Favorites extends StatelessWidget {
                             children: post.images
                                 .map((img) => Container(
                                       decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(8.r),
+                                        borderRadius:
+                                            BorderRadius.circular(8.r),
                                       ),
                                       child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(8.r),
+                                        borderRadius:
+                                            BorderRadius.circular(8.r),
                                         child: Image.asset(
                                           img,
                                           width: 70,

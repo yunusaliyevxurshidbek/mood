@@ -11,14 +11,13 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     on<SignInRequested>(_onSignInRequested);
     on<GoogleSignUpRequested>(_onGoogleSignUp);
     on<FacebookSignUpRequested>(_onFacebookSignUp);
-
-
-  }Future<void> _onSignInRequested(
+  }
+  Future<void> _onSignInRequested(
       SignInRequested event, Emitter<SignInState> emit) async {
     emit(SignInLoading());
     try {
       bool isSignedIn =
-      await authRepository.signInUser(event.email, event.password);
+          await authRepository.signInUser(event.email, event.password);
       if (isSignedIn) {
         emit(SignInSuccess());
       } else {
@@ -30,15 +29,14 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   }
 
   Future<bool> checkUserExists(String uid) async {
-    final userDoc = await FirebaseFirestore.instance
-        .collection('users')
-        .doc(uid)
-        .get();
+    final userDoc =
+        await FirebaseFirestore.instance.collection('users').doc(uid).get();
     return userDoc.exists;
   }
 
   //! Google:
-  Future<void> _onGoogleSignUp(GoogleSignUpRequested event, Emitter<SignInState> emit) async {
+  Future<void> _onGoogleSignUp(
+      GoogleSignUpRequested event, Emitter<SignInState> emit) async {
     emit(state.copyWith(isLoading: true, errorMessage: null));
 
     try {
@@ -53,7 +51,8 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   }
 
   //! Facebook:
-  Future<void> _onFacebookSignUp(FacebookSignUpRequested event, Emitter<SignInState> emit) async {
+  Future<void> _onFacebookSignUp(
+      FacebookSignUpRequested event, Emitter<SignInState> emit) async {
     if (!state.termsAccepted) {
       emit(state.copyWith(errorMessage: 'Please accept terms and conditions!'));
       return;
@@ -74,5 +73,4 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
       ));
     }
   }
-
 }

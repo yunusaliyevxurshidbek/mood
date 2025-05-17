@@ -42,7 +42,3 @@ Color _hexToColor(String hex) {
   }
   return Color(int.parse(hex, radix: 16));
 }
-
-
-
-

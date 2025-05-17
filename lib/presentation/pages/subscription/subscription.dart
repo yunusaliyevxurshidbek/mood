@@ -6,7 +6,6 @@ import 'package:mood_tracker/core/constants/app_colors.dart';
 
 import '../account/widgets/upgrade_plan/widgets/upgrade_text.dart';
 
-
 class Subscription extends StatefulWidget {
   const Subscription({super.key});
 
@@ -15,11 +14,9 @@ class Subscription extends StatefulWidget {
 }
 
 class _SubscriptionState extends State<Subscription> {
-
   callAccountPage() {
     Navigator.pop(context);
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +48,7 @@ class _SubscriptionState extends State<Subscription> {
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24,vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
         child: Column(
           spacing: 15,
           children: [
@@ -62,7 +59,8 @@ class _SubscriptionState extends State<Subscription> {
                   decoration: BoxDecoration(
                     color: context.colors.onPrimary,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(width: 1, color: context.colors.onPrimary),
+                    border:
+                        Border.all(width: 1, color: context.colors.onPrimary),
                   ),
                   child: Column(
                     spacing: 15,
@@ -117,12 +115,14 @@ class _SubscriptionState extends State<Subscription> {
                         thickness: 1,
                         color: context.colors.dividerLight,
                       ),
-                      Text("Your current plan",style: GoogleFonts.urbanist(
-                        fontWeight: FontWeight.w600,
-                        color: context.colors.greyScale700,
-                        fontSize: 16.sp,
-                      ),)
-
+                      Text(
+                        "Your current plan",
+                        style: GoogleFonts.urbanist(
+                          fontWeight: FontWeight.w600,
+                          color: context.colors.greyScale700,
+                          fontSize: 16.sp,
+                        ),
+                      )
                     ],
                   ),
                 ),
@@ -152,7 +152,6 @@ class _SubscriptionState extends State<Subscription> {
                 ),
               ],
             ),
-
             Text.rich(
               TextSpan(
                 children: [
@@ -184,8 +183,6 @@ class _SubscriptionState extends State<Subscription> {
               ),
               textAlign: TextAlign.center,
             )
-
-
           ],
         ),
       ),

@@ -4,11 +4,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 
 Widget buildEmojiSection(
-    List<String> emojis,
-    BuildContext context, {
-      required bool isSelected,
-      required VoidCallback onTap,
-    }) {
+  List<String> emojis,
+  BuildContext context, {
+  required bool isSelected,
+  required VoidCallback onTap,
+}) {
   return Padding(
     padding: const EdgeInsets.symmetric(vertical: 10),
     child: Column(
@@ -23,22 +23,22 @@ Widget buildEmojiSection(
               color: context.colors.onPrimary,
               border: isSelected
                   ? Border.all(
-                color: context.colors.primary,
-                width: 1,
-              )
+                      color: context.colors.primary,
+                      width: 1,
+                    )
                   : null,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: emojis
                   .map((svgString) => Container(
-                width: 40,
-                height: 40,
-                child: SvgPicture.string(
-                  svgString,
-                  fit: BoxFit.contain,
-                ),
-              ))
+                        width: 40,
+                        height: 40,
+                        child: SvgPicture.string(
+                          svgString,
+                          fit: BoxFit.contain,
+                        ),
+                      ))
                   .toList(),
             ),
           ),

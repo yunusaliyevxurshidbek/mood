@@ -6,8 +6,6 @@ import 'package:mood_tracker/presentation/blocs/splash/splash_state.dart';
 
 import '../../../core/constants/splash_consts.dart';
 
-
-
 class SplashBloc extends Bloc<SplashEvent, SplashState> {
   final PageController pageController;
 

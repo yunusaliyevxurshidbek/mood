@@ -7,7 +7,6 @@ import 'package:mood_tracker/presentation/pages/account/widgets/upgrade_plan/pag
 import '../../../../../../data/models/card_model.dart';
 import '../widgets/upgrade_text.dart';
 
-
 class SummaryPage extends StatefulWidget {
   final CardInfo selectedCard;
   const SummaryPage({super.key, required this.selectedCard});
@@ -17,13 +16,11 @@ class SummaryPage extends StatefulWidget {
 }
 
 class _SummaryPageState extends State<SummaryPage> {
-
   bool isCardSelected = false;
 
   callPaymentPage() {
     Navigator.pop(context);
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +57,8 @@ class _SummaryPageState extends State<SummaryPage> {
           Expanded(
             child: SingleChildScrollView(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -71,8 +69,8 @@ class _SummaryPageState extends State<SummaryPage> {
                           decoration: BoxDecoration(
                             color: Color(0xFFFFFFFF),
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                                width: 1, color: Color(0xFFFFFFFF)),
+                            border:
+                                Border.all(width: 1, color: Color(0xFFFFFFFF)),
                           ),
                           child: Column(
                             children: [
@@ -90,8 +88,10 @@ class _SummaryPageState extends State<SummaryPage> {
                                   SizedBox(
                                     height: 30,
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.end,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
                                       children: [
                                         Text(
                                           r"$49.99",
@@ -106,7 +106,7 @@ class _SummaryPageState extends State<SummaryPage> {
                                           style: GoogleFonts.urbanist(
                                             fontWeight: FontWeight.w600,
                                             fontSize: 15.sp,
-                                            color:Color(0xFF212121),
+                                            color: Color(0xFF212121),
                                           ),
                                         ),
                                       ],
@@ -160,11 +160,15 @@ class _SummaryPageState extends State<SummaryPage> {
                     ),
                     const SizedBox(height: 8),
                     Container(
-                      padding: const EdgeInsets.only(left: 10, bottom: 12, top: 12),
+                      padding:
+                          const EdgeInsets.only(left: 10, bottom: 12, top: 12),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(width: 1,
-                          color: isCardSelected ? Color(0xFFff699c) : Color(0xFFFFFFFF),
+                        border: Border.all(
+                          width: 1,
+                          color: isCardSelected
+                              ? Color(0xFFff699c)
+                              : Color(0xFFFFFFFF),
                         ),
                         color: Color(0xFFFFFFFF),
                       ),
@@ -173,9 +177,11 @@ class _SummaryPageState extends State<SummaryPage> {
                           CircleAvatar(
                             radius: 25,
                             backgroundImage:
-                            AssetImage(widget.selectedCard.imageUrl),
+                                AssetImage(widget.selectedCard.imageUrl),
                           ),
-                          const SizedBox(width: 5,),
+                          const SizedBox(
+                            width: 5,
+                          ),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -183,7 +189,7 @@ class _SummaryPageState extends State<SummaryPage> {
                                 widget.selectedCard.name,
                                 style: GoogleFonts.urbanist(
                                   fontWeight: FontWeight.w700,
-                                  color:Color(0xFF212121),
+                                  color: Color(0xFF212121),
                                   fontSize: 18.sp,
                                 ),
                               ),
@@ -197,19 +203,20 @@ class _SummaryPageState extends State<SummaryPage> {
                               )
                             ],
                           ),
-
                           Spacer(),
                           TextButton(
-                            onPressed: (){
+                            onPressed: () {
                               callPaymentPage();
                             },
-                            child: Text("Change",style: GoogleFonts.urbanist(
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFF81B44F),
-                              fontSize: 15.sp,
-                            ),),
+                            child: Text(
+                              "Change",
+                              style: GoogleFonts.urbanist(
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF81B44F),
+                                fontSize: 15.sp,
+                              ),
+                            ),
                           ),
-
                         ],
                       ),
                     ),
@@ -227,15 +234,14 @@ class _SummaryPageState extends State<SummaryPage> {
                   context,
                   MaterialPageRoute(builder: (context) => SuccessPage()),
                 );
-
               },
               child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(1000),
-                  color: Color(0xFF81B44F)
-                ),
+                    borderRadius: BorderRadius.circular(1000),
+                    color: Color(0xFF81B44F)),
                 child: Text(
                   "Confirm Payment",
                   style: GoogleFonts.urbanist(

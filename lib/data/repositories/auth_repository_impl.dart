@@ -1,4 +1,3 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
@@ -13,7 +12,6 @@ class AuthRepositoryImpl implements AuthRepository {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final GoogleSignIn _googleSignIn = GoogleSignIn();
-
 
   @override
   Future<void> signUp({required String email, required String password}) async {
@@ -31,24 +29,22 @@ class AuthRepositoryImpl implements AuthRepository {
         'lastLoginAt': DateTime.now().toString(),
         'signUpMethod': 'email',
         'name': null,
-         "gender": null,
+        "gender": null,
         'age': null,
         'emojiThemeId': null,
         'colorPaletteId': null,
         'recordTypeId': null,
         'reminderHour': null,
         'reminderMinute': null,
-        "socialId" : null,
+        "socialId": null,
         'personalizing': null,
         "birthDate": null,
         "phoneNumber": null,
-        "profilePhoto":null,
-      },SetOptions(merge: true));
+        "profilePhoto": null,
+      }, SetOptions(merge: true));
 
       LogService.i("User data saved in Firestore");
-
     } on FirebaseAuthException catch (e) {
-
       if (e.code == 'weak-password') {
         throw Exception('The password provided is too weak.');
       } else if (e.code == 'email-already-in-use') {
@@ -74,7 +70,7 @@ class AuthRepositoryImpl implements AuthRepository {
       }
 
       DocumentSnapshot userDoc =
-      await _firestore.collection("users").doc(user.uid).get();
+          await _firestore.collection("users").doc(user.uid).get();
 
       if (userDoc.exists) {
         return true;
@@ -85,7 +81,6 @@ class AuthRepositoryImpl implements AuthRepository {
       throw Exception("Xatolik: ${e.toString()}");
     }
   }
-
 
   Future<void> checkUserData(BuildContext context) async {
     final user = FirebaseAuth.instance.currentUser;
@@ -116,7 +111,6 @@ class AuthRepositoryImpl implements AuthRepository {
     }
   }
 
-
   @override
   Future<void> signInWithGoogle() async {
     try {
@@ -124,7 +118,7 @@ class AuthRepositoryImpl implements AuthRepository {
       if (googleUser == null) return;
 
       final GoogleSignInAuthentication googleAuth =
-      await googleUser.authentication;
+          await googleUser.authentication;
 
       final AuthCredential credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
@@ -163,8 +157,10 @@ class AuthRepositoryImpl implements AuthRepository {
 
         final String fbToken = accessToken.token;
 
-        final AuthCredential credential = FacebookAuthProvider.credential(fbToken);
-        final UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
+        final AuthCredential credential =
+            FacebookAuthProvider.credential(fbToken);
+        final UserCredential userCredential =
+            await FirebaseAuth.instance.signInWithCredential(credential);
         final User? user = userCredential.user;
 
         if (user != null) {
@@ -184,8 +180,4 @@ class AuthRepositoryImpl implements AuthRepository {
       print("Facebook sign-in error: $e");
     }
   }
-
 }
-
-
-

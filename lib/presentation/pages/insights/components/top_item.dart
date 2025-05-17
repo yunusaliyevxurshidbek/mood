@@ -20,7 +20,8 @@ class TopItem extends StatelessWidget {
       width: (1.sw - 72) / 3,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-          color: const Color(0xffFFFFFF), borderRadius: BorderRadius.circular(6)),
+          color: const Color(0xffFFFFFF),
+          borderRadius: BorderRadius.circular(6)),
       child: Column(
         children: <Widget>[
           Padding(

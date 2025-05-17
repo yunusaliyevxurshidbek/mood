@@ -18,8 +18,10 @@ class ReminderTime extends StatelessWidget {
         final selectedHour = state.reminderHour ?? 0;
         final selectedMinute = state.reminderMinute ?? 0;
 
-        final hourController = FixedExtentScrollController(initialItem: selectedHour);
-        final minuteController = FixedExtentScrollController(initialItem: selectedMinute);
+        final hourController =
+            FixedExtentScrollController(initialItem: selectedHour);
+        final minuteController =
+            FixedExtentScrollController(initialItem: selectedMinute);
 
         return Container(
           alignment: Alignment.topCenter,
@@ -58,7 +60,9 @@ class ReminderTime extends StatelessWidget {
                       scrollController: hourController,
                       backgroundColor: Colors.transparent,
                       onSelectedItemChanged: (int index) {
-                        context.read<SetupBloc>().add(UpdateReminderHour(index));
+                        context
+                            .read<SetupBloc>()
+                            .add(UpdateReminderHour(index));
                       },
                       children: List<Widget>.generate(24, (i) {
                         return Center(
@@ -66,7 +70,9 @@ class ReminderTime extends StatelessWidget {
                             "$i",
                             style: GoogleFonts.urbanist(
                               height: 1.5,
-                              color: selectedHour == i ? LightMode.main : Colors.black,
+                              color: selectedHour == i
+                                  ? LightMode.main
+                                  : Colors.black,
                               fontSize: 32,
                               fontWeight: FontWeight.w500,
                             ),
@@ -94,7 +100,9 @@ class ReminderTime extends StatelessWidget {
                       scrollController: minuteController,
                       backgroundColor: Colors.transparent,
                       onSelectedItemChanged: (int index) {
-                        context.read<SetupBloc>().add(UpdateReminderMinute(index));
+                        context
+                            .read<SetupBloc>()
+                            .add(UpdateReminderMinute(index));
                       },
                       children: List<Widget>.generate(60, (i) {
                         return Center(
@@ -102,7 +110,9 @@ class ReminderTime extends StatelessWidget {
                             "$i",
                             style: GoogleFonts.urbanist(
                               height: 1.5,
-                              color: selectedMinute == i ? LightMode.main : Colors.black,
+                              color: selectedMinute == i
+                                  ? LightMode.main
+                                  : Colors.black,
                               fontSize: 32,
                               fontWeight: FontWeight.w500,
                             ),
@@ -128,5 +138,4 @@ class ReminderTime extends StatelessWidget {
       },
     );
   }
-
 }

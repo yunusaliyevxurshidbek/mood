@@ -11,7 +11,21 @@ Future<Map<String, List<String>>> fetchEmojis() async {
 
   final docId = docSnapshot.docs.first.id;
 
-  final List<String> subCollections = ['emotions', 'work',"better-me","chores","food","health","hobbies","productivity","school","sleep","social","sports","weather",]; // agar boshqalar ham bo‘lsa qo‘shasiz
+  final List<String> subCollections = [
+    'emotions',
+    'work',
+    "better-me",
+    "chores",
+    "food",
+    "health",
+    "hobbies",
+    "productivity",
+    "school",
+    "sleep",
+    "social",
+    "sports",
+    "weather",
+  ]; // agar boshqalar ham bo‘lsa qo‘shasiz
 
   Map<String, List<String>> finalMap = {};
 
@@ -29,9 +43,5 @@ Future<Map<String, List<String>>> fetchEmojis() async {
     LogService.i('💡 $subCollection: $texts');
   }
 
-
   return finalMap;
 }
-
-
-

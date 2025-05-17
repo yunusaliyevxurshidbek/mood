@@ -14,7 +14,6 @@ class MoodChartTab2 extends StatefulWidget {
 }
 
 class _MoodChartTab2State extends State<MoodChartTab2> {
-
   DateTime selectedDate = DateTime.now();
 
   @override
@@ -29,7 +28,8 @@ class _MoodChartTab2State extends State<MoodChartTab2> {
     } else if (selectedTabIndex == 2) {
       startDate = DateTime(selectedDate.year, selectedDate.month, 1);
     } else {
-      startDate = selectedDate.subtract(Duration(days: selectedDate.weekday - 1));
+      startDate =
+          selectedDate.subtract(Duration(days: selectedDate.weekday - 1));
     }
 
     return Container(
@@ -40,16 +40,16 @@ class _MoodChartTab2State extends State<MoodChartTab2> {
         ),
         color: context.colors.onPrimary,
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
       child: Column(
         spacing: 20,
         children: [
-
           //! dots_chart:
           SizedBox(
-            height: 260,
-              child: LineChartOfMoodChart(startDate: selectedDate,)
-          ),
+              height: 260,
+              child: LineChartOfMoodChart(
+                startDate: selectedDate,
+              )),
         ],
       ),
     );

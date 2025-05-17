@@ -9,7 +9,6 @@ import 'components/menu2.dart';
 import 'components/menu3.dart';
 import 'components/user_panel.dart';
 
-
 class Account extends StatefulWidget {
   const Account({super.key});
 

@@ -28,7 +28,9 @@ class _MonthlyCalendarPageState extends State<MonthlyCalendarPage> {
     _pageController = PageController(
       initialPage: (_currentMonth.year - 2024) * 12 + _currentMonth.month - 1,
     );
-    context.read<CalendarBloc>().add(LoadCurrentMonthMoodData(date: _currentMonth));
+    context
+        .read<CalendarBloc>()
+        .add(LoadCurrentMonthMoodData(date: _currentMonth));
   }
 
   @override
@@ -87,19 +89,19 @@ class _MonthlyCalendarPageState extends State<MonthlyCalendarPage> {
             padding: const EdgeInsets.only(bottom: 10),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) =>
-                  SizedBox(
-                    width: (MediaQuery.of(context).size.width - 80) / 7,
-                    child: Text(
-                      day,
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.urbanist(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  )
-              ).toList(),
+              children: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+                  .map((day) => SizedBox(
+                        width: (MediaQuery.of(context).size.width - 80) / 7,
+                        child: Text(
+                          day,
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.urbanist(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ))
+                  .toList(),
             ),
           ),
 
@@ -114,7 +116,8 @@ class _MonthlyCalendarPageState extends State<MonthlyCalendarPage> {
 
                 setState(() => _currentMonth = newMonth);
 
-                context.read<CalendarBloc>()
+                context
+                    .read<CalendarBloc>()
                     .add(LoadCurrentMonthMoodData(date: newMonth));
               },
               itemCount: 12 * 10,
@@ -182,7 +185,7 @@ class _MonthlyCalendarPageState extends State<MonthlyCalendarPage> {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.only(top: 12, bottom: 4,right: 4),
+            padding: const EdgeInsets.only(top: 12, bottom: 4, right: 4),
             child: _getMoodIcon(mood),
           ),
           Text(
@@ -219,12 +222,18 @@ class _MonthlyCalendarPageState extends State<MonthlyCalendarPage> {
 
   Widget _getMoodIcon(String? mood) {
     switch (mood?.toLowerCase()) {
-      case 'bad': return SvgPicture.asset("assets/pack/1_1.svg");
-      case 'not good': return SvgPicture.asset("assets/pack/1_2.svg");
-      case 'okay': return SvgPicture.asset("assets/pack/1_3.svg");
-      case 'good': return SvgPicture.asset("assets/pack/1_4.svg");
-      case 'great': return SvgPicture.asset("assets/pack/1_5.svg");
-      default: return SvgPicture.asset("assets/icons/mood_placeholder.svg");
+      case 'bad':
+        return SvgPicture.asset("assets/pack/1_1.svg");
+      case 'not good':
+        return SvgPicture.asset("assets/pack/1_2.svg");
+      case 'okay':
+        return SvgPicture.asset("assets/pack/1_3.svg");
+      case 'good':
+        return SvgPicture.asset("assets/pack/1_4.svg");
+      case 'great':
+        return SvgPicture.asset("assets/pack/1_5.svg");
+      default:
+        return SvgPicture.asset("assets/icons/mood_placeholder.svg");
     }
   }
 }

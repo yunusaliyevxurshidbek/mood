@@ -34,19 +34,18 @@ import '../presentation/pages/setup/setup.dart';
 import '../presentation/pages/splash/splash.dart';
 import '../presentation/pages/subscription/subscription.dart';
 
-
 final router = GoRouter(
   initialLocation: "/loader",
   routes: [
     GoRoute(
       name: "feeling_selection_page",
       path: "/feeling_selection_page",
-      builder: (context,state) => const FeelingSelectionPage(),
+      builder: (context, state) => const FeelingSelectionPage(),
     ),
     GoRoute(
       name: "home",
       path: "/home",
-      builder: (context,state) => const Home(),
+      builder: (context, state) => const Home(),
     ),
     GoRoute(
       name: 'main',
@@ -76,12 +75,12 @@ final router = GoRouter(
     GoRoute(
       name: 'forgot',
       path: '/forgot',
-      builder: (context, state) =>  ForgetPassword(),
+      builder: (context, state) => ForgetPassword(),
     ),
     GoRoute(
       name: 'auth',
       path: '/auth',
-      builder: (context, state) =>  Auth(),
+      builder: (context, state) => Auth(),
     ),
     GoRoute(
       name: 'setup',
@@ -101,7 +100,7 @@ final router = GoRouter(
     GoRoute(
       name: 'favorites',
       path: '/favorites',
-      builder: (context, state) =>  Favorites(),
+      builder: (context, state) => Favorites(),
     ),
     GoRoute(
       name: 'gallery',
@@ -121,7 +120,7 @@ final router = GoRouter(
     GoRoute(
       name: 'manage_activities',
       path: '/manage_activities',
-      builder: (context, state) =>  ManageActivities(),
+      builder: (context, state) => ManageActivities(),
     ),
     GoRoute(
       name: 'preferences',
@@ -171,12 +170,12 @@ final router = GoRouter(
     GoRoute(
       name: "addmoredetails",
       path: "/addmoredetails",
-      builder: (context,state) => const AddMoreDetailsPage(),
+      builder: (context, state) => const AddMoreDetailsPage(),
     ),
     GoRoute(
       name: "daily_activity",
       path: "/daily_activity",
-      builder: (context,state) => const DailyActivity(),
+      builder: (context, state) => const DailyActivity(),
     ),
     GoRoute(
       name: "otp_vertification",
@@ -189,29 +188,27 @@ final router = GoRouter(
     GoRoute(
       name: "secure",
       path: "/secure",
-      builder: (context,state) => const Secure(),
+      builder: (context, state) => const Secure(),
     ),
     GoRoute(
       name: "success_auth",
       path: "/success_auth",
-      builder: (context,state) => const SuccessAuth(),
+      builder: (context, state) => const SuccessAuth(),
     ),
     GoRoute(
       name: "personalizing",
       path: "/personalizing",
-      builder: (context,state) => const Personalizing(),
+      builder: (context, state) => const Personalizing(),
     ),
     GoRoute(
       name: "feeling_selection",
       path: "/feeling_selection",
-      builder: (context,state) => const FeelingSelectionPage(),
+      builder: (context, state) => const FeelingSelectionPage(),
     ),
     GoRoute(
       name: "offline_mode",
       path: "/offline_mode",
-      pageBuilder: (context,state) => const MaterialPage(
-        child: OfflinePage()
-      ),
+      pageBuilder: (context, state) => const MaterialPage(child: OfflinePage()),
     ),
   ],
 );

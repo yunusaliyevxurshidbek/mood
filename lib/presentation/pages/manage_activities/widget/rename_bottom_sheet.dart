@@ -34,7 +34,6 @@ class RenameBottomSheet extends StatelessWidget {
             thickness: 1,
             color: context.colors.dividerLight,
           ),
-
           Column(
             spacing: 8,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,7 +47,9 @@ class RenameBottomSheet extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 20,),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 20,
+                ),
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: context.colors.onSecondary,
@@ -62,7 +63,6 @@ class RenameBottomSheet extends StatelessWidget {
               ),
             ],
           ),
-
           Divider(
             thickness: 1,
             color: context.colors.dividerLight,

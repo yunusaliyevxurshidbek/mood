@@ -5,7 +5,7 @@ class AddMoodDialogShape extends CustomClipper<Path> {
   Path getClip(Size size) {
     var path = Path();
     path.moveTo(0, size.height - 30);
-    path.quadraticBezierTo(0.0, size.height-10, 30.0, size.height-10);
+    path.quadraticBezierTo(0.0, size.height - 10, 30.0, size.height - 10);
     path.lineTo(size.width - 15, size.height - 10);
     path.quadraticBezierTo(
         size.width - 15, size.height - 10, size.width, size.height);

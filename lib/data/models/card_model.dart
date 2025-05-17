@@ -3,10 +3,9 @@ class CardInfo {
   final String imageUrl;
   final String email;
 
-  CardInfo ({
+  CardInfo({
     required this.name,
     required this.imageUrl,
     required this.email,
-
   });
 }

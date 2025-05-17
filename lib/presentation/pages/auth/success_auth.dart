@@ -7,7 +7,6 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/constants/light_mode.dart';
 import '../../widgets/custom_button.dart';
 
-
 class SuccessAuth extends StatelessWidget {
   const SuccessAuth({super.key});
 
@@ -57,8 +56,8 @@ class SuccessAuth extends StatelessWidget {
                               borderRadius: BorderRadius.circular(27)),
                           child: SvgPicture.asset(
                             "assets/icons/user_active.svg",
-                            colorFilter:
-                                const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                            colorFilter: const ColorFilter.mode(
+                                Colors.white, BlendMode.srcIn),
                           ),
                         ),
                       ))

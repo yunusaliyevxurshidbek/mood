@@ -54,7 +54,9 @@ class HearAbout extends StatelessWidget {
                         final isSelected = selectedId == social.id;
                         return GestureDetector(
                           onTap: () {
-                            context.read<SetupBloc>().add(UpdateSocialId(social.id));
+                            context
+                                .read<SetupBloc>()
+                                .add(UpdateSocialId(social.id));
                           },
                           child: Container(
                             width: 1.sw - 48,
@@ -82,7 +84,8 @@ class HearAbout extends StatelessWidget {
                                       width: 60,
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 20),
                                       child: Text(
                                         social.name,
                                         textAlign: TextAlign.center,

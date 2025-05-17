@@ -20,11 +20,14 @@ class UpgradeText extends StatelessWidget {
               height: 12,
               width: 12,
             ),
-            Text("Ad-free experience.",style: GoogleFonts.urbanist(
-              fontWeight: FontWeight.w500,
-              fontSize: 15.sp,
-              color: Color(0xFF212121),
-            ),)
+            Text(
+              "Ad-free experience.",
+              style: GoogleFonts.urbanist(
+                fontWeight: FontWeight.w500,
+                fontSize: 15.sp,
+                color: Color(0xFF212121),
+              ),
+            )
           ],
         ),
 
@@ -52,7 +55,6 @@ class UpgradeText extends StatelessWidget {
           ],
         ),
 
-
         //3:
         Row(
           spacing: 10,
@@ -62,11 +64,14 @@ class UpgradeText extends StatelessWidget {
               height: 12,
               width: 12,
             ),
-            Text("Advanced insights and mood chart.",style: GoogleFonts.urbanist(
-              fontWeight: FontWeight.w500,
-              fontSize: 15.sp,
-              color: Color(0xFF212121),
-            ),)
+            Text(
+              "Advanced insights and mood chart.",
+              style: GoogleFonts.urbanist(
+                fontWeight: FontWeight.w500,
+                fontSize: 15.sp,
+                color: Color(0xFF212121),
+              ),
+            )
           ],
         ),
 
@@ -79,11 +84,14 @@ class UpgradeText extends StatelessWidget {
               height: 12,
               width: 12,
             ),
-            Text("Sync data across multiple devices.",style: GoogleFonts.urbanist(
-              fontWeight: FontWeight.w500,
-              fontSize: 15.sp,
-              color: Color(0xFF212121),
-            ),)
+            Text(
+              "Sync data across multiple devices.",
+              style: GoogleFonts.urbanist(
+                fontWeight: FontWeight.w500,
+                fontSize: 15.sp,
+                color: Color(0xFF212121),
+              ),
+            )
           ],
         ),
 
@@ -97,14 +105,16 @@ class UpgradeText extends StatelessWidget {
               width: 12,
             ),
             Expanded(
-              child: Text("Early access to new features and beta tests.",
+              child: Text(
+                "Early access to new features and beta tests.",
                 softWrap: true,
                 overflow: TextOverflow.visible,
                 style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w500,
-                fontSize: 15.sp,
-                color: Color(0xFF212121),
-              ),),
+                  fontWeight: FontWeight.w500,
+                  fontSize: 15.sp,
+                  color: Color(0xFF212121),
+                ),
+              ),
             )
           ],
         ),
@@ -118,11 +128,14 @@ class UpgradeText extends StatelessWidget {
               height: 12,
               width: 12,
             ),
-            Text("Priority customer support.",style: GoogleFonts.urbanist(
-              fontWeight: FontWeight.w500,
-              fontSize: 15.sp,
-              color: Color(0xFF212121),
-            ),)
+            Text(
+              "Priority customer support.",
+              style: GoogleFonts.urbanist(
+                fontWeight: FontWeight.w500,
+                fontSize: 15.sp,
+                color: Color(0xFF212121),
+              ),
+            )
           ],
         ),
       ],

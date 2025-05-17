@@ -42,7 +42,8 @@ class _PhoneNumberPickerState extends State<PhoneNumberPicker> {
         return ListView(
           children: countries.map((country) {
             return ListTile(
-              leading: Text(country['flag']!, style: const TextStyle(fontSize: 24)),
+              leading:
+                  Text(country['flag']!, style: const TextStyle(fontSize: 24)),
               title: Text(country['code']!),
               onTap: () {
                 setState(() {
@@ -66,12 +67,14 @@ class _PhoneNumberPickerState extends State<PhoneNumberPicker> {
         children: [
           Text(selectedFlag, style: const TextStyle(fontSize: 20)),
           const SizedBox(width: 8),
-           const Icon(Icons.arrow_drop_down),
-          Text(selectedCode,style: GoogleFonts.urbanist(
-            fontWeight: FontWeight.w600,
-            color: const Color(0xFF212121),
-            fontSize: 18.sp,
-          ),
+          const Icon(Icons.arrow_drop_down),
+          Text(
+            selectedCode,
+            style: GoogleFonts.urbanist(
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF212121),
+              fontSize: 18.sp,
+            ),
           ),
         ],
       ),

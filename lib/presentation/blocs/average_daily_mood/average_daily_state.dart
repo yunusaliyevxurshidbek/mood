@@ -7,6 +7,7 @@ abstract class AverageDailyState extends Equatable {
   @override
   List<Object?> get props => [];
 }
+
 class AverageDailyInitial extends AverageDailyState {}
 
 class AverageDailyLoading extends AverageDailyState {}
@@ -28,4 +29,3 @@ class AverageDailyError extends AverageDailyState {
   @override
   List<Object?> get props => [message];
 }
-

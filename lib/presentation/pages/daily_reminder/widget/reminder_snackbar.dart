@@ -35,7 +35,8 @@ void showCustomSnackBar(BuildContext context, DateTime scheduledDateTime) {
                   ),
                 ),
                 Text(
-                  DateFormat('MMMM d, yyyy - hh:mm a').format(scheduledDateTime),
+                  DateFormat('MMMM d, yyyy - hh:mm a')
+                      .format(scheduledDateTime),
                   style: GoogleFonts.urbanist(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,

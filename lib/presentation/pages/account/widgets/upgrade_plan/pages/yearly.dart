@@ -12,8 +12,6 @@ class Yearly extends StatefulWidget {
 }
 
 class _YearlyState extends State<Yearly> {
-
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -40,7 +38,7 @@ class _YearlyState extends State<Yearly> {
                           style: GoogleFonts.urbanist(
                             fontWeight: FontWeight.w700,
                             fontSize: 18.sp,
-                            color:  Color(0xFF212121),
+                            color: Color(0xFF212121),
                           ),
                         ),
                         SizedBox(
@@ -52,18 +50,16 @@ class _YearlyState extends State<Yearly> {
                               Text(
                                 r"$49.99",
                                 style: GoogleFonts.urbanist(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 30.sp,
-                                  color:  Color(0xFF212121)
-                                ),
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 30.sp,
+                                    color: Color(0xFF212121)),
                               ),
                               Text(
                                 " / year",
                                 style: GoogleFonts.urbanist(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 15.sp,
-                                  color:  Color(0xFF212121)
-                                ),
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 15.sp,
+                                    color: Color(0xFF212121)),
                               ),
                             ],
                           ),
@@ -71,10 +67,7 @@ class _YearlyState extends State<Yearly> {
                         const SizedBox(
                           height: 10,
                         ),
-                        Divider(
-                          thickness: 1,
-                          color: Color(0xFFEEEEEE)
-                        ),
+                        Divider(thickness: 1, color: Color(0xFFEEEEEE)),
                         const UpgradeText(),
                       ],
                     ),
@@ -89,7 +82,7 @@ class _YearlyState extends State<Yearly> {
                   height: 25,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color:  Color(0xFF81B44F),
+                    color: Color(0xFF81B44F),
                     borderRadius: const BorderRadius.only(
                       topRight: Radius.circular(12),
                       bottomLeft: Radius.circular(10),
@@ -100,7 +93,7 @@ class _YearlyState extends State<Yearly> {
                     style: GoogleFonts.urbanist(
                       fontWeight: FontWeight.w500,
                       fontSize: 12.sp,
-                      color:Color(0xFFFFFFFF),
+                      color: Color(0xFFFFFFFF),
                     ),
                   ),
                 ),
@@ -123,7 +116,8 @@ class _YearlyState extends State<Yearly> {
                     );
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 15, horizontal: 30),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(1000),

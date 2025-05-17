@@ -14,75 +14,84 @@ class SuccessPage extends StatefulWidget {
 }
 
 class _SuccessPageState extends State<SuccessPage> {
-
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(left: 24,right: 24,top: 60,bottom: 10),
-      color:  Color(0xFFFFFFFF),
+      padding: const EdgeInsets.only(left: 24, right: 24, top: 60, bottom: 10),
+      color: Color(0xFFFFFFFF),
       child: Stack(
-        children:[
+        children: [
           SingleChildScrollView(
-          child: Column(
-            spacing: 10,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(18),
-                width: 70,
-                height: 70,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Color(0xFFFF981F),     // exception:
-                ),
-                child: ClipOval(
-                  child: SvgPicture.asset(
-                    'assets/icons/crown.svg',
+            child: Column(
+              spacing: 10,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(18),
+                  width: 70,
+                  height: 70,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Color(0xFFFF981F), // exception:
+                  ),
+                  child: ClipOval(
+                    child: SvgPicture.asset(
+                      'assets/icons/crown.svg',
+                    ),
                   ),
                 ),
-              ),
-              Text("Congratulations!",style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF212121),
-                fontSize: 25.sp,
-              ),),
-              Text("You've Unlocked One Year Pro Subscriptions",style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w400,
-                fontSize: 15.sp,
-                color:Color(0xFF424242)
-              ),),
-
-              const SizedBox(height: 15,),
-              Text("Benefits Unlocked:",style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF212121),
-                fontSize: 18.sp,
-              ),),
-              const Padding(
-                padding: EdgeInsets.only(bottom: 8.0),
-                child: UpgradeText(),
-              ),
-
-              Divider(
-                thickness: 1,
-                color: Color(0xFFEEEEEE),
-              ),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text("Your subscription will automatically renew \n "
+                Text(
+                  "Congratulations!",
+                  style: GoogleFonts.urbanist(
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF212121),
+                    fontSize: 25.sp,
+                  ),
+                ),
+                Text(
+                  "You've Unlocked One Year Pro Subscriptions",
+                  style: GoogleFonts.urbanist(
+                      fontWeight: FontWeight.w400,
+                      fontSize: 15.sp,
+                      color: Color(0xFF424242)),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Text(
+                  "Benefits Unlocked:",
+                  style: GoogleFonts.urbanist(
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF212121),
+                    fontSize: 18.sp,
+                  ),
+                ),
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 8.0),
+                  child: UpgradeText(),
+                ),
+                Divider(
+                  thickness: 1,
+                  color: Color(0xFFEEEEEE),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Your subscription will automatically renew \n "
                       "annually unless canceled. Manage your \n subscription "
-                      "in your account settings.",style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xFF424242),
-                    fontSize: 15.sp,
-                    height: 1.5,
-                  ),),
-                ],
-              ),
-            ],
+                      "in your account settings.",
+                      style: GoogleFonts.urbanist(
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF424242),
+                        fontSize: 15.sp,
+                        height: 1.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
           Positioned(
             left: 0,
             right: 0,
@@ -96,10 +105,10 @@ class _SuccessPageState extends State<SuccessPage> {
                     context,
                     MaterialPageRoute(builder: (context) => Account()),
                   );
-
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),
@@ -117,9 +126,7 @@ class _SuccessPageState extends State<SuccessPage> {
               ),
             ),
           ),
-
           const ConfettiWidgetCustom(),
-
         ],
       ),
     );

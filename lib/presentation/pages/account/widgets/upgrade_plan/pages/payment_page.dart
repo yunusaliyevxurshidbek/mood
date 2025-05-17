@@ -16,7 +16,6 @@ class PaymentPage extends StatefulWidget {
 }
 
 class _PaymentPageState extends State<PaymentPage> {
-
   CardInfo? selectedCard;
 
   callSubscriptionPages() {
@@ -24,21 +23,23 @@ class _PaymentPageState extends State<PaymentPage> {
   }
 
   callSummaryPage() {
-    if ( selectedCard == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          backgroundColor: Color(0xFFFFDAD6),
-          content: Text("Select a payment method!",style: GoogleFonts.urbanist(
-            color:Color(0xFFBA1A1A),
+    if (selectedCard == null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        backgroundColor: Color(0xFFFFDAD6),
+        content: Text(
+          "Select a payment method!",
+          style: GoogleFonts.urbanist(
+            color: Color(0xFFBA1A1A),
             fontSize: 18.sp,
             fontWeight: FontWeight.w500,
-          ),),
-        )
-      );
+          ),
+        ),
+      ));
     } else {
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => SummaryPage(selectedCard: selectedCard!)),
+        MaterialPageRoute(
+            builder: (context) => SummaryPage(selectedCard: selectedCard!)),
       );
     }
   }
@@ -48,7 +49,7 @@ class _PaymentPageState extends State<PaymentPage> {
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
       appBar: AppBar(
-        surfaceTintColor:const Color(0xffF5F5F5) ,
+        surfaceTintColor: const Color(0xffF5F5F5),
         backgroundColor: const Color(0xffF5F5F5),
         leading: Padding(
           padding: const EdgeInsets.only(left: 24, top: 15, bottom: 15),
@@ -81,11 +82,11 @@ class _PaymentPageState extends State<PaymentPage> {
           )
         ],
       ),
-
       body: Stack(
         children: [
           ListView.builder(
-            padding: const EdgeInsets.only(left:24,top:24, right:24,bottom:80),
+            padding:
+                const EdgeInsets.only(left: 24, top: 24, right: 24, bottom: 80),
             itemCount: CardData.cards.length,
             itemBuilder: (context, index) {
               final card = CardData.cards[index];
@@ -101,11 +102,9 @@ class _PaymentPageState extends State<PaymentPage> {
                       card: card,
                       isSelected: selectedCard == card,
                     ),
-                  )
-              );
+                  ));
             },
           ),
-
           Positioned(
             left: 0,
             right: 0,
@@ -118,11 +117,12 @@ class _PaymentPageState extends State<PaymentPage> {
                   callSummaryPage();
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),
-                    color:Color(0xFF81B44F),
+                    color: Color(0xFF81B44F),
                   ),
                   child: Text(
                     "Continue",

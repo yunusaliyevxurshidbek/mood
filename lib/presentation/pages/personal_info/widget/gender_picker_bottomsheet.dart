@@ -6,18 +6,18 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import '../../../blocs/personal_info/personal_info_cubit.dart';
 
-
 class GenderPickerBottomsheet extends StatefulWidget {
   const GenderPickerBottomsheet({super.key});
 
   @override
-  State<GenderPickerBottomsheet> createState() => _GenderPickerBottomsheetState();
+  State<GenderPickerBottomsheet> createState() =>
+      _GenderPickerBottomsheetState();
 }
 
 class _GenderPickerBottomsheetState extends State<GenderPickerBottomsheet> {
   void _onGenderSelected(String gender) {
     context.read<PersonalInfoCubit>().updateGender(gender);
-    Navigator.pop(context,gender);
+    Navigator.pop(context, gender);
   }
 
   @override
@@ -39,11 +39,14 @@ class _GenderPickerBottomsheetState extends State<GenderPickerBottomsheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("Select gender:",style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w700,
-                color: context.colors.scrim,
-                fontSize: 20.sp,
-              ),),
+              Text(
+                "Select gender:",
+                style: GoogleFonts.urbanist(
+                  fontWeight: FontWeight.w700,
+                  color: context.colors.scrim,
+                  fontSize: 20.sp,
+                ),
+              ),
             ],
           ),
           SizedBox(height: 16.h),
@@ -81,16 +84,13 @@ class _GenderOption extends StatelessWidget {
       borderRadius: BorderRadius.circular(8.r),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 8.w),
-        child: Text(
-          title,
-          style: GoogleFonts.urbanist(
-            fontWeight: FontWeight.w600,
-            fontSize: 18.sp,
-            color: context.colors.greyScale,
-          )
-        ),
+        child: Text(title,
+            style: GoogleFonts.urbanist(
+              fontWeight: FontWeight.w600,
+              fontSize: 18.sp,
+              color: context.colors.greyScale,
+            )),
       ),
     );
   }
 }
-

@@ -68,9 +68,8 @@ class _ChangeEmojiState extends State<ChangeEmoji> {
             .orderBy('position')
             .get();
 
-        final pack = querySnapshot.docs
-            .map((doc) => doc['svg'] as String)
-            .toList();
+        final pack =
+            querySnapshot.docs.map((doc) => doc['svg'] as String).toList();
 
         if (pack.isNotEmpty) {
           packs.add(pack);
@@ -145,7 +144,8 @@ class _ChangeEmojiState extends State<ChangeEmoji> {
                   Navigator.pop(context);
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),

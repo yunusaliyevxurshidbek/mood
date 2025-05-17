@@ -4,7 +4,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/presentation/pages/home/components/activity_item.dart';
 
-
 class MoodListItem extends StatelessWidget {
   const MoodListItem({super.key});
 

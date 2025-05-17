@@ -12,27 +12,26 @@ void saveToFirebase(BuildContext context) async {
   final userId = FirebaseAuth.instance.currentUser?.uid;
 
   if (userId == null) {
-    ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("User not logged in!"))
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text("User not logged in!")));
     return;
   }
 
-  await FirebaseFirestore.instance.collection('users').doc(userId).update({
-    'name': state.name,
-    "gender":state.gender,
-    'age': state.age,
-    'emojiThemeId': state.emojiThemeId,
-    'colorPaletteId': state.colorPaletteId,
-    'recordTypeId': state.recordTypeIds,
-    'reminderHour': state.reminderHour,
-    'reminderMinute': state.reminderMinute,
-    'socialId': state.socialId,
-    'personalizing': null,
-
-  },);
-
-  ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text("Data saved!"))
+  await FirebaseFirestore.instance.collection('users').doc(userId).update(
+    {
+      'name': state.name,
+      "gender": state.gender,
+      'age': state.age,
+      'emojiThemeId': state.emojiThemeId,
+      'colorPaletteId': state.colorPaletteId,
+      'recordTypeId': state.recordTypeIds,
+      'reminderHour': state.reminderHour,
+      'reminderMinute': state.reminderMinute,
+      'socialId': state.socialId,
+      'personalizing': null,
+    },
   );
+
+  ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text("Data saved!")));
 }

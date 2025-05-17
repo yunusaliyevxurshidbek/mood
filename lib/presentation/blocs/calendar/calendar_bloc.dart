@@ -13,33 +13,29 @@ class CalendarBloc extends Bloc<MoodDataEvent, MoodDataState> {
   }
 
   Future<void> _onLoadCurrentMonthMoodData(
-      LoadCurrentMonthMoodData event,
-      Emitter<MoodDataState> emit,
-      ) async {
+    LoadCurrentMonthMoodData event,
+    Emitter<MoodDataState> emit,
+  ) async {
     await _processMoodData(
       emit,
       isYearly: false,
       fromDate: DateTime(event.date.year, event.date.month, 1),
-      toDate:   DateTime(event.date.year, event.date.month + 1, 0),
+      toDate: DateTime(event.date.year, event.date.month + 1, 0),
     );
   }
 
   Future<void> _onLoadCurrentYearMoodData(
-      LoadCurrentYearMoodData event,
-      Emitter<MoodDataState> emit,
-      ) async {
+    LoadCurrentYearMoodData event,
+    Emitter<MoodDataState> emit,
+  ) async {
     await _processMoodData(emit, isYearly: true, year: event.year);
   }
 
-  Future<void> _processMoodData(
-      Emitter<MoodDataState> emit,
-      {
-        required bool isYearly,
-        DateTime? fromDate,
-        DateTime? toDate,
-        int? year
-      }
-      ) async {
+  Future<void> _processMoodData(Emitter<MoodDataState> emit,
+      {required bool isYearly,
+      DateTime? fromDate,
+      DateTime? toDate,
+      int? year}) async {
     emit(MoodDataLoading());
 
     try {
@@ -63,7 +59,6 @@ class CalendarBloc extends Bloc<MoodDataEvent, MoodDataState> {
       final startKey = dateFormat.format(startDate);
       final endKey = dateFormat.format(endDate);
 
-
       final snapshot = await FirebaseFirestore.instance
           .collection('users')
           .doc(user.uid)
@@ -72,13 +67,12 @@ class CalendarBloc extends Bloc<MoodDataEvent, MoodDataState> {
           .where(FieldPath.documentId, isLessThanOrEqualTo: endKey)
           .get();
 
-
       final moods = snapshot.docs
           .where((doc) => doc.data().containsKey('mood'))
           .map((doc) => AverageDailyMoodModel(
-        date: doc.id,
-        mood: doc.data()['mood'] ?? 'None',
-      ))
+                date: doc.id,
+                mood: doc.data()['mood'] ?? 'None',
+              ))
           .toList();
 
       final allDays = _generateDays(startDate, endDate);
@@ -86,7 +80,8 @@ class CalendarBloc extends Bloc<MoodDataEvent, MoodDataState> {
 
       final result = allDays.map((day) {
         final dateKey = dateFormat.format(day);
-        return moodMap[dateKey] ?? AverageDailyMoodModel(date: dateKey, mood: "None");
+        return moodMap[dateKey] ??
+            AverageDailyMoodModel(date: dateKey, mood: "None");
       }).toList();
 
       result.forEach((mood) => print('${mood.date}: ${mood.mood}'));
@@ -107,4 +102,3 @@ class CalendarBloc extends Bloc<MoodDataEvent, MoodDataState> {
     return days;
   }
 }
-

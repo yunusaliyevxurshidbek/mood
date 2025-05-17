@@ -74,27 +74,31 @@ class _ColorPaletteState extends State<ColorPalette> {
                       ),
                     ),
                   ),
-
                   if (snapshot.hasData)
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: snapshot.data!
                           .map((svg) => Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: SvgPicture.string(
-                          svg,
-                          width: 0.12.sw,
-                          height: 0.12.sw,
-                        ),
-                      ))
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 4),
+                                child: SvgPicture.string(
+                                  svg,
+                                  width: 0.12.sw,
+                                  height: 0.12.sw,
+                                ),
+                              ))
                           .toList(),
                     ),
-                  const SizedBox(height: 5,),
-                  Divider(thickness: 1,color: context.colors.dividerLight,),
-
-
-                  const SizedBox(height: 10,),
-
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Divider(
+                    thickness: 1,
+                    color: context.colors.dividerLight,
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
                   if (isLoading)
                     shimmerLoading()
                   else
@@ -117,14 +121,17 @@ class _ColorPaletteState extends State<ColorPalette> {
                               selectedPaletteId = palette.id;
                             });
 
-                            context.read<SetupBloc>().add(UpdateColorPalette(palette.id ?? ""));
+                            context
+                                .read<SetupBloc>()
+                                .add(UpdateColorPalette(palette.id ?? ""));
                           },
                           child: Stack(
                             clipBehavior: Clip.none,
                             children: [
                               Container(
                                 margin: const EdgeInsets.only(bottom: 10),
-                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 20),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(8.r),
@@ -136,7 +143,8 @@ class _ColorPaletteState extends State<ColorPalette> {
                                   ),
                                 ),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
                                   children: palette.colors.map((color) {
                                     return Container(
                                       width: 40,
@@ -171,8 +179,4 @@ class _ColorPaletteState extends State<ColorPalette> {
       },
     );
   }
-
 }
-
-
-

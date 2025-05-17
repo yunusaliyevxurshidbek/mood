@@ -10,7 +10,6 @@ import 'components/add_mood_btn.dart';
 import 'components/mood_list_item.dart';
 import 'components/mood_widget.dart';
 
-
 class Home extends StatefulWidget {
   const Home({super.key});
 
@@ -57,7 +56,7 @@ class _HomeState extends State<Home> {
           itemCount: 1,
           padding: const EdgeInsets.only(left: 24, right: 24, top: 10),
           itemBuilder: (content, index) {
-            return  Column(
+            return Column(
               children: <Widget>[
                 SubscriptionBanner(),
                 Padding(
@@ -65,12 +64,10 @@ class _HomeState extends State<Home> {
                   child: MoodWidget(),
                 ),
                 MoodListItem(),
-
               ],
             );
           }),
-          floatingActionButton: const AddMoodButton(),
-          
+      floatingActionButton: const AddMoodButton(),
     );
   }
 }

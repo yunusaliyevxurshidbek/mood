@@ -61,8 +61,10 @@ class LineChartSample extends StatelessWidget {
                         interval: (monthly.length / 6).floorToDouble(),
                       ),
                     ),
-                    rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                    topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                    rightTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false)),
+                    topTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false)),
                   ),
                   borderData: FlBorderData(show: false),
                   lineBarsData: [
@@ -79,7 +81,6 @@ class LineChartSample extends StatelessWidget {
                       ),
                       color: context.colors.primary,
                     ),
-
                   ],
                 ),
               ),

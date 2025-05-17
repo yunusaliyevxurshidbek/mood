@@ -6,7 +6,6 @@ import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/data/models/insight_models/mood_count_data_model.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
-
 class CircularChartData {
   CircularChartData(this.mood, this.value, this.svgPath, this.color);
 
@@ -18,7 +17,10 @@ class CircularChartData {
 
 class CircularBarChart extends StatefulWidget {
   final List<MoodCountData> moodData;
-  const CircularBarChart({Key? key, required this.moodData, }) : super(key: key);
+  const CircularBarChart({
+    Key? key,
+    required this.moodData,
+  }) : super(key: key);
 
   @override
   State<CircularBarChart> createState() => _CircularBarChartState();
@@ -103,13 +105,13 @@ class _CircularBarChartState extends State<CircularBarChart> {
                       pointColorMapper: (data, _) => data.color,
                       innerRadius: '30%',
                       dataLabelSettings:
-                      const DataLabelSettings(isVisible: false),
+                          const DataLabelSettings(isVisible: false),
                     ),
                   ],
                 ),
                 Text(
                   '$total',
-                  style:  GoogleFonts.urbanist(
+                  style: GoogleFonts.urbanist(
                     fontSize: 35.sp,
                     fontWeight: FontWeight.w700,
                   ),
@@ -146,8 +148,8 @@ class _CircularBarChartState extends State<CircularBarChart> {
                                 ],
                               ),
                             ),
-
-                            SvgPicture.asset(data.svgPath, width: 20, height: 20),
+                            SvgPicture.asset(data.svgPath,
+                                width: 20, height: 20),
                           ],
                         ),
                       );

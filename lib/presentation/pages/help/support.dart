@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/pages/help/widget/support_widget.dart';
 
-
 class Support extends StatefulWidget {
   const Support({super.key});
 
@@ -14,7 +13,6 @@ class Support extends StatefulWidget {
 }
 
 class _SupportState extends State<Support> {
-
   callAccountPage() {
     Navigator.pop(context);
   }
@@ -51,7 +49,7 @@ class _SupportState extends State<Support> {
       ),
       body: const SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24,vertical: 8),
+          padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
           child: SupportWidget(),
         ),
       ),

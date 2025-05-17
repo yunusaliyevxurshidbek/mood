@@ -7,7 +7,6 @@ import 'package:mood_tracker/presentation/pages/payment_methods/widget/adding_ca
 import '../../../../data/datasources/fake/card_data.dart';
 import '../account/widgets/upgrade_plan/widgets/card_widget.dart';
 
-
 class PaymentMethods extends StatefulWidget {
   const PaymentMethods({super.key});
 
@@ -16,8 +15,6 @@ class PaymentMethods extends StatefulWidget {
 }
 
 class _PaymentMethodsState extends State<PaymentMethods> {
-
-
   callBack() {
     Navigator.pop(context);
   }
@@ -57,18 +54,18 @@ class _PaymentMethodsState extends State<PaymentMethods> {
           Padding(
             padding: const EdgeInsets.only(bottom: 80),
             child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 24,vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
               itemCount: CardData.cards.length,
-              itemBuilder: (context,index){
+              itemBuilder: (context, index) {
                 final card = CardData.cards[index];
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: CardWidget(
-                    card: card, isSelected: false,
+                    card: card,
+                    isSelected: false,
                   ),
                 );
               },
-
             ),
           ),
           Positioned(
@@ -80,10 +77,12 @@ class _PaymentMethodsState extends State<PaymentMethods> {
               color: context.colors.onPrimary,
               child: GestureDetector(
                 onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => AddingCard()));
+                  Navigator.push(context,
+                      MaterialPageRoute(builder: (context) => AddingCard()));
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),
@@ -115,7 +114,6 @@ class _PaymentMethodsState extends State<PaymentMethods> {
           ),
         ],
       ),
-
     );
   }
 }

@@ -6,7 +6,6 @@ import 'package:mood_tracker/core/constants/app_colors.dart';
 
 import 'adding_card_widget.dart';
 
-
 class AddingCard extends StatefulWidget {
   const AddingCard({super.key});
 
@@ -15,10 +14,8 @@ class AddingCard extends StatefulWidget {
 }
 
 class _AddingCardState extends State<AddingCard> {
-
   callPaymentMethod() {
     Navigator.pop(context);
-
   }
 
   @override
@@ -27,10 +24,10 @@ class _AddingCardState extends State<AddingCard> {
       backgroundColor: context.colors.onPrimary,
       appBar: AppBar(
         backgroundColor: context.colors.onPrimary,
-        leading:Padding(
+        leading: Padding(
           padding: const EdgeInsets.only(left: 24, top: 15, bottom: 15),
           child: InkWell(
-            onTap: (){
+            onTap: () {
               Navigator.pop(context);
             },
             child: Container(
@@ -41,7 +38,6 @@ class _AddingCardState extends State<AddingCard> {
             ),
           ),
         ),
-
         centerTitle: true,
         title: Text(
           "Add New Payment",
@@ -61,7 +57,7 @@ class _AddingCardState extends State<AddingCard> {
         ],
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8,horizontal: 24),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
         child: Stack(
           children: [
             const AddingCardWidget(),
@@ -77,7 +73,8 @@ class _AddingCardState extends State<AddingCard> {
                     callPaymentMethod();
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 15, horizontal: 30),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(1000),
@@ -95,11 +92,9 @@ class _AddingCardState extends State<AddingCard> {
                 ),
               ),
             ),
-
           ],
         ),
       ),
-
     );
   }
 }

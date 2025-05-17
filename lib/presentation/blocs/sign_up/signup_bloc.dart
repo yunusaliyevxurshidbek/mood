@@ -3,7 +3,7 @@ import 'package:mood_tracker/presentation/blocs/sign_up/signup_event.dart';
 import 'package:mood_tracker/presentation/blocs/sign_up/signup_state.dart';
 import '../../../domain/repositories/auth_repository.dart';
 
-class SignUpBloc extends Bloc<SignUpEvent,SignUpState> {
+class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
   final AuthRepository authRepository;
 
   SignUpBloc({required this.authRepository}) : super(SignUpState()) {
@@ -15,7 +15,7 @@ class SignUpBloc extends Bloc<SignUpEvent,SignUpState> {
     on<FacebookSignUpRequested>(_onFacebookSignUp);
   }
 
-  void _onEmailChanged(EmailChanged event,Emitter<SignUpState> emit) {
+  void _onEmailChanged(EmailChanged event, Emitter<SignUpState> emit) {
     emit(state.copyWith(email: event.email));
   }
 
@@ -27,11 +27,10 @@ class SignUpBloc extends Bloc<SignUpEvent,SignUpState> {
     emit(state.copyWith(termsAccepted: event.accepted));
   }
 
-
   Future<void> _onSignUpSubmitted(
-      SignUpSubmitted event,
-      Emitter<SignUpState> emit,
-      ) async {
+    SignUpSubmitted event,
+    Emitter<SignUpState> emit,
+  ) async {
     if (state.email.isEmpty || state.password.isEmpty) {
       emit(state.copyWith(errorMessage: 'Please, fill all fields!'));
       return;
@@ -62,9 +61,9 @@ class SignUpBloc extends Bloc<SignUpEvent,SignUpState> {
   }
 
   Future<void> _onGoogleSignUp(
-      GoogleSignUpRequested event,
-      Emitter<SignUpState> emit,
-      ) async {
+    GoogleSignUpRequested event,
+    Emitter<SignUpState> emit,
+  ) async {
     if (!state.termsAccepted) {
       emit(state.copyWith(errorMessage: 'Please accept terms and conditions!'));
       return;
@@ -89,9 +88,7 @@ class SignUpBloc extends Bloc<SignUpEvent,SignUpState> {
   }
 
   Future<void> _onFacebookSignUp(
-      FacebookSignUpRequested event,
-      Emitter<SignUpState> emit
-      ) async {
+      FacebookSignUpRequested event, Emitter<SignUpState> emit) async {
     if (!state.termsAccepted) {
       emit(state.copyWith(errorMessage: 'Please accept terms and conditions!'));
       return;
@@ -104,7 +101,8 @@ class SignUpBloc extends Bloc<SignUpEvent,SignUpState> {
     ));
 
     try {
-      await authRepository.signInWithFacebook(); // Make sure this exists in your repository
+      await authRepository
+          .signInWithFacebook(); // Make sure this exists in your repository
       emit(state.copyWith(isLoading: false, isSuccess: true));
     } catch (error) {
       emit(state.copyWith(

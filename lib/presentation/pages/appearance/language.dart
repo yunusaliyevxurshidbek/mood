@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/pages/appearance/widget/language_widget.dart';
 
-
 class Language extends StatefulWidget {
   const Language({super.key});
 
@@ -14,7 +13,6 @@ class Language extends StatefulWidget {
 }
 
 class _LanguageState extends State<Language> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,10 +44,9 @@ class _LanguageState extends State<Language> {
         surfaceTintColor: context.colors.onSecondary,
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24.w,vertical: 8.h),
+        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
         child: const LanguageWidget(),
       ),
-
     );
   }
 }

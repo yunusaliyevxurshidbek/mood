@@ -13,8 +13,6 @@ class DailyReminder extends StatefulWidget {
 }
 
 class _DailyReminderState extends State<DailyReminder> {
-
-
   callAccountPage() {
     Navigator.pop(context);
   }
@@ -31,8 +29,7 @@ class _DailyReminderState extends State<DailyReminder> {
               fontSize: 24.sp,
               color: const Color(0xff212121),
               height: 1.4,
-              fontWeight: FontWeight.bold
-          ),
+              fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         leading: Padding(
@@ -50,7 +47,7 @@ class _DailyReminderState extends State<DailyReminder> {
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 24),
+        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 24),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -60,8 +57,6 @@ class _DailyReminderState extends State<DailyReminder> {
           child: const ReminderWidget(),
         ),
       ),
-
     );
   }
 }
-

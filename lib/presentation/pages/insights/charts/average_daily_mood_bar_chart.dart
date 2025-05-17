@@ -8,7 +8,7 @@ import '../../../../data/models/insight_models/average_daily_mood_model.dart';
 class AverageMoodChart extends StatelessWidget {
   final List<AverageDailyMoodModel> moods;
 
-   AverageMoodChart({super.key, required this.moods});
+  AverageMoodChart({super.key, required this.moods});
 
   static const Map<int, Color> moodColors = {
     5: Color(0xFF4CAF50),
@@ -48,14 +48,15 @@ class AverageMoodChart extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   ...moodEmojis.map((emoji) => SvgPicture.asset(
-                    emoji["asset"],
-                    height: 30,
-                    width: 30,
-                  )),
-                  const SizedBox(height: 20,)
+                        emoji["asset"],
+                        height: 30,
+                        width: 30,
+                      )),
+                  const SizedBox(
+                    height: 20,
+                  )
                 ],
               ),
-
               Expanded(
                 child: BarChart(
                   BarChartData(

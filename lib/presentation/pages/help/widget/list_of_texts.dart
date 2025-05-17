@@ -4,7 +4,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 
-
 class ListOfTexts extends StatefulWidget {
   final String name;
   final Widget Function() page;
@@ -15,30 +14,31 @@ class ListOfTexts extends StatefulWidget {
 }
 
 class _ListOfTextsState extends State<ListOfTexts> {
-
   callDirectedPage() {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => widget.page()),
     );
-
   }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: (){
+      onTap: () {
         callDirectedPage();
       },
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         spacing: 10,
         children: [
-          Text(widget.name,style: GoogleFonts.urbanist(
-            fontWeight: FontWeight.w600,
-            fontSize: 20.sp,
-            color: context.colors.scrim,
-          ),),
+          Text(
+            widget.name,
+            style: GoogleFonts.urbanist(
+              fontWeight: FontWeight.w600,
+              fontSize: 20.sp,
+              color: context.colors.scrim,
+            ),
+          ),
           SvgPicture.asset(
             "assets/icons/arrow_right.svg",
             height: 20,

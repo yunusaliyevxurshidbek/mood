@@ -6,7 +6,7 @@ class SignUpState {
   final String? errorMessage;
   final bool isSuccess;
 
-  SignUpState ({
+  SignUpState({
     this.email = "",
     this.password = "",
     this.termsAccepted = false,
@@ -15,7 +15,7 @@ class SignUpState {
     this.isSuccess = false,
   });
 
-  SignUpState copyWith ({
+  SignUpState copyWith({
     String? email,
     String? password,
     bool? termsAccepted,

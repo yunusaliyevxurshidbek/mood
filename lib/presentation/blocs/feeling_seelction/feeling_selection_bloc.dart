@@ -7,7 +7,8 @@ import '../../../data/repositories/date_repository.dart';
 import 'feeling_selection_event.dart';
 import 'feeling_selection_state.dart';
 
-class FeelingSelectionBloc extends Bloc<FeelingSelectionEvent, FeelingSelectionState> {
+class FeelingSelectionBloc
+    extends Bloc<FeelingSelectionEvent, FeelingSelectionState> {
   final DateRepository dateRepository;
 
   FeelingSelectionBloc({required this.dateRepository})
@@ -20,15 +21,15 @@ class FeelingSelectionBloc extends Bloc<FeelingSelectionEvent, FeelingSelectionS
   }
 
   Future<void> _onSaveMoodToFirestore(
-      SaveMoodToFirestore event,
-      Emitter<FeelingSelectionState> emit,
-      ) async {
+    SaveMoodToFirestore event,
+    Emitter<FeelingSelectionState> emit,
+  ) async {
     try {
       final user = FirebaseAuth.instance.currentUser;
       if (user == null) throw Exception("User not logged in!");
 
-      final dateString = DateFormat('yyyy-MM-dd')
-          .format(dateRepository.selectedDate);
+      final dateString =
+          DateFormat('yyyy-MM-dd').format(dateRepository.selectedDate);
 
       await FirebaseFirestore.instance
           .collection('users')

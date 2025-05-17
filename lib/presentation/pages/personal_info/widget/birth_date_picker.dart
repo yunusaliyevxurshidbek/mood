@@ -5,8 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 
-
-
 Future<String?> showBirthDatePicker(BuildContext context) {
   DateTime selectedDate = DateTime(2000, 1, 1);
 
@@ -48,7 +46,7 @@ Future<String?> showBirthDatePicker(BuildContext context) {
                   borderRadius: BorderRadius.circular(100),
                   onTap: () {
                     final formatted =
-                    DateFormat('MM-dd-yyyy').format(selectedDate);
+                        DateFormat('MM-dd-yyyy').format(selectedDate);
                     Navigator.pop(context, formatted);
                   },
                   child: Container(
@@ -77,5 +75,3 @@ Future<String?> showBirthDatePicker(BuildContext context) {
     },
   );
 }
-
-

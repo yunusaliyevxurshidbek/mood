@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../../data/models/card_model.dart';
 
-
 class CardWidget extends StatelessWidget {
   final CardInfo card;
   final bool isSelected;
@@ -20,9 +19,8 @@ class CardWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
             width: 1,
-            color:
-                isSelected ? Color(0xFF81B44F) : Color(0xFFFFFFFF)),
-                color: Color(0xFFFFFFFF),
+            color: isSelected ? Color(0xFF81B44F) : Color(0xFFFFFFFF)),
+        color: Color(0xFFFFFFFF),
       ),
       child: Row(
         spacing: 5,
@@ -41,7 +39,7 @@ class CardWidget extends StatelessWidget {
                 card.name,
                 style: GoogleFonts.urbanist(
                   fontWeight: FontWeight.w700,
-                  color:const Color(0xFF212121),
+                  color: const Color(0xFF212121),
                   fontSize: 18.sp,
                 ),
               ),
@@ -63,7 +61,7 @@ class CardWidget extends StatelessWidget {
                   "assets/icons/confirm.svg",
                   height: 12,
                   width: 12,
-                  color:Color(0xFF81B44F),
+                  color: Color(0xFF81B44F),
                 )
               : const SizedBox(
                   height: 1,

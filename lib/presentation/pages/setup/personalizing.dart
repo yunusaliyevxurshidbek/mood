@@ -12,7 +12,8 @@ class Personalizing extends StatefulWidget {
   State<Personalizing> createState() => _PersonalizingState();
 }
 
-class _PersonalizingState extends State<Personalizing> with SingleTickerProviderStateMixin {
+class _PersonalizingState extends State<Personalizing>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 

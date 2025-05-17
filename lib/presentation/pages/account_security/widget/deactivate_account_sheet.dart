@@ -10,27 +10,35 @@ void confirmDeactivation(BuildContext context) {
   showDialog(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: const Text("Are you sure?",),
+      title: const Text(
+        "Are you sure?",
+      ),
       content: const Text("Your account will be deactivated permanently."),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child:  Text("Cancel",style: GoogleFonts.urbanist(
-            fontWeight: FontWeight.w600,
-            fontSize: 20.sp,
-            color: context.colors.scrim,
-          ),),
+          child: Text(
+            "Cancel",
+            style: GoogleFonts.urbanist(
+              fontWeight: FontWeight.w600,
+              fontSize: 20.sp,
+              color: context.colors.scrim,
+            ),
+          ),
         ),
         TextButton(
           onPressed: () {
             Navigator.pop(ctx);
             context.read<AccountBloc>().add(DeactivateAccountRequested());
           },
-          child:  Text("Deactivate", style: GoogleFonts.urbanist(
-            fontWeight: FontWeight.w600,
-            fontSize: 20.sp,
-            color: context.colors.error,
-          ),),
+          child: Text(
+            "Deactivate",
+            style: GoogleFonts.urbanist(
+              fontWeight: FontWeight.w600,
+              fontSize: 20.sp,
+              color: context.colors.error,
+            ),
+          ),
         ),
       ],
     ),

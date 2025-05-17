@@ -62,7 +62,6 @@ class MainApp extends StatelessWidget {
 
     return RepositoryProvider(
       create: (context) => DateRepository(),
-
       child: MultiBlocProvider(
         providers: [
           BlocProvider(create: (context) => AuthBloc(authRepository)),
@@ -80,32 +79,32 @@ class MainApp extends StatelessWidget {
           BlocProvider(create: (_) => StreakCountBloc()),
           BlocProvider(create: (context) => ConnectivityCubit()),
           BlocProvider(create: (context) => AccountBloc()),
-          BlocProvider(create: (context) => DailyActivityBloc(
-            dateRepository: context.read<DateRepository>(),
-          )),
-          BlocProvider(create: (context) => FeelingSelectionBloc(
-            dateRepository: context.read<DateRepository>(),
-          )),
-
+          BlocProvider(
+              create: (context) => DailyActivityBloc(
+                    dateRepository: context.read<DateRepository>(),
+                  )),
+          BlocProvider(
+              create: (context) => FeelingSelectionBloc(
+                    dateRepository: context.read<DateRepository>(),
+                  )),
         ],
         child: ScreenUtilInit(
           designSize: const Size(430, 932),
           builder: (_, child) {
             return BlocBuilder<ConnectivityCubit, ConnectivityStatus>(
-              builder: (context,connectivityState) {
-                return MaterialApp.router(
-                  routerConfig: router,
-                  debugShowCheckedModeBanner: false,
-                  theme: AppTheme.light,
-                  darkTheme: AppTheme.dark,
-                  // themeMode: themeManager.materialThemeMode,
-                  themeMode: ThemeMode.light,
-                  builder: (context,child) {
-                    return ConnectivityWrapper(child: child ?? Container());
-                  },
-                );
-              }
-            );
+                builder: (context, connectivityState) {
+              return MaterialApp.router(
+                routerConfig: router,
+                debugShowCheckedModeBanner: false,
+                theme: AppTheme.light,
+                darkTheme: AppTheme.dark,
+                // themeMode: themeManager.materialThemeMode,
+                themeMode: ThemeMode.light,
+                builder: (context, child) {
+                  return ConnectivityWrapper(child: child ?? Container());
+                },
+              );
+            });
           },
         ),
       ),

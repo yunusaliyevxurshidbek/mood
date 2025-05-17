@@ -27,16 +27,16 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<AccountBloc,AccountState>(
-        listener: (context, state) {
-          if (state is AccountSuccess) {
-            context.go('/auth');
-          } else if (state is AccountFailure) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.message)),
-            );
-          }
-        },
+    return BlocListener<AccountBloc, AccountState>(
+      listener: (context, state) {
+        if (state is AccountSuccess) {
+          context.go('/auth');
+        } else if (state is AccountFailure) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.message)),
+          );
+        }
+      },
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
@@ -49,11 +49,14 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
             // 1:
             Row(
               children: [
-                Text("Biometric ID",style: GoogleFonts.urbanist(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 20.sp,
-                  color: context.colors.scrim,
-                ),),
+                Text(
+                  "Biometric ID",
+                  style: GoogleFonts.urbanist(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 20.sp,
+                    color: context.colors.scrim,
+                  ),
+                ),
                 const Spacer(),
                 Transform.scale(
                   scale: 0.7,
@@ -74,11 +77,14 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
             // 2:
             Row(
               children: [
-                Text("Face ID",style: GoogleFonts.urbanist(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 20.sp,
-                  color: context.colors.scrim,
-                ),),
+                Text(
+                  "Face ID",
+                  style: GoogleFonts.urbanist(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 20.sp,
+                    color: context.colors.scrim,
+                  ),
+                ),
                 const Spacer(),
                 Transform.scale(
                   scale: 0.7,
@@ -99,11 +105,14 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
             // 3:
             Row(
               children: [
-                Text("SMS Authenticator",style: GoogleFonts.urbanist(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 20.sp,
-                  color: context.colors.scrim,
-                ),),
+                Text(
+                  "SMS Authenticator",
+                  style: GoogleFonts.urbanist(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 20.sp,
+                    color: context.colors.scrim,
+                  ),
+                ),
                 const Spacer(),
                 Transform.scale(
                   scale: 0.7,
@@ -124,11 +133,14 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
             // 4:
             Row(
               children: [
-                Text("Google Authenticator",style: GoogleFonts.urbanist(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 20.sp,
-                  color: context.colors.scrim,
-                ),),
+                Text(
+                  "Google Authenticator",
+                  style: GoogleFonts.urbanist(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 20.sp,
+                    color: context.colors.scrim,
+                  ),
+                ),
                 const Spacer(),
                 Transform.scale(
                   scale: 0.7,
@@ -154,11 +166,14 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("Change Password",style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20.sp,
-                    color: context.colors.scrim,
-                  ),),
+                  Text(
+                    "Change Password",
+                    style: GoogleFonts.urbanist(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 20.sp,
+                      color: context.colors.scrim,
+                    ),
+                  ),
                   SvgPicture.asset(
                     "assets/icons/arrow_right.svg",
                     height: 20,
@@ -177,16 +192,20 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const DeviceManagementPage()),
+                      MaterialPageRoute(
+                          builder: (context) => const DeviceManagementPage()),
                     );
                   },
                   child: Row(
                     children: [
-                      Text("Device Management",style: GoogleFonts.urbanist(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 20.sp,
-                        color: context.colors.scrim,
-                      ),),
+                      Text(
+                        "Device Management",
+                        style: GoogleFonts.urbanist(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20.sp,
+                          color: context.colors.scrim,
+                        ),
+                      ),
                       const Spacer(),
                       SvgPicture.asset(
                         "assets/icons/arrow_right.svg",
@@ -197,12 +216,15 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
                     ],
                   ),
                 ),
-                Text("Manage your account on the various \n "
-                    "devices you own.",style: GoogleFonts.urbanist(
-                  fontWeight: FontWeight.w400,
-                  color: context.colors.greyScale700,
-                  fontSize: 15.sp,
-                ),)
+                Text(
+                  "Manage your account on the various \n "
+                  "devices you own.",
+                  style: GoogleFonts.urbanist(
+                    fontWeight: FontWeight.w400,
+                    color: context.colors.greyScale700,
+                    fontSize: 15.sp,
+                  ),
+                )
               ],
             ),
 
@@ -216,11 +238,14 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
                 children: [
                   Row(
                     children: [
-                      Text("Deactivate Account",style: GoogleFonts.urbanist(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 20.sp,
-                        color: context.colors.scrim,
-                      ),),
+                      Text(
+                        "Deactivate Account",
+                        style: GoogleFonts.urbanist(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20.sp,
+                          color: context.colors.scrim,
+                        ),
+                      ),
                       const Spacer(),
                       SvgPicture.asset(
                         "assets/icons/arrow_right.svg",
@@ -230,11 +255,14 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
                       )
                     ],
                   ),
-                  Text("Temporarily deactivate your account.\n Easily reactivate when you're ready.",style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w400,
-                    color: context.colors.greyScale700,
-                    fontSize: 15.sp,
-                  ),)
+                  Text(
+                    "Temporarily deactivate your account.\n Easily reactivate when you're ready.",
+                    style: GoogleFonts.urbanist(
+                      fontWeight: FontWeight.w400,
+                      color: context.colors.greyScale700,
+                      fontSize: 15.sp,
+                    ),
+                  )
                 ],
               ),
             ),
@@ -249,11 +277,14 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
                 children: [
                   Row(
                     children: [
-                      Text("Delete Account",style: GoogleFonts.urbanist(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 20.sp,
-                        color: context.colors.alert,
-                      ),),
+                      Text(
+                        "Delete Account",
+                        style: GoogleFonts.urbanist(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20.sp,
+                          color: context.colors.alert,
+                        ),
+                      ),
                       const Spacer(),
                       SvgPicture.asset(
                         "assets/icons/arrow_right.svg",
@@ -263,11 +294,14 @@ class _AccountSecurityWidgetState extends State<AccountSecurityWidget> {
                       )
                     ],
                   ),
-                  Text("Permanently remove your account and \n data. Proceed with caution.",style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w400,
-                    color: context.colors.greyScale700,
-                    fontSize: 15.sp,
-                  ),)
+                  Text(
+                    "Permanently remove your account and \n data. Proceed with caution.",
+                    style: GoogleFonts.urbanist(
+                      fontWeight: FontWeight.w400,
+                      color: context.colors.greyScale700,
+                      fontSize: 15.sp,
+                    ),
+                  )
                 ],
               ),
             ),

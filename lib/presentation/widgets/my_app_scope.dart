@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/dependency/dependency.dart';
 
-
 class MyAppScope extends StatefulWidget {
   const MyAppScope({
     super.key,

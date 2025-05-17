@@ -17,15 +17,19 @@ class DeviceManagementPage extends StatelessWidget {
       create: (context) => DeviceBloc(DeviceRepository(
         firestore: FirebaseFirestore.instance,
         auth: FirebaseAuth.instance,
-      ))..add(LoadDevicesEvent()),
+      ))
+        ..add(LoadDevicesEvent()),
       child: Scaffold(
         appBar: AppBar(
           centerTitle: true,
-          title:  Text("Device Management",style: GoogleFonts.urbanist(
-            fontWeight: FontWeight.w700,
-            color: context.colors.scrim,
-            fontSize: 25.sp,
-          ),),
+          title: Text(
+            "Device Management",
+            style: GoogleFonts.urbanist(
+              fontWeight: FontWeight.w700,
+              color: context.colors.scrim,
+              fontSize: 25.sp,
+            ),
+          ),
         ),
         body: BlocBuilder<DeviceBloc, DeviceState>(
           builder: (context, state) {
@@ -33,20 +37,24 @@ class DeviceManagementPage extends StatelessWidget {
               return const Center(child: CircularProgressIndicator());
             } else if (state is DeviceLoaded) {
               return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 child: Column(
                   spacing: 10,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       "Active Sessions: ${state.devices.length}",
-                      style:  GoogleFonts.urbanist(
+                      style: GoogleFonts.urbanist(
                         fontSize: 20.sp,
                         fontWeight: FontWeight.w700,
                         color: context.colors.scrim,
                       ),
                     ),
-                    Divider(thickness: 1,color: context.colors.dividerLight,),
+                    Divider(
+                      thickness: 1,
+                      color: context.colors.dividerLight,
+                    ),
                     Expanded(
                       child: ListView.builder(
                         itemCount: state.devices.length,
@@ -60,18 +68,21 @@ class DeviceManagementPage extends StatelessWidget {
                             ),
                             child: ListTile(
                               leading: Icon(
-                                device.platform == 'iOS' ? Icons.phone_iphone : Icons.android,
+                                device.platform == 'iOS'
+                                    ? Icons.phone_iphone
+                                    : Icons.android,
                                 size: 32,
                                 color: context.colors.primary,
                               ),
-                              title: Text(device.deviceModel, style:  GoogleFonts.urbanist(
-                                fontSize: 21.sp,
-                                color: context.colors.scrim,
-                                fontWeight: FontWeight.w700,
-                              )),
+                              title: Text(device.deviceModel,
+                                  style: GoogleFonts.urbanist(
+                                    fontSize: 21.sp,
+                                    color: context.colors.scrim,
+                                    fontWeight: FontWeight.w700,
+                                  )),
                               subtitle: Text(
                                 "Platform: ${device.platform}\nLogin: ${_formatDate(device.loginTime)}",
-                                style:  GoogleFonts.urbanist(
+                                style: GoogleFonts.urbanist(
                                   color: context.colors.greyScale700,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -94,6 +105,7 @@ class DeviceManagementPage extends StatelessWidget {
       ),
     );
   }
+
   String _formatDate(String isoDate) {
     try {
       final dateTime = DateTime.parse(isoDate);

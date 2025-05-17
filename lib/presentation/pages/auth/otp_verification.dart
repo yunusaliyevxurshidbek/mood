@@ -44,6 +44,7 @@ class _OtpVerificationState extends State<OtpVerification> {
       }
     });
   }
+
   @override
   void dispose() {
     timer.cancel();
@@ -133,43 +134,44 @@ class _OtpVerificationState extends State<OtpVerification> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
                     resendTimer > 0
-
-                    ? RichText(
-                        text: TextSpan(
-                            text: "You can resend the code in ",
+                        ? RichText(
+                            text: TextSpan(
+                                text: "You can resend the code in ",
+                                style: GoogleFonts.urbanist(
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 16.sp,
+                                    color: context.colors.greyScale700),
+                                children: <TextSpan>[
+                                TextSpan(
+                                  text: "$resendTimer",
+                                  style: GoogleFonts.urbanist(
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 16.sp,
+                                      color: LightMode.main),
+                                ),
+                                TextSpan(
+                                  text: " seconds",
+                                  style: GoogleFonts.urbanist(
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 16.sp,
+                                      color: context.colors.greyScale700),
+                                )
+                              ]))
+                        : Text(
+                            "Please resend code!",
                             style: GoogleFonts.urbanist(
                                 fontWeight: FontWeight.w400,
-                                fontSize: 16.sp,
-                                color: context.colors.greyScale700),
-                            children: <TextSpan>[
-                          TextSpan(
-                            text: "$resendTimer",
-                            style: GoogleFonts.urbanist(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 16.sp,
-                                color: LightMode.main),
+                                color: context.colors.greyScale700,
+                                fontSize: 16.sp),
                           ),
-                          TextSpan(
-                            text: " seconds",
-                            style: GoogleFonts.urbanist(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 16.sp,
-                                color: context.colors.greyScale700),
-                          )
-                        ]))
-                    : Text("Please resend code!",style: GoogleFonts.urbanist(
-                      fontWeight: FontWeight.w400,
-                      color: context.colors.greyScale700,
-                      fontSize: 16.sp
-                    ),),
                     const SizedBox(
                       height: 10,
                     ),
                     InkWell(
                       onTap: resendTimer == 0
                           ? () {
-                        context.push("/forgot");
-                      }
+                              context.push("/forgot");
+                            }
                           : null,
                       child: Text(
                         "Resend code",

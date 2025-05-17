@@ -20,14 +20,13 @@ class Indicator extends StatelessWidget {
       child: Container(
         width: (1.sw - 170) * (page + 1) / 8,
         height: 12,
-        decoration: BoxDecoration(
-          boxShadow: <BoxShadow>[BoxShadow(
-            offset: const Offset(1, 1),
-            blurRadius: 3,
-            spreadRadius: 0,
-            color: Colors.black.withOpacity(0.1)
-          )],
-            color: LightMode.main, borderRadius: BorderRadius.circular(10)),
+        decoration: BoxDecoration(boxShadow: <BoxShadow>[
+          BoxShadow(
+              offset: const Offset(1, 1),
+              blurRadius: 3,
+              spreadRadius: 0,
+              color: Colors.black.withOpacity(0.1))
+        ], color: LightMode.main, borderRadius: BorderRadius.circular(10)),
       ),
     );
   }

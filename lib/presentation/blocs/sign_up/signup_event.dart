@@ -2,7 +2,7 @@ abstract class SignUpEvent {
   const SignUpEvent();
 }
 
-class  EmailChanged extends SignUpEvent {
+class EmailChanged extends SignUpEvent {
   final String email;
   EmailChanged(this.email);
 }
@@ -19,8 +19,10 @@ class TermsAccepted extends SignUpEvent {
 
 class SignUpSubmitted extends SignUpEvent {}
 
-class GoogleSignUpRequested  extends SignUpEvent {}
-class AppleSignUpRequested  extends SignUpEvent {}
-class FacebookSignUpRequested  extends SignUpEvent {}
-class TwitterSignUpRequested  extends SignUpEvent {}
+class GoogleSignUpRequested extends SignUpEvent {}
 
+class AppleSignUpRequested extends SignUpEvent {}
+
+class FacebookSignUpRequested extends SignUpEvent {}
+
+class TwitterSignUpRequested extends SignUpEvent {}

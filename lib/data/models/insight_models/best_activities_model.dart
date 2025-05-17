@@ -3,5 +3,6 @@ class BestActivitiesModel {
   final String label;
   final int value;
 
-  BestActivitiesModel({required this.emoji, required this.label, required this.value});
+  BestActivitiesModel(
+      {required this.emoji, required this.label, required this.value});
 }

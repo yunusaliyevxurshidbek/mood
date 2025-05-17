@@ -9,7 +9,6 @@ import '../calendar/calendar.dart';
 import '../home/home.dart';
 import '../insights/insights.dart';
 
-
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
 

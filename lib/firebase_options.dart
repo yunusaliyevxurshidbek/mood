@@ -40,8 +40,7 @@ class DefaultFirebaseOptions {
     appId: '1:103924224720:android:0d5adef5115f6145ce44d5',
     messagingSenderId: '103924224720',
     projectId: 'mood-64866',
-    databaseURL:
-        'https://mood.nam5.firebasedatabase.app',
+    databaseURL: 'https://mood.nam5.firebasedatabase.app',
     storageBucket: 'mood-64866.appspot.com',
   );
 

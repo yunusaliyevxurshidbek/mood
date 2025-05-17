@@ -45,43 +45,39 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  void _changeWeek(DateTime newDate,BuildContext context) {
+  void _changeWeek(DateTime newDate, BuildContext context) {
     setState(() {
       selectedDate = newDate;
     });
     context.read<MoodChartBloc>().add(LoadMoodData(
-      selectedDate: selectedDate,
-      selectedTabIndex: selectedTabIndex
-    ));
+        selectedDate: selectedDate, selectedTabIndex: selectedTabIndex));
     LogService.i('Building chart with date: $selectedDate');
   }
 
-  void _changeMonth(DateTime newDate,BuildContext context) {
+  void _changeMonth(DateTime newDate, BuildContext context) {
     setState(() {
       selectedDate = newDate;
     });
     context.read<MoodChartBloc>().add(LoadMoodData(
-        selectedDate: selectedDate,
-        selectedTabIndex: selectedTabIndex
-    ));
+        selectedDate: selectedDate, selectedTabIndex: selectedTabIndex));
   }
 
-  void _changeYear(DateTime newDate,BuildContext context) {
+  void _changeYear(DateTime newDate, BuildContext context) {
     setState(() {
       selectedDate = newDate;
     });
     context.read<MoodChartBloc>().add(LoadMoodData(
-        selectedDate: selectedDate,
-        selectedTabIndex: selectedTabIndex
-    ));
+        selectedDate: selectedDate, selectedTabIndex: selectedTabIndex));
   }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => MoodChartBloc()..add(LoadMoodData(
-        selectedDate: selectedDate,
-        selectedTabIndex: selectedTabIndex,
-      )),
+      create: (context) => MoodChartBloc()
+        ..add(LoadMoodData(
+          selectedDate: selectedDate,
+          selectedTabIndex: selectedTabIndex,
+        )),
       child: Builder(
         builder: (context) {
           return BlocBuilder<MoodChartBloc, MoodChartBlocState>(
@@ -105,21 +101,22 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
     return Container(
       decoration: BoxDecoration(
           color: context.colors.onPrimary,
-          borderRadius: BorderRadius.circular(6.r)
-      ),
+          borderRadius: BorderRadius.circular(6.r)),
       child: Column(
         spacing: 10,
         children: [
           Container(
             width: 1.sw - 48,
             padding: const EdgeInsets.only(
-              left: 16, right: 16, top: 16,),
+              left: 16,
+              right: 16,
+              top: 16,
+            ),
             decoration: BoxDecoration(
                 color: const Color(0xffFFFFFF),
                 borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(6.r),
-                    topRight: Radius.circular(6.r)
-                )),
+                    topRight: Radius.circular(6.r))),
             child: Column(
               spacing: 5,
               children: <Widget>[
@@ -143,8 +140,7 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
                       ),
                       child: Row(
                         children: List.generate(3, (index) {
-                          final isSelected = _topTabController
-                              .index == index;
+                          final isSelected = _topTabController.index == index;
                           final iconPaths = [
                             "assets/icons/chart1.svg",
                             "assets/icons/chart2.svg",
@@ -152,26 +148,24 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
                           ];
                           return Expanded(
                             child: GestureDetector(
-                              onTap: () =>
-                                  _topTabController.animateTo(index),
+                              onTap: () => _topTabController.animateTo(index),
                               child: Container(
-                                margin: const EdgeInsets.symmetric(
-                                    horizontal: 2),
+                                margin:
+                                    const EdgeInsets.symmetric(horizontal: 2),
                                 height: 32,
                                 decoration: BoxDecoration(
-                                  color: isSelected ? context.colors
-                                      .primary : context.colors
-                                      .onSecondary,
-                                  borderRadius: BorderRadius.circular(
-                                      6),
+                                  color: isSelected
+                                      ? context.colors.primary
+                                      : context.colors.onSecondary,
+                                  borderRadius: BorderRadius.circular(6),
                                 ),
                                 padding: const EdgeInsets.symmetric(
                                     vertical: 6, horizontal: 12),
                                 child: SvgPicture.asset(
                                   iconPaths[index],
-                                  color: isSelected ? context.colors
-                                      .onPrimary : context.colors
-                                      .component,
+                                  color: isSelected
+                                      ? context.colors.onPrimary
+                                      : context.colors.component,
                                 ),
                               ),
                             ),
@@ -181,7 +175,6 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
                     )
                   ],
                 ),
-
                 const Divider(
                   color: Color(0xffEEEEEE),
                 ),
@@ -205,12 +198,7 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
                 indicatorColor: Colors.transparent,
                 dividerHeight: 0,
                 tabs: List.generate(4, (index) {
-                  final labels = [
-                    'Weekly',
-                    'Monthly',
-                    'Yearly',
-                    'Lifetime'
-                  ];
+                  final labels = ['Weekly', 'Monthly', 'Yearly', 'Lifetime'];
                   final isSelected = _tabController.index == index;
                   return Tab(
                     child: Container(
@@ -229,8 +217,7 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
                                 ? context.colors.onPrimary
                                 : context.colors.scrim,
                             fontWeight: FontWeight.w600,
-                            fontSize: 15.sp
-                        ),
+                            fontSize: 15.sp),
                       ),
                     ),
                   );
@@ -240,13 +227,10 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
                     selectedTabIndex = index;
                   });
                   context.read<MoodChartBloc>().add(LoadMoodData(
-                    selectedDate: selectedDate,
-                    selectedTabIndex: selectedTabIndex,
-                  ));
-                }
-
-
-            ),
+                        selectedDate: selectedDate,
+                        selectedTabIndex: selectedTabIndex,
+                      ));
+                }),
           ),
 
           //! week_navigator:
@@ -270,6 +254,7 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
       ),
     );
   }
+
   Widget getNavigatorWidget(BuildContext context) {
     switch (selectedTabIndex) {
       case 0: // Weekly

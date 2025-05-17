@@ -12,11 +12,10 @@ class MoodStability extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.r),
-          color: context.colors.onPrimary
-      ),
+          color: context.colors.onPrimary),
       child: Column(
         spacing: 10,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,30 +28,29 @@ class MoodStability extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
-          Divider(thickness: 1,color: context.colors.dividerLight,),
-
-          const SizedBox(
-            height: 150,
-              child: MoodStabilityCircleProgress()
+          Divider(
+            thickness: 1,
+            color: context.colors.dividerLight,
           ),
-
-          const SizedBox(height: 15,),
-
+          const SizedBox(height: 150, child: MoodStabilityCircleProgress()),
+          const SizedBox(
+            height: 15,
+          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("The higher the score, the more stable you are.",style: GoogleFonts.urbanist(
-                fontWeight: FontWeight.w400,
-                color: context.colors.greyScale700,
-                fontSize: 14.sp,
-              ),),
+              Text(
+                "The higher the score, the more stable you are.",
+                style: GoogleFonts.urbanist(
+                  fontWeight: FontWeight.w400,
+                  color: context.colors.greyScale700,
+                  fontSize: 14.sp,
+                ),
+              ),
             ],
           )
-
-
         ],
       ),
     );
   }
-
 }

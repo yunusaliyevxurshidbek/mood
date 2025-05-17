@@ -33,11 +33,11 @@ class Name extends StatelessWidget {
             ),
           ),
           BlocBuilder<SetupBloc, SetupState>(
-            builder: (context,state) {
+            builder: (context, state) {
               return CustomInput(
                 onChanged: (value) {
                   context.read<SetupBloc>().add(NameChanged(value));
-                } ,
+                },
               );
             },
           )

@@ -7,43 +7,45 @@ import 'package:mood_tracker/data/models/insight_models/mood_chart_data_model.da
 import 'package:mood_tracker/presentation/blocs/mood_chart/mood_chart_event.dart';
 import 'package:mood_tracker/presentation/blocs/mood_chart/mood_chart_state.dart';
 
-class MoodChartBloc extends Bloc<MoodChartEvent,MoodChartBlocState> {
+class MoodChartBloc extends Bloc<MoodChartEvent, MoodChartBlocState> {
   MoodChartBloc() : super(MoodChartInitial()) {
     on<LoadMoodData>(_onLoadMoodData);
   }
-  
+
   Future<void> _onLoadMoodData(
-      LoadMoodData event,
-      Emitter<MoodChartBlocState> emit,
-      ) async{
+    LoadMoodData event,
+    Emitter<MoodChartBlocState> emit,
+  ) async {
     emit(MoodChartLoading());
-    
+
     try {
       final uid = FirebaseAuth.instance.currentUser!.uid;
       final collection = FirebaseFirestore.instance
           .collection("users")
           .doc(uid)
           .collection("daily_activity");
-      
+
       DateTime startDate;
       DateTime endDate;
-      
+
       switch (event.selectedTabIndex) {
-        case 0:  // weekly:
+        case 0: // weekly:
           final weekDay = event.selectedDate.weekday;
           startDate = event.selectedDate.subtract(Duration(days: weekDay - 1));
           endDate = event.selectedDate.add(Duration(days: 7 - weekDay));
           break;
-        case 1:  // monthly:
-          startDate = DateTime(event.selectedDate.year,event.selectedDate.month,1);
-          endDate = DateTime(event.selectedDate.year,event.selectedDate.month+1,0);
+        case 1: // monthly:
+          startDate =
+              DateTime(event.selectedDate.year, event.selectedDate.month, 1);
+          endDate = DateTime(
+              event.selectedDate.year, event.selectedDate.month + 1, 0);
           break;
-        case 2:  // yearly:
-          startDate = DateTime(event.selectedDate.year,1,1);
-          endDate = DateTime(event.selectedDate.year,12,31);
+        case 2: // yearly:
+          startDate = DateTime(event.selectedDate.year, 1, 1);
+          endDate = DateTime(event.selectedDate.year, 12, 31);
           break;
         case 3: // lifetime:
-          startDate = DateTime(2000);                          //!:
+          startDate = DateTime(2000); //!:
           endDate = DateTime.now();
           break;
         default:
@@ -67,7 +69,7 @@ class MoodChartBloc extends Bloc<MoodChartEvent,MoodChartBlocState> {
       LogService.i('Mood list: ${moods.map((e) => e.toJson()).toList()}');
 
       emit(MoodChartLoaded(moods));
-    } catch(e) {
+    } catch (e) {
       emit(MoodChartError(e.toString()));
     }
   }

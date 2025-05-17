@@ -35,15 +35,14 @@ class SignInState {
 
   @override
   List<Object?> get props => [
-    email,
-    password,
-    isLoading,
-    termsAccepted,
-    errorMessage,
-    successMessage,
-  ];
+        email,
+        password,
+        isLoading,
+        termsAccepted,
+        errorMessage,
+        successMessage,
+      ];
 }
-
 
 class SignInInitial extends SignInState {
   const SignInInitial();
@@ -58,11 +57,11 @@ class SignInSuccess extends SignInState {
       : super(successMessage: successMessage ?? "Sign in successful!");
 }
 
-
 class SignInFailure extends SignInState {
   final String errorMessage;
 
-  const SignInFailure({required this.errorMessage}) : super(errorMessage: errorMessage);
+  const SignInFailure({required this.errorMessage})
+      : super(errorMessage: errorMessage);
 
   @override
   List<Object> get props => [errorMessage];

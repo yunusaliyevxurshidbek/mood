@@ -5,7 +5,6 @@ import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:mood_tracker/presentation/pages/insights/mood_chart/mood_chart.dart';
 import '../charts/bar_chart.dart';
 
-
 class MoodChartTab1 extends StatefulWidget {
   const MoodChartTab1({super.key});
 
@@ -13,7 +12,8 @@ class MoodChartTab1 extends StatefulWidget {
   State<MoodChartTab1> createState() => _MoodChartTab1State();
 }
 
-class _MoodChartTab1State extends State<MoodChartTab1> with TickerProviderStateMixin {
+class _MoodChartTab1State extends State<MoodChartTab1>
+    with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final parentState = context.findAncestorStateOfType<MoodChartState>();
@@ -26,7 +26,8 @@ class _MoodChartTab1State extends State<MoodChartTab1> with TickerProviderStateM
     } else if (selectedTabIndex == 2) {
       startDate = DateTime(selectedDate.year, selectedDate.month, 1);
     } else {
-      startDate = selectedDate.subtract(Duration(days: selectedDate.weekday - 1));
+      startDate =
+          selectedDate.subtract(Duration(days: selectedDate.weekday - 1));
     }
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 5),
