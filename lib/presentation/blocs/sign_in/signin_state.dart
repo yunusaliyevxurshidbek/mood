@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class SignInState {
   final String email;
   final String password;

@@ -181,7 +181,7 @@ class _DotsChartState extends State<DotsChart> {
               Container(
                 width: 1,
                 color: Colors.grey.withOpacity(0.3),
-                margin: const EdgeInsets.symmetric(horizontal: 8),
+                margin: const EdgeInsetsDirectional.symmetric(horizontal: 8),
               ),
               Expanded(child: _buildCircleChart(moodData)),
             ],

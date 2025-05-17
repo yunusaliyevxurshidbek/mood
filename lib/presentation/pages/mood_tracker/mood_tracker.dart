@@ -35,7 +35,7 @@ class _MoodTrackerState extends State<MoodTracker> {
                     fontSize: 14.sp, fontWeight: FontWeight.w600),
               ),
               Padding(
-                padding: const EdgeInsets.only(left: 8, right: 20),
+                padding: const EdgeInsetsDirectional.only(start: 8, end: 20),
                 child: SvgPicture.asset("assets/icons/calendar.svg",
                     colorFilter: const ColorFilter.mode(
                         Color(0xff212121), BlendMode.srcIn)),
@@ -46,7 +46,7 @@ class _MoodTrackerState extends State<MoodTracker> {
                     fontSize: 14.sp, fontWeight: FontWeight.w600),
               ),
               Padding(
-                padding: const EdgeInsets.only(left: 8),
+                padding: const EdgeInsetsDirectional.only(start: 8),
                 child: SvgPicture.asset("assets/icons/clock.svg",
                     colorFilter: const ColorFilter.mode(
                         Color(0xff212121), BlendMode.srcIn)),
@@ -55,7 +55,8 @@ class _MoodTrackerState extends State<MoodTracker> {
           ),
         ),
         body: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+            padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: 24, vertical: 20),
             child: SizedBox(
               width: 1.sw - 48,
               height: 0.7.sh,
@@ -87,7 +88,8 @@ class _MoodTrackerState extends State<MoodTracker> {
               ),
             )),
         bottomNavigationBar: Container(
-          padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
+          padding: const EdgeInsetsDirectional.only(
+              start: 24, end: 24, bottom: 36),
           child: const CustomButton(
             text: "I Feel Bad!",
             bgColor: LightMode.main,

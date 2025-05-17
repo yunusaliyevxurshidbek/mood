@@ -42,7 +42,7 @@ class Setup extends StatelessWidget {
               ),
               actions: [
                 Padding(
-                  padding: const EdgeInsets.only(right: 24),
+                  padding: const EdgeInsetsDirectional.only(end: 24),
                   child: BlocBuilder<SetupBloc, SetupState>(
                     builder: (context, state) {
                       return Text(
@@ -55,7 +55,7 @@ class Setup extends StatelessWidget {
                 )
               ],
               leading: Padding(
-                padding: const EdgeInsets.only(left: 15),
+                padding: const EdgeInsetsDirectional.only(start: 15),
                 child: IconButton(
                   icon: const Icon(Icons.arrow_back),
                   onPressed: () {
@@ -74,7 +74,8 @@ class Setup extends StatelessWidget {
           final bloc = context.read<SetupBloc>();
           return SingleChildScrollView(
             controller: bloc.pageController,
-            padding: const EdgeInsets.only(left: 24, right: 24, top: 20),
+            padding:
+                const EdgeInsetsDirectional.only(start: 24, end: 24, top: 20),
             child: [
               Name(),
               Gender(),
@@ -93,8 +94,8 @@ class Setup extends StatelessWidget {
         builder: (context, state) {
           return state.currentStep < 8
               ? Container(
-                  padding:
-                      const EdgeInsets.only(left: 24, right: 24, bottom: 36),
+                  padding: const EdgeInsetsDirectional.only(
+                      start: 24, end: 24, bottom: 36),
                   child: BlocListener<SetupBloc, SetupState>(
                     listener: (context, state) {
                       if (state.errorMessage != null) {

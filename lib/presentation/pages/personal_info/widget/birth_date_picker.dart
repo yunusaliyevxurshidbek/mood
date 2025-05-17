@@ -50,7 +50,7 @@ Future<String?> showBirthDatePicker(BuildContext context) {
                     Navigator.pop(context, formatted);
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
+                    padding: const EdgeInsetsDirectional.symmetric(
                         horizontal: 30, vertical: 10),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(

@@ -39,7 +39,8 @@ class _BestWorstState extends State<BestWorst> {
     return BlocProvider(
       create: (_) => FilteredActivityCountBloc()..add(LoadFilteredActivities()),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        padding:
+            const EdgeInsetsDirectional.symmetric(horizontal: 20, vertical: 16),
         decoration: BoxDecoration(
           color: context.colors.onPrimary,
           borderRadius: BorderRadius.circular(8.r),
@@ -134,7 +135,7 @@ class _BestWorstState extends State<BestWorst> {
               //! show_more:
               if (items.length > 4)
                 Align(
-                  alignment: Alignment.centerRight,
+                  alignment: AlignmentDirectional.centerEnd,
                   child: TextButton(
                     onPressed: onToggle,
                     child: Text(

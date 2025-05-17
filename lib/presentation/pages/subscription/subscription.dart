@@ -34,7 +34,8 @@ class _SubscriptionState extends State<Subscription> {
         ),
         centerTitle: true,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 24, top: 15, bottom: 15),
+          padding:
+              const EdgeInsetsDirectional.only(start: 24, top: 15, bottom: 15),
           child: GestureDetector(
             onTap: () {
               callAccountPage();
@@ -48,7 +49,8 @@ class _SubscriptionState extends State<Subscription> {
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+        padding:
+            const EdgeInsetsDirectional.symmetric(horizontal: 24, vertical: 8),
         child: Column(
           spacing: 15,
           children: [

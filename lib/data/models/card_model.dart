@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class CardInfo {
   final String name;
   final String imageUrl;

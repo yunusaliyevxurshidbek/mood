@@ -60,7 +60,8 @@ class _MoodsState extends State<Moods> {
       clipBehavior: Clip.none,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+          padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: 16, vertical: 20),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8.r),
             border: Border.all(width: 1, color: context.colors.dividerLight),

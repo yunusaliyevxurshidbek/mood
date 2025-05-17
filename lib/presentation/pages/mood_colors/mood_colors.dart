@@ -48,7 +48,7 @@ class _MoodColorsState extends State<MoodColors> {
         ),
         centerTitle: true,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 15),
+          padding: const EdgeInsetsDirectional.only(start: 15),
           child: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
@@ -61,7 +61,8 @@ class _MoodColorsState extends State<MoodColors> {
         children: [
           SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 8),
               child: Column(
                 spacing: 10,
                 children: [
@@ -87,7 +88,7 @@ class _MoodColorsState extends State<MoodColors> {
                               builder: (context) => const CustomMood()));
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(
+                      padding: const EdgeInsetsDirectional.symmetric(
                           horizontal: 24, vertical: 20),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
@@ -129,7 +130,7 @@ class _MoodColorsState extends State<MoodColors> {
                           children: [
                             Container(
                               margin: const EdgeInsets.only(bottom: 10),
-                              padding: const EdgeInsets.symmetric(
+                              padding: const EdgeInsetsDirectional.symmetric(
                                   horizontal: 16, vertical: 20),
                               decoration: BoxDecoration(
                                 color: context.colors.onPrimary,
@@ -181,7 +182,8 @@ class _MoodColorsState extends State<MoodColors> {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 16),
               color: const Color(0xFFFFFFFF),
               child: GestureDetector(
                 onTap: () {

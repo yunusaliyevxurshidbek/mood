@@ -17,7 +17,7 @@ class SubscriptionBanner extends StatelessWidget {
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
             gradient: LinearGradient(
-                begin: Alignment.centerLeft,
+                begin: AlignmentDirectional.centerStart,
                 stops: const [0.4, 0.9],
                 colors: [LightMode.main, LightMode.main.withOpacity(0.5)])),
         child: Stack(

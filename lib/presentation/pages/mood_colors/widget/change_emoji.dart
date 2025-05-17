@@ -99,7 +99,7 @@ class _ChangeEmojiState extends State<ChangeEmoji> {
         ),
         centerTitle: true,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 0),
+          padding: const EdgeInsetsDirectional.only(start: 0),
           child: InkWell(
             onTap: () => Navigator.pop(context),
             child: Container(
@@ -120,7 +120,8 @@ class _ChangeEmojiState extends State<ChangeEmoji> {
             const Center(child: CircularProgressIndicator())
           else
             SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 8),
               child: Column(
                 children: [
                   for (int i = 0; i < allEmojiPacks.length; i++)
@@ -134,7 +135,8 @@ class _ChangeEmojiState extends State<ChangeEmoji> {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 16),
               color: const Color(0xFFFFFFFF),
               child: GestureDetector(
                 onTap: () {

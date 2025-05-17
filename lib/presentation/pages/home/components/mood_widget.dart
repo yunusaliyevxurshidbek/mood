@@ -25,8 +25,8 @@ class MoodWidget extends StatelessWidget {
         height: 120,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8), color: Colors.white),
-        padding:
-            const EdgeInsets.only(left: 20, right: 20, top: 12, bottom: 16),
+        padding: const EdgeInsetsDirectional.only(
+            start: 20, end: 20, top: 12, bottom: 16),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[

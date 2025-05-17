@@ -22,7 +22,8 @@ class _FaqWidgetState extends State<FaqWidget> {
         children: [
           // search_field:
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+            padding: EdgeInsetsDirectional.symmetric(
+                horizontal: 16.w, vertical: 10.h),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.r),
@@ -32,7 +33,7 @@ class _FaqWidgetState extends State<FaqWidget> {
               spacing: 5,
               children: [
                 Padding(
-                  padding: EdgeInsets.only(left: 12.w, right: 8.w),
+                  padding: EdgeInsetsDirectional.only(start: 12.w, end: 8.w),
                   child: SvgPicture.asset(
                     "assets/icons/search.svg",
                     height: 25.h,

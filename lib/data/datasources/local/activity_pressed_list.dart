@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 final List<Map<String, dynamic>> activity_pressed = [
   {"title": "Overtime", "icon": "assets/images/clock_colored.png"},
   {"title": "Teamwork", "icon": "assets/images/teamwork.png"},

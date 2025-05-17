@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class PersonalInfoModel {
   final String name;
   final String email;

@@ -1,7 +1,8 @@
+import 'package:flutter/material.dart';
 import 'color.dart';
 
-class Colors {
-  Colors(
+class ColorsModel {
+  ColorsModel(
       {required this.name,
       this.isPerimium = false,
       this.colors = const [],

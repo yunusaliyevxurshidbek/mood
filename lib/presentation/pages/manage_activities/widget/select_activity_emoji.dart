@@ -52,7 +52,7 @@ class _EmojiSelectionScreenState extends State<EmojiSelectionScreen> {
         ),
         centerTitle: true,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 16),
+          padding: const EdgeInsetsDirectional.only(start: 16),
           child: InkWell(
             onTap: () {
               Navigator.pop(context);
@@ -64,13 +64,14 @@ class _EmojiSelectionScreenState extends State<EmojiSelectionScreen> {
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        padding:
+            const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 16),
         child: Column(
           spacing: 15,
           children: [
             // search_field:
             Container(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10.r),
                 color: context.colors.onSecondary,
@@ -85,7 +86,8 @@ class _EmojiSelectionScreenState extends State<EmojiSelectionScreen> {
                     color: context.colors.textLight,
                   ),
                   prefixIcon: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding:
+                        const EdgeInsetsDirectional.symmetric(horizontal: 12),
                     child: SvgPicture.asset(
                       "assets/icons/search.svg",
                       color: context.colors.textLight,
@@ -114,7 +116,7 @@ class _EmojiSelectionScreenState extends State<EmojiSelectionScreen> {
                 itemCount: emojiCategories.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.only(right: 8.0),
+                    padding: const EdgeInsetsDirectional.only(end: 8.0),
                     child: ChoiceChip(
                       label: Text(
                         emojiCategories[index].name,

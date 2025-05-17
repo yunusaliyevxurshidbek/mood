@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class DailyActivityModel {
   final String icon;
   final String text;

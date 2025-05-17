@@ -97,7 +97,7 @@ class _RecordTypeState extends State<RecordType> {
                     context.read<SetupBloc>().add(UpdateRecordType(entry.key));
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
+                    padding: const EdgeInsetsDirectional.symmetric(
                         horizontal: 20, vertical: 16),
                     margin: EdgeInsets.symmetric(vertical: 8.h),
                     decoration: BoxDecoration(

@@ -26,7 +26,8 @@ class _ActivityCountState extends State<ActivityCount> {
     return BlocProvider(
       create: (context) => ActivityCountBloc()..add(LoadActivities()),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        padding:
+            const EdgeInsetsDirectional.symmetric(horizontal: 20, vertical: 16),
         decoration: BoxDecoration(
             color: context.colors.onPrimary,
             borderRadius: BorderRadius.circular(8.r)),

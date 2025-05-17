@@ -9,7 +9,8 @@ class AddGroupBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+      padding:
+          const EdgeInsetsDirectional.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
         color: context.colors.onPrimary,
         borderRadius: BorderRadius.only(
@@ -47,7 +48,7 @@ class AddGroupBottomSheet extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(
+                padding: EdgeInsetsDirectional.symmetric(
                   horizontal: 20,
                 ),
                 width: double.infinity,

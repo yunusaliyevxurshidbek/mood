@@ -31,7 +31,7 @@ class Favorites extends StatelessWidget {
           ),
           centerTitle: true,
           leading: Padding(
-            padding: const EdgeInsets.only(left: 15),
+            padding: const EdgeInsetsDirectional.only(start: 15),
             child: IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: () {
@@ -41,7 +41,7 @@ class Favorites extends StatelessWidget {
           ),
           actions: [
             Padding(
-              padding: const EdgeInsets.only(right: 24),
+              padding: const EdgeInsetsDirectional.only(end: 24),
               child: InkWell(
                 child: SvgPicture.asset("assets/icons/search.svg"),
               ),
@@ -56,7 +56,8 @@ class Favorites extends StatelessWidget {
               );
             }
             return Container(
-              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding:
+                  EdgeInsetsDirectional.symmetric(horizontal: 24, vertical: 8),
               child: ListView.builder(
                 itemCount: posts.length,
                 itemBuilder: (context, index) {
@@ -159,10 +160,10 @@ class Favorites extends StatelessWidget {
                           // audio:
                           if (post.audio != null)
                             Container(
-                              padding: EdgeInsets.symmetric(
+                              padding: EdgeInsetsDirectional.symmetric(
                                   horizontal: 10, vertical: 5),
                               width: MediaQuery.of(context).size.width,
-                              alignment: Alignment.centerLeft,
+                              alignment: AlignmentDirectional.centerStart,
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(6.r),
                                   border: Border.all(

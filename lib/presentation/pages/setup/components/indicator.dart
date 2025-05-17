@@ -16,7 +16,7 @@ class Indicator extends StatelessWidget {
       decoration: BoxDecoration(
           color: const Color(0xffe5e5e5),
           borderRadius: BorderRadius.circular(10)),
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: Container(
         width: (1.sw - 170) * (page + 1) / 8,
         height: 12,

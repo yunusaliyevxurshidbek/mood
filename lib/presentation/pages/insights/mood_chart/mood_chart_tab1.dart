@@ -42,7 +42,7 @@ class _MoodChartTab1State extends State<MoodChartTab1>
         spacing: 10,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 16),
             height: 260,
             color: context.colors.onPrimary,
             child: BarChartOfMoodChart(startDate: startDate),

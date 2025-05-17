@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class ActivityCountModel {
   final String categoryName;
   final DateTime date;

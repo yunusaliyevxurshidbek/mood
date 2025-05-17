@@ -36,7 +36,8 @@ class _PaymentMethodsState extends State<PaymentMethods> {
         ),
         centerTitle: true,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 24, top: 15, bottom: 15),
+          padding:
+              const EdgeInsetsDirectional.only(start: 24, top: 15, bottom: 15),
           child: GestureDetector(
             onTap: () {
               callBack();
@@ -54,7 +55,8 @@ class _PaymentMethodsState extends State<PaymentMethods> {
           Padding(
             padding: const EdgeInsets.only(bottom: 80),
             child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 8),
               itemCount: CardData.cards.length,
               itemBuilder: (context, index) {
                 final card = CardData.cards[index];
@@ -73,7 +75,8 @@ class _PaymentMethodsState extends State<PaymentMethods> {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 16),
               color: context.colors.onPrimary,
               child: GestureDetector(
                 onTap: () {

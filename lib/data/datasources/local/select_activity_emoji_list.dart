@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import '../../../presentation/pages/manage_activities/widget/select_activity_emoji.dart';
 
 final List<EmojiCategory> emojiCategories = [

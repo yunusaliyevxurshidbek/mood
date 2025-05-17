@@ -119,7 +119,8 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
       body: Stack(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: 24, vertical: 8),
             child: SingleChildScrollView(
               child: Column(
                 spacing: 20,
@@ -148,7 +149,8 @@ class _FeelingSelectionPageState extends State<FeelingSelectionPage> {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 16),
               color: context.colors.onPrimary,
               child: GestureDetector(
                 onTap: () {

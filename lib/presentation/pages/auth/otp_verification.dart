@@ -76,7 +76,7 @@ class _OtpVerificationState extends State<OtpVerification> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           leading: Padding(
-            padding: const EdgeInsets.only(left: 15),
+            padding: const EdgeInsetsDirectional.only(start: 15),
             child: IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: () => context.pop(context),
@@ -84,7 +84,7 @@ class _OtpVerificationState extends State<OtpVerification> {
           ),
         ),
         body: SingleChildScrollView(
-          padding: EdgeInsets.only(left: 24.sp, right: 24.sp),
+          padding: EdgeInsetsDirectional.only(start: 24.sp, end: 24.sp),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -191,7 +191,8 @@ class _OtpVerificationState extends State<OtpVerification> {
           ),
         ),
         bottomNavigationBar: Container(
-          padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
+          padding: const EdgeInsetsDirectional.only(
+              start: 24, end: 24, bottom: 36),
           child: BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
               builder: (context, state) {
             return GestureDetector(

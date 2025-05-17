@@ -51,7 +51,8 @@ class Birthday extends StatelessWidget {
                   scrollController: controller,
                   backgroundColor: Colors.transparent,
                   selectionOverlay: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 80),
+                    padding:
+                        const EdgeInsetsDirectional.symmetric(horizontal: 80),
                     child: Container(
                       decoration: BoxDecoration(
                         border: Border(

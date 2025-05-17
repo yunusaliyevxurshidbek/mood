@@ -37,8 +37,8 @@ class DeviceManagementPage extends StatelessWidget {
               return const Center(child: CircularProgressIndicator());
             } else if (state is DeviceLoaded) {
               return Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: 16, vertical: 10),
                 child: Column(
                   spacing: 10,
                   crossAxisAlignment: CrossAxisAlignment.start,

@@ -44,7 +44,8 @@ class _AppearanceThemeBottomSheetState
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(right: 24, left: 24, top: 15, bottom: 36),
+      padding: const EdgeInsetsDirectional.only(
+          end: 24, start: 24, top: 15, bottom: 36),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -88,7 +89,7 @@ class _AppearanceThemeBottomSheetState
                     Navigator.pop(context);
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
+                    padding: const EdgeInsetsDirectional.symmetric(
                         horizontal: 24, vertical: 10),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
@@ -111,7 +112,7 @@ class _AppearanceThemeBottomSheetState
                     Navigator.pop(context);
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
+                    padding: const EdgeInsetsDirectional.symmetric(
                         horizontal: 24, vertical: 10),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(

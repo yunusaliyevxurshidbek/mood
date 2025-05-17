@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class PaletteColor {
   final String hex;
   final int position;

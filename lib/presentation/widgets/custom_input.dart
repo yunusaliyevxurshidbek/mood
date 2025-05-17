@@ -34,7 +34,8 @@ class CustomInput extends StatelessWidget {
             hintText: "Nickname",
             hintStyle: GoogleFonts.urbanist(
                 fontSize: 32.sp, fontWeight: FontWeight.w500),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+            contentPadding:
+                const EdgeInsetsDirectional.symmetric(horizontal: 10),
             border: InputBorder.none,
             focusedBorder: InputBorder.none,
             enabledBorder: InputBorder.none),

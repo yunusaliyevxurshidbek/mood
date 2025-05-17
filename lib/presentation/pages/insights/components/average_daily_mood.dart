@@ -18,7 +18,8 @@ class AverageDailyMood extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      padding:
+          const EdgeInsetsDirectional.symmetric(horizontal: 20, vertical: 16),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.r),
           color: context.colors.onPrimary),

@@ -14,7 +14,8 @@ class CardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(left: 20, right: 24, bottom: 15, top: 15),
+      padding: const EdgeInsetsDirectional.only(
+          start: 20, bottom: 15, top: 15),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         border: Border.all(

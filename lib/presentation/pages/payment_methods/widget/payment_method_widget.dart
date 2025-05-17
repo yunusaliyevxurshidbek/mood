@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 // import 'package:flutter/material.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'package:google_fonts/google_fonts.dart';
@@ -14,7 +15,7 @@
 //   @override
 //   Widget build(BuildContext context) {
 //     return Container(
-//       padding: const EdgeInsets.only(left: 20, right: 24, bottom: 15, top: 15),
+//       padding: const EdgeInsetsDirectional.only(start: 20, right: 24, bottom: 15, top: 15),
 //       decoration: BoxDecoration(
 //         borderRadius: BorderRadius.circular(8),
 //         border: Border.all(

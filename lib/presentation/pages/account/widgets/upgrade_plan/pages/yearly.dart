@@ -103,7 +103,7 @@ class _YearlyState extends State<Yearly> {
         ),
         Expanded(
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 24),
             color: Color(0xFFFFFFFF),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,

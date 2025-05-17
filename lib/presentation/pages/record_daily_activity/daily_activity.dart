@@ -52,7 +52,8 @@ class _DailyActivityState extends State<DailyActivity> {
       body: Stack(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: 24, vertical: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -92,7 +93,8 @@ class _DailyActivityState extends State<DailyActivity> {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 16),
               color: context.colors.onPrimary,
               child: BlocConsumer<DailyActivityBloc, DailyActivityState>(
                 listener: (context, state) {

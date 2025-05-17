@@ -50,9 +50,11 @@ class _CustomMoodState extends State<CustomMood> {
       body: Stack(
         children: [
           SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: 24, vertical: 8),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 16, vertical: 20),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8.r),
                 color: context.colors.onPrimary,
@@ -151,7 +153,8 @@ class _CustomMoodState extends State<CustomMood> {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 16),
               color: const Color(0xFFFFFFFF),
               child: GestureDetector(
                 onTap: () {

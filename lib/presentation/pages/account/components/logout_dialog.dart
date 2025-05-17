@@ -14,7 +14,8 @@ class LogoutDialog extends StatelessWidget {
     return Container(
       height: 290,
       width: 1.sw,
-      padding: const EdgeInsets.only(left: 24, right: 24, bottom: 24),
+      padding:
+          const EdgeInsetsDirectional.only(start: 24, end: 24, bottom: 24),
       decoration: const BoxDecoration(
           borderRadius: BorderRadius.only(
               topLeft: Radius.circular(8), topRight: Radius.circular(8)),

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:mood_tracker/core/services/log_service.dart';
 import 'package:mood_tracker/data/models/daily_activity_model.dart';

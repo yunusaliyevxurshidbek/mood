@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class SetupState {
   final int currentStep;
   final String? errorMessage;

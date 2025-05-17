@@ -67,7 +67,8 @@ class _RingtoneListPageState extends State<RingtoneListPage> {
         backgroundColor: context.colors.onSecondary,
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        padding:
+            EdgeInsetsDirectional.symmetric(horizontal: 16.w, vertical: 8.h),
         child: ListView.separated(
           itemCount: ringtones.length,
           separatorBuilder: (_, __) =>

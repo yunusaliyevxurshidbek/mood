@@ -144,7 +144,7 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
                   child: Opacity(
                     opacity: isCameraPressed ? 0.7 : 1.0,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(
+                      padding: const EdgeInsetsDirectional.symmetric(
                           horizontal: 30, vertical: 10),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12.r),
@@ -170,7 +170,7 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
                   child: Opacity(
                     opacity: isGalleryPressed ? 0.7 : 1.0,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(
+                      padding: const EdgeInsetsDirectional.symmetric(
                           horizontal: 30, vertical: 10),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12.r),
@@ -363,7 +363,8 @@ class _PersonalInfoWidgetState extends State<PersonalInfoWidget> {
         ),
         const SizedBox(height: 10),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+          padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: 20, vertical: 18),
           decoration: BoxDecoration(
             color: const Color(0xFFFAFAFA),
             borderRadius: BorderRadius.circular(10),

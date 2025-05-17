@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class MoodChartData {
   final String mood;
   final DateTime date;

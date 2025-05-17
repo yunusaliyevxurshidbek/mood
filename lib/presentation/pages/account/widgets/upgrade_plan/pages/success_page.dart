@@ -17,7 +17,8 @@ class _SuccessPageState extends State<SuccessPage> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(left: 24, right: 24, top: 60, bottom: 10),
+      padding: const EdgeInsetsDirectional.only(
+          start: 24, top: 60, bottom: 10),
       color: Color(0xFFFFFFFF),
       child: Stack(
         children: [
@@ -97,7 +98,8 @@ class _SuccessPageState extends State<SuccessPage> {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 16),
               color: Color(0xFFFFFFFF),
               child: GestureDetector(
                 onTap: () {

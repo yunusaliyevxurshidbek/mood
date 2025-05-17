@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 abstract class AuthRepository {
   Future<void> signUp({
     required String email,

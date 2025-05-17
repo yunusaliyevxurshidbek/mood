@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class SplashState {
   final int currentPage;
 

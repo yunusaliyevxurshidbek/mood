@@ -26,7 +26,7 @@ class MoodListItem extends StatelessWidget {
                     height: 60,
                   ),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20.sp),
+                    padding: EdgeInsetsDirectional.symmetric(horizontal: 20.sp),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,7 +53,7 @@ class MoodListItem extends StatelessWidget {
               Row(
                 children: <Widget>[
                   Padding(
-                    padding: const EdgeInsets.only(right: 16),
+                    padding: const EdgeInsetsDirectional.only(end: 16),
                     child: InkWell(
                       child: SvgPicture.asset("assets/icons/share.svg"),
                     ),

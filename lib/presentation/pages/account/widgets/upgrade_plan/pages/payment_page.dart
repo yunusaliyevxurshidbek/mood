@@ -52,7 +52,8 @@ class _PaymentPageState extends State<PaymentPage> {
         surfaceTintColor: const Color(0xffF5F5F5),
         backgroundColor: const Color(0xffF5F5F5),
         leading: Padding(
-          padding: const EdgeInsets.only(left: 24, top: 15, bottom: 15),
+          padding:
+              const EdgeInsetsDirectional.only(start: 24, top: 15, bottom: 15),
           child: GestureDetector(
             onTap: () {
               callSubscriptionPages();
@@ -75,7 +76,7 @@ class _PaymentPageState extends State<PaymentPage> {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 24),
+            padding: const EdgeInsetsDirectional.only(end: 24),
             child: InkWell(
               child: SvgPicture.asset("assets/icons/plus.svg"),
             ),
@@ -85,8 +86,8 @@ class _PaymentPageState extends State<PaymentPage> {
       body: Stack(
         children: [
           ListView.builder(
-            padding:
-                const EdgeInsets.only(left: 24, top: 24, right: 24, bottom: 80),
+            padding: const EdgeInsetsDirectional.only(
+                start: 24, top: 24, bottom: 80),
             itemCount: CardData.cards.length,
             itemBuilder: (context, index) {
               final card = CardData.cards[index];
@@ -110,7 +111,8 @@ class _PaymentPageState extends State<PaymentPage> {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 16),
               color: Color(0xFFFFFFFF),
               child: GestureDetector(
                 onTap: () {

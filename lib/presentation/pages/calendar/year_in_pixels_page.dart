@@ -53,7 +53,8 @@ class _YearInPixelsPageState extends State<YearInPixelsPage> {
         return Container(
           width: MediaQuery.of(context).size.width - 48,
           height: MediaQuery.of(context).size.height,
-          margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+          margin: const EdgeInsetsDirectional.symmetric(
+              horizontal: 24, vertical: 20),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: Colors.white,

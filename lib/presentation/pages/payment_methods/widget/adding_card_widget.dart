@@ -68,7 +68,8 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
               ),
             ),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 20, vertical: 10),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
                 color: context.colors.outline,
@@ -112,7 +113,8 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
               ),
             ),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 20, vertical: 10),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
                 color: context.colors.outline,
@@ -151,7 +153,7 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(
+                    padding: const EdgeInsetsDirectional.symmetric(
                         horizontal: 20, vertical: 10),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
@@ -195,7 +197,7 @@ class _AddingCardWidgetState extends State<AddingCardWidget> {
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(
+                    padding: const EdgeInsetsDirectional.symmetric(
                         horizontal: 20, vertical: 10),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),

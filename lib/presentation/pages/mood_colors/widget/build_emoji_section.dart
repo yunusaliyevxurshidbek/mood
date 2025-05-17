@@ -17,7 +17,8 @@ Widget buildEmojiSection(
         GestureDetector(
           onTap: onTap,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
+            padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: 10, vertical: 20),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8.r),
               color: context.colors.onPrimary,

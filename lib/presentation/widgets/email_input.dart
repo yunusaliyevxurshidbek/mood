@@ -34,8 +34,8 @@ class EmailInput extends StatelessWidget {
             onChanged: onChanged,
             decoration: InputDecoration(
                 prefixIcon: Padding(
-                  padding:
-                      const EdgeInsets.only(right: 10, top: 15, bottom: 15),
+                  padding: const EdgeInsetsDirectional.only(
+                      end: 10, top: 15, bottom: 15),
                   child: SvgPicture.asset(
                     "assets/icons/email.svg",
                     height: 20,
@@ -44,7 +44,8 @@ class EmailInput extends StatelessWidget {
                 hintText: "Email",
                 hintStyle: GoogleFonts.urbanist(
                     fontSize: 14.sp, fontWeight: FontWeight.w500),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                contentPadding:
+                    const EdgeInsetsDirectional.symmetric(horizontal: 10),
                 border: InputBorder.none,
                 focusedBorder: InputBorder.none,
                 enabledBorder: InputBorder.none),

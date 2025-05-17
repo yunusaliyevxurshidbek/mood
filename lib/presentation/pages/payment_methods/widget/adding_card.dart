@@ -25,7 +25,8 @@ class _AddingCardState extends State<AddingCard> {
       appBar: AppBar(
         backgroundColor: context.colors.onPrimary,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 24, top: 15, bottom: 15),
+          padding:
+              const EdgeInsetsDirectional.only(start: 24, top: 15, bottom: 15),
           child: InkWell(
             onTap: () {
               Navigator.pop(context);
@@ -49,7 +50,7 @@ class _AddingCardState extends State<AddingCard> {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 24),
+            padding: const EdgeInsetsDirectional.only(end: 24),
             child: InkWell(
               child: SvgPicture.asset("assets/icons/scan.svg"),
             ),

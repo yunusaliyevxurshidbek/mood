@@ -54,7 +54,8 @@ class Auth extends StatelessWidget {
         },
         child: Container(
           width: 1.sw,
-          padding: const EdgeInsets.only(left: 24, right: 24, top: 30),
+          padding:
+              const EdgeInsetsDirectional.only(start: 24, end: 24, top: 30),
           child: SingleChildScrollView(
             child: Column(
               spacing: 10,

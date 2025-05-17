@@ -43,7 +43,8 @@ class _MonthlyCalendarPageState extends State<MonthlyCalendarPage> {
   Widget build(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width - 48,
-      margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      margin:
+          const EdgeInsetsDirectional.symmetric(horizontal: 24, vertical: 20),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,

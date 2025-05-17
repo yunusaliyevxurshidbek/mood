@@ -41,8 +41,8 @@ class AddMoreDetailsView extends StatelessWidget {
           return Stack(
             children: [
               Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: 24, vertical: 8),
                 child: SingleChildScrollView(
                   child: Column(
                     spacing: 20,
@@ -74,7 +74,7 @@ class AddMoreDetailsView extends StatelessWidget {
                             constraints: const BoxConstraints(
                               minHeight: 80,
                             ),
-                            padding: const EdgeInsets.symmetric(
+                            padding: const EdgeInsetsDirectional.symmetric(
                                 horizontal: 20, vertical: 16),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(10.r),
@@ -155,7 +155,7 @@ class AddMoreDetailsView extends StatelessWidget {
                               }
                             },
                             child: Container(
-                              padding: const EdgeInsets.symmetric(
+                              padding: const EdgeInsetsDirectional.symmetric(
                                   horizontal: 20, vertical: 16),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8.r),
@@ -268,8 +268,9 @@ class AddMoreDetailsView extends StatelessWidget {
                                         PickImageEvent(ImageSource.camera));
                                   },
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 20, vertical: 16),
+                                    padding:
+                                        const EdgeInsetsDirectional.symmetric(
+                                            horizontal: 20, vertical: 16),
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(8.r),
                                       color: context.colors.onSecondary,
@@ -305,8 +306,9 @@ class AddMoreDetailsView extends StatelessWidget {
                                         PickImageEvent(ImageSource.gallery));
                                   },
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 20, vertical: 16),
+                                    padding:
+                                        const EdgeInsetsDirectional.symmetric(
+                                            horizontal: 20, vertical: 16),
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(8.r),
                                       color: context.colors.onSecondary,
@@ -348,8 +350,8 @@ class AddMoreDetailsView extends StatelessWidget {
                 right: 0,
                 bottom: 0,
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                  padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: 24, vertical: 16),
                   color: context.colors.onPrimary,
                   child: BlocBuilder<AddMoreDetailsBloc, AddMoreDetailsState>(
                     builder: (context, state) {

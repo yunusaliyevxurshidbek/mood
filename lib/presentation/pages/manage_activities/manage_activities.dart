@@ -20,7 +20,8 @@ class ManageActivities extends StatelessWidget {
         surfaceTintColor: const Color(0xffF5F5F5),
         backgroundColor: const Color(0xffF5F5F5),
         leading: Padding(
-          padding: const EdgeInsets.only(left: 24, top: 15, bottom: 15),
+          padding:
+              const EdgeInsetsDirectional.only(start: 24, top: 15, bottom: 15),
           child: GestureDetector(
             onTap: () {
               Navigator.pop(context);
@@ -43,7 +44,7 @@ class ManageActivities extends StatelessWidget {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 24),
+            padding: const EdgeInsetsDirectional.only(end: 24),
             child: InkWell(
               onTap: () {
                 showModalBottomSheet(
@@ -60,7 +61,8 @@ class ManageActivities extends StatelessWidget {
         ],
       ),
       body: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+        padding:
+            const EdgeInsetsDirectional.symmetric(horizontal: 24, vertical: 8),
         decoration: BoxDecoration(
           color: context.colors.onSecondary,
         ),
@@ -76,7 +78,8 @@ class ManageActivities extends StatelessWidget {
                         builder: (context) => OnActivityPressed()));
               },
               child: Container(
-                padding: const EdgeInsets.only(left: 16, top: 8, bottom: 8),
+                padding: const EdgeInsetsDirectional.only(
+                    start: 16, top: 8, bottom: 8),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8.r),
                   color: context.colors.onPrimary,

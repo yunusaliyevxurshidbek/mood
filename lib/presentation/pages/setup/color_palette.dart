@@ -79,8 +79,8 @@ class _ColorPaletteState extends State<ColorPalette> {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: snapshot.data!
                           .map((svg) => Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 4),
+                                padding: const EdgeInsetsDirectional.symmetric(
+                                    horizontal: 4),
                                 child: SvgPicture.string(
                                   svg,
                                   width: 0.12.sw,
@@ -130,7 +130,7 @@ class _ColorPaletteState extends State<ColorPalette> {
                             children: [
                               Container(
                                 margin: const EdgeInsets.only(bottom: 10),
-                                padding: const EdgeInsets.symmetric(
+                                padding: const EdgeInsetsDirectional.symmetric(
                                     horizontal: 16, vertical: 20),
                                 decoration: BoxDecoration(
                                   color: Colors.white,

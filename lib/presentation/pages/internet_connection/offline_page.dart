@@ -17,7 +17,8 @@ class _OfflinePageState extends State<OfflinePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        padding:
+            const EdgeInsetsDirectional.symmetric(horizontal: 24, vertical: 16),
         child: Column(
           children: [
             Expanded(

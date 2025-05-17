@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class DeviceModel {
   final String deviceId;
   final String deviceModel;

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:equatable/equatable.dart';
 import 'package:mood_tracker/data/models/insight_models/average_daily_mood_model.dart';
 

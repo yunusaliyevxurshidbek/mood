@@ -31,7 +31,8 @@ class _TermsServiceState extends State<TermsService> {
         ),
         centerTitle: true,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 24, top: 15, bottom: 15),
+          padding:
+              const EdgeInsetsDirectional.only(start: 24, top: 15, bottom: 15),
           child: GestureDetector(
             onTap: () {
               Navigator.pop(context);
@@ -45,7 +46,7 @@ class _TermsServiceState extends State<TermsService> {
         ),
       ),
       body: const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+        padding: EdgeInsetsDirectional.symmetric(horizontal: 24, vertical: 8),
         child: TermsServiceWidget(),
       ),
     );

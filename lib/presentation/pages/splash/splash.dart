@@ -40,8 +40,8 @@ class Splash extends StatelessWidget {
                     children: <Widget>[
                       Container(
                         width: 0.6.sw,
-                        padding:
-                            const EdgeInsets.only(left: 10, right: 10, top: 12),
+                        padding: const EdgeInsetsDirectional.only(
+                            start: 10, end: 10, top: 12),
                         clipBehavior: Clip.hardEdge,
                         decoration: const BoxDecoration(
                             image: DecorationImage(
@@ -98,8 +98,9 @@ class Splash extends StatelessWidget {
                               itemCount: splash.length,
                               itemBuilder: (context, index) {
                                 return Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 24),
+                                  padding:
+                                      const EdgeInsetsDirectional.symmetric(
+                                          horizontal: 24),
                                   child: Column(
                                     children: <Widget>[
                                       Text(
@@ -164,7 +165,8 @@ class Splash extends StatelessWidget {
             ),
             extendBody: true,
             bottomNavigationBar: Container(
-              padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
+              padding: const EdgeInsetsDirectional.only(
+                  start: 24, end: 24, bottom: 36),
               child: state.currentPage == 2
                   ? CustomButton(
                       text: "Let's Get Started",

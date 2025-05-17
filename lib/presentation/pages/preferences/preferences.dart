@@ -23,7 +23,7 @@ class Preferences extends StatelessWidget {
         ),
         centerTitle: true,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 15),
+          padding: const EdgeInsetsDirectional.only(start: 15),
           child: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
@@ -33,7 +33,7 @@ class Preferences extends StatelessWidget {
         ),
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+        padding: EdgeInsetsDirectional.symmetric(horizontal: 24, vertical: 8),
         child: PreferencesWidget(),
       ),
     );

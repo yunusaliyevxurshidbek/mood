@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import '../../models/card_model.dart';
 
 class CardData {

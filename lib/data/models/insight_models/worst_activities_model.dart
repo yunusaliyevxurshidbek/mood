@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class WorstActivitiesModel {
   final String emoji;
   final String label;

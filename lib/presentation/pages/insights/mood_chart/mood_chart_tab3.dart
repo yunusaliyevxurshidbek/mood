@@ -40,7 +40,8 @@ class _MoodChartTab3State extends State<MoodChartTab3> {
         ),
         color: context.colors.onPrimary,
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+      padding:
+          const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 5),
       child: Column(
         spacing: 20,
         children: [

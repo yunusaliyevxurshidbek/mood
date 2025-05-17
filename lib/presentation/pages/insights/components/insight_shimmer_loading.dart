@@ -41,7 +41,8 @@ Widget insightShimmerLoading(BuildContext context) {
                           double height = (60 + random.nextInt(60)).toDouble();
                           return Expanded(
                             child: Container(
-                              margin: const EdgeInsets.symmetric(horizontal: 4),
+                              margin: const EdgeInsetsDirectional.symmetric(
+                                  horizontal: 4),
                               height: height.toDouble(),
                               decoration: BoxDecoration(
                                 color: Colors.white,

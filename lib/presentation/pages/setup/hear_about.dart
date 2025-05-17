@@ -70,7 +70,7 @@ class HearAbout extends StatelessWidget {
                                     : context.colors.dividerLight,
                               ),
                             ),
-                            padding: const EdgeInsets.symmetric(
+                            padding: const EdgeInsetsDirectional.symmetric(
                               horizontal: 16,
                               vertical: 12,
                             ),
@@ -84,8 +84,9 @@ class HearAbout extends StatelessWidget {
                                       width: 60,
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 20),
+                                      padding:
+                                          const EdgeInsetsDirectional.symmetric(
+                                              horizontal: 20),
                                       child: Text(
                                         social.name,
                                         textAlign: TextAlign.center,

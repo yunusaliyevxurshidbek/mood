@@ -73,7 +73,7 @@ class _SignInState extends State<SignIn> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 15),
+          padding: const EdgeInsetsDirectional.only(start: 15),
           child: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () => context.pop(true),
@@ -109,7 +109,7 @@ class _SignInState extends State<SignIn> {
           }
         },
         child: SingleChildScrollView(
-          padding: EdgeInsets.only(left: 24.sp, right: 24.sp),
+          padding: EdgeInsetsDirectional.only(start: 24.sp, end: 24.sp),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -211,7 +211,8 @@ class _SignInState extends State<SignIn> {
                 children: <Widget>[
                   const Expanded(child: Divider()),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    padding:
+                        const EdgeInsetsDirectional.symmetric(horizontal: 10),
                     child: Text(
                       "or continue with",
                       style: GoogleFonts.urbanist(
@@ -270,7 +271,8 @@ class _SignInState extends State<SignIn> {
         ),
       ),
       bottomNavigationBar: Container(
-        padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
+        padding:
+            const EdgeInsetsDirectional.only(start: 24, end: 24, bottom: 36),
         child: CustomButton(
           onClick: () async {
             if (isChecked) {

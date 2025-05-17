@@ -26,7 +26,8 @@ class _HomeState extends State<Home> {
         backgroundColor: context.colors.onSecondary,
         surfaceTintColor: context.colors.onSecondary,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 20, top: 10, bottom: 5),
+          padding:
+              const EdgeInsetsDirectional.only(start: 20, top: 10, bottom: 5),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(100),
             child: Image.asset(
@@ -45,7 +46,7 @@ class _HomeState extends State<Home> {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 24),
+            padding: const EdgeInsetsDirectional.only(end: 24),
             child: InkWell(
               child: SvgPicture.asset("assets/icons/search.svg"),
             ),
@@ -54,7 +55,8 @@ class _HomeState extends State<Home> {
       ),
       body: ListView.builder(
           itemCount: 1,
-          padding: const EdgeInsets.only(left: 24, right: 24, top: 10),
+          padding:
+              const EdgeInsetsDirectional.only(start: 24, end: 24, top: 10),
           itemBuilder: (content, index) {
             return Column(
               children: <Widget>[

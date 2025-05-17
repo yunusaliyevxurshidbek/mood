@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class AverageDailyMoodModel {
   final String date;
   final String mood;

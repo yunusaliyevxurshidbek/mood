@@ -34,7 +34,7 @@ class _FaqFilterButtonsState extends State<FaqFilterButtons> {
               child: Container(
                 height: 42,
                 alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsetsDirectional.symmetric(horizontal: 20),
                 decoration: BoxDecoration(
                   color: selectedIndex == index
                       ? context.colors.primary

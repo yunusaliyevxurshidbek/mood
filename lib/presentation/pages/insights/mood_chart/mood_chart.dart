@@ -107,9 +107,9 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
         children: [
           Container(
             width: 1.sw - 48,
-            padding: const EdgeInsets.only(
-              left: 16,
-              right: 16,
+            padding: const EdgeInsetsDirectional.only(
+              start: 16,
+              end: 16,
               top: 16,
             ),
             decoration: BoxDecoration(
@@ -150,8 +150,8 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
                             child: GestureDetector(
                               onTap: () => _topTabController.animateTo(index),
                               child: Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 2),
+                                margin: const EdgeInsetsDirectional.symmetric(
+                                    horizontal: 2),
                                 height: 32,
                                 decoration: BoxDecoration(
                                   color: isSelected
@@ -235,7 +235,7 @@ class MoodChartState extends State<MoodChart> with TickerProviderStateMixin {
 
           //! week_navigator:
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 16),
             child: getNavigatorWidget(context),
           ),
 

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import '../../../data/models/insight_models/average_daily_mood_model.dart';
 
 abstract class MoodDataState {}

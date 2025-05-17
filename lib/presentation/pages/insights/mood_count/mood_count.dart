@@ -137,7 +137,8 @@ class _MoodCountState extends State<MoodCount> with TickerProviderStateMixin {
                     return GestureDetector(
                       onTap: () => _topTabController.animateTo(index),
                       child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 2),
+                        margin: const EdgeInsetsDirectional.symmetric(
+                            horizontal: 2),
                         height: 32,
                         decoration: BoxDecoration(
                           color: isSelected

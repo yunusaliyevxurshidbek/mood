@@ -38,7 +38,8 @@ class PasswordInput extends StatelessWidget {
             onChanged: onChanged,
             decoration: InputDecoration(
               prefixIcon: Padding(
-                padding: const EdgeInsets.only(right: 10, top: 12, bottom: 12),
+                padding: const EdgeInsetsDirectional.only(
+                    end: 10, top: 12, bottom: 12),
                 child: SvgPicture.asset(
                   "assets/icons/lock.svg",
                   height: 24,
@@ -47,7 +48,8 @@ class PasswordInput extends StatelessWidget {
               hintText: "Password",
               hintStyle: GoogleFonts.urbanist(
                   fontSize: 14.sp, fontWeight: FontWeight.w500),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+              contentPadding:
+                  const EdgeInsetsDirectional.symmetric(horizontal: 10),
               border: InputBorder.none,
               focusedBorder: InputBorder.none,
               enabledBorder: InputBorder.none,

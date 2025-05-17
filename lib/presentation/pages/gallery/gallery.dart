@@ -31,7 +31,7 @@ class Gallery extends StatelessWidget {
           ),
           centerTitle: true,
           leading: Padding(
-            padding: const EdgeInsets.only(left: 15),
+            padding: const EdgeInsetsDirectional.only(start: 15),
             child: IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: () {
@@ -41,7 +41,7 @@ class Gallery extends StatelessWidget {
           ),
           actions: [
             Padding(
-              padding: const EdgeInsets.only(right: 24),
+              padding: const EdgeInsetsDirectional.only(end: 24),
               child: InkWell(
                 child: SvgPicture.asset("assets/icons/search.svg"),
               ),
@@ -56,7 +56,8 @@ class Gallery extends StatelessWidget {
               );
             }
             return Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 24, vertical: 8),
               child: ListView.builder(
                 itemCount: posts.length,
                 itemBuilder: (context, index) {

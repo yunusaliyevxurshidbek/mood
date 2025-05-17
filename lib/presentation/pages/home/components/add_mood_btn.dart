@@ -49,8 +49,8 @@ class _AddMoodButtonState extends State<AddMoodButton> {
                       topRight: Radius.circular(24)),
                   color: Colors.white,
                 ),
-                padding: const EdgeInsets.only(
-                    left: 24, right: 24, top: 10, bottom: 20),
+                padding: const EdgeInsetsDirectional.only(
+                    start: 24, end: 24, top: 10, bottom: 20),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: <Widget>[
@@ -80,7 +80,8 @@ class _AddMoodButtonState extends State<AddMoodButton> {
                             width: 24,
                           ),
                           Padding(
-                            padding: const EdgeInsets.only(left: 10),
+                            padding:
+                                const EdgeInsetsDirectional.only(start: 10),
                             child: Text(
                               "Today",
                               style: GoogleFonts.urbanist(
@@ -114,7 +115,8 @@ class _AddMoodButtonState extends State<AddMoodButton> {
                                 Colors.black, BlendMode.srcIn),
                           ),
                           Padding(
-                            padding: const EdgeInsets.only(left: 10),
+                            padding:
+                                const EdgeInsetsDirectional.only(start: 10),
                             child: Text(
                               "Select Date",
                               style: GoogleFonts.urbanist(

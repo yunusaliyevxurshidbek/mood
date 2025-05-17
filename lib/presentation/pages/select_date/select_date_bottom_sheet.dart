@@ -23,7 +23,8 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+      padding:
+          const EdgeInsetsDirectional.symmetric(horizontal: 24, vertical: 8),
       decoration: BoxDecoration(
         color: context.colors.onPrimary,
         borderRadius: BorderRadius.only(
@@ -135,7 +136,7 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
                   },
                   child: Container(
                     alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(
+                    padding: const EdgeInsetsDirectional.symmetric(
                         horizontal: 20, vertical: 15),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(100),
@@ -182,7 +183,7 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
                   },
                   child: Container(
                     alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(
+                    padding: const EdgeInsetsDirectional.symmetric(
                         horizontal: 20, vertical: 15),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(100),

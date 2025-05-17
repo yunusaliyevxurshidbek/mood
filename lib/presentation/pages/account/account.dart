@@ -25,7 +25,8 @@ class _AccountState extends State<Account> {
         surfaceTintColor: const Color(0xffF5F5F5),
         backgroundColor: const Color(0xffF5F5F5),
         leading: Padding(
-          padding: const EdgeInsets.only(left: 20, top: 10, bottom: 5),
+          padding:
+              const EdgeInsetsDirectional.only(start: 20, top: 10, bottom: 5),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(100),
             child: Image.asset(
@@ -44,7 +45,7 @@ class _AccountState extends State<Account> {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 24),
+            padding: const EdgeInsetsDirectional.only(end: 24),
             child: InkWell(
               child: SvgPicture.asset("assets/icons/dots.svg"),
             ),

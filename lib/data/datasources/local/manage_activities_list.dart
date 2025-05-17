@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 final List<Map<String, dynamic>> activities = [
   {"title": "Emotions", "count": 20, "selected": true},
   {"title": "Work", "count": 8, "selected": true},

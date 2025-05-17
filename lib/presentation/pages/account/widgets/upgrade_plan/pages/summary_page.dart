@@ -39,7 +39,8 @@ class _SummaryPageState extends State<SummaryPage> {
         ),
         centerTitle: true,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 24, top: 15, bottom: 15),
+          padding:
+              const EdgeInsetsDirectional.only(start: 24, top: 15, bottom: 15),
           child: GestureDetector(
             onTap: () {
               callPaymentPage();
@@ -57,8 +58,8 @@ class _SummaryPageState extends State<SummaryPage> {
           Expanded(
             child: SingleChildScrollView(
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: 24, vertical: 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -160,8 +161,8 @@ class _SummaryPageState extends State<SummaryPage> {
                     ),
                     const SizedBox(height: 8),
                     Container(
-                      padding:
-                          const EdgeInsets.only(left: 10, bottom: 12, top: 12),
+                      padding: const EdgeInsetsDirectional.only(
+                          start: 10, bottom: 12, top: 12),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(

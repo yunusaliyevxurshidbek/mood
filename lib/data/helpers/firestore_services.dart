@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:mood_tracker/data/models/activity.dart';
 import 'package:mood_tracker/data/models/activity_item.dart';
+import 'package:mood_tracker/data/models/color.dart';
+import 'package:mood_tracker/data/models/colors.dart';
 
-import '../models/color.dart';
-import '../models/colors.dart';
 import '../models/imoji.dart';
 import '../models/imoji_item.dart';
 import '../models/social.dart';
@@ -49,12 +49,12 @@ class FirestoreServices {
     });
   }
 
-  Stream<List<Colors>> getColors() {
+  Stream<List<ColorsModel>> getColors() {
     return _colorCollection.orderBy("order").snapshots().map((snapshot) {
       return snapshot.docs.map((doc) {
         Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
 
-        return Colors(
+        return ColorsModel(
             id: doc.id,
             name: data['name'],
             isPerimium: data['is_perimium'] ?? false);

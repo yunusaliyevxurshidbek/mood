@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import '../../../data/models/insight_models/activity_count.dart';
 
 abstract class FilteredActivityCountState {}

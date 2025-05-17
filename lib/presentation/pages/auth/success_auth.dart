@@ -83,7 +83,8 @@ class SuccessAuth extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: Container(
-        padding: const EdgeInsets.only(left: 24, right: 24, bottom: 36),
+        padding:
+            const EdgeInsetsDirectional.only(start: 24, end: 24, bottom: 36),
         child: GestureDetector(
           onTap: () {
             context.go("/");

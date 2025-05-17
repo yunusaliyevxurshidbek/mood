@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 List<Map<String, dynamic>> splash = [
   {
     "title": "Welcome to Lumio - Track Your Daily Moods",

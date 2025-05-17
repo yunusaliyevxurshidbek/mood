@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import '../../../data/models/insight_models/mood_chart_data_model.dart';
 
 abstract class MoodChartBlocState {}

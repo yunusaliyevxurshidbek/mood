@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class BestActivitiesModel {
   final String emoji;
   final String label;

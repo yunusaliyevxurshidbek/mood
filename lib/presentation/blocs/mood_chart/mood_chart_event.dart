@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 abstract class MoodChartEvent {}
 
 class LoadMoodData extends MoodChartEvent {
