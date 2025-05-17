@@ -6,22 +6,34 @@ import 'package:intl/intl.dart';
 import 'package:mood_tracker/core/services/log_service.dart';
 import 'package:mood_tracker/data/repositories/daily_activity_emojis.dart';
 import '../../../data/models/daily_activity_category_model.dart';
+import '../../../data/repositories/date_repository.dart';
 import 'daily_activity_event.dart';
 import 'daily_activity_state.dart';
 
 
 class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
-  DailyActivityBloc() : super(DailyActivityInitial()) {
+  final DateRepository dateRepository;
+
+  DailyActivityBloc({required this.dateRepository}) : super(DailyActivityInitial()) {
     on<LoadCategories>(_onLoadCategories);
     on<ToggleCategoryExpansion>(_onToggleCategoryExpansion);
     on<ToggleEmojiSelection>(_onToggleEmojiSelection);
     on<SaveSelectedEmojis>(_onSaveSelectedEmojis);
+    on<DateSelected>(_onDateSelected);
 
   }
 
   final Map<String, bool> _expandedStates = {};
   final Set<String> _selectedEmojis = {};
 
+  void _onDateSelected(DateSelected event, Emitter<DailyActivityState> emit) {
+    dateRepository.setSelectedDate(event.date);
+
+    if (state is DailyActivityLoaded) {
+      final currentState = state as DailyActivityLoaded;
+      emit(currentState.copyWith(selectedDate: event.date));
+    }
+  }
   Future<void> _onLoadCategories(
       LoadCategories event,
       Emitter<DailyActivityState> emit,
@@ -33,6 +45,7 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
         categories: categories,
         expandedStates: _expandedStates,
         selectedEmojis: _selectedEmojis,
+        selectedDate: dateRepository.selectedDate,
       ));
     } catch (e) {
       emit(DailyActivityError(error: e.toString()));
@@ -89,7 +102,8 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
       try {
         await _saveToFirebase(
             currentState.selectedEmojis,
-            currentState.categories
+            currentState.categories,
+          currentState.selectedDate,
         );
         emit(currentState.copyWith(
           isSaving: false,
@@ -106,8 +120,12 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
 
   Future<void> _saveToFirebase(
       Set<String> selectedEmojis,
-      List<EmojiCategoryModel> categories
+      List<EmojiCategoryModel> categories,
+      DateTime? selectedDate,
       ) async {
+    final saveDate = selectedDate ?? DateTime.now();
+    final dateString = DateFormat('yyyy-MM-dd').format(saveDate);
+
     try {
       User? user = FirebaseAuth.instance.currentUser;
       if (user == null) throw Exception("User not logged in!");
@@ -116,8 +134,6 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
           .collection('users')
           .doc(user.uid)
           .collection('daily_activity');
-
-      final currentDateString = DateFormat('yyyy-MM-dd').format(DateTime.now());
 
       final selectedEmojiDetails = <Map<String, dynamic>>[];
 
@@ -146,7 +162,7 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
             'emoji_text': emoji.text,
             'emoji_icon': emoji.icon,
             'category_name': category.categoryName,
-            'date': currentDateString,
+            'date': dateString,
           });
         } catch (e) {
           LogService.w("Error processing emoji $emojiKey: $e");
@@ -158,9 +174,9 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
         throw Exception("No valid emojis to save");
       }
 
-      await dailyActivityRef.doc(currentDateString).set({
+      await dailyActivityRef.doc(dateString).set({
         'emojis': selectedEmojiDetails,
-        'date': currentDateString,
+        'date': dateString,
       }, SetOptions(merge: true));
 
       LogService.w("Successfully saved ${selectedEmojiDetails.length} emojis");
@@ -170,4 +186,3 @@ class DailyActivityBloc extends Bloc<DailyActivityEvent, DailyActivityState> {
     }
   }
 }
-

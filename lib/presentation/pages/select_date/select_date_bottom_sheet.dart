@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
+import 'package:mood_tracker/core/services/log_service.dart';
 
 import '../../../core/services/select_day_format_date.dart';
+import '../../blocs/daily_activity/daily_activity_bloc.dart';
+import '../../blocs/daily_activity/daily_activity_event.dart';
 
 class SelectDateBottomSheet extends StatefulWidget {
   @override
@@ -14,7 +18,7 @@ class SelectDateBottomSheet extends StatefulWidget {
 
 class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
   DateTime _selectedDate = DateTime.now();
-  DateTime _currentMonth = DateTime(2025, 04, 16);
+  DateTime _currentMonth = DateTime.now();
 
   @override
   Widget build(BuildContext context) {
@@ -155,14 +159,28 @@ class _DatePickerBottomSheetState extends State<SelectDateBottomSheet> {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(100),
                   onTap: () {
-                    final formattedDate = formatDate(_selectedDate);
-                    const thatText = "that";
+                    // _selectedDate bu UI’da tanlangan DateTime
+                    final sel = _selectedDate;
+                    if (sel == null) return;
 
-                    context.go("/feeling_selection_page", extra: {
-                      'selectedDate': formattedDate,
-                      'tag': thatText,
-                    });
+                    // yil‑oy‑kun qismini oling
+                    final picked = DateTime(sel.year, sel.month, sel.day);
+
+                    // BLoC’ga yuboring (agar kerak bo‘lsa)
+                    context.read<DailyActivityBloc>().add(DateSelected(picked));
+                    LogService.i("Selected Date: $picked");
+
+                    // FeelingSelection sahifasiga push qiling,
+//    bu gal ham DateTime obyekt va teg bilan
+                    context.go(
+                      "/feeling_selection",
+                      extra: <String, dynamic>{
+                        'selectedDate': picked,
+                        'tag': 'picked',  // o‘zingiz xohlagan matn, masalan “that”
+                      },
+                    );
                   },
+
 
                   child: Container(
                     alignment: Alignment.center,

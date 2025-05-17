@@ -5,9 +5,11 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mood_tracker/presentation/blocs/account_security/deactivate_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/auth/auth_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/average_daily_mood/average_daily_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/calendar/calendar_bloc.dart';
+import 'package:mood_tracker/presentation/blocs/daily_activity/daily_activity_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/feeling_seelction/feeling_selection_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/forgot_password/forgot_bloc.dart';
 import 'package:mood_tracker/presentation/blocs/internet_connection/connectivity_cubit.dart';
@@ -30,6 +32,7 @@ import 'core/services/notification_service.dart';
 import 'data/repositories/auth_repository_impl.dart';
 import 'data/repositories/check_user_login.dart';
 import 'core/services/theme_mode_type.dart';
+import 'data/repositories/date_repository.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 
@@ -57,43 +60,54 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeManager = Provider.of<ThemeManager>(context);
 
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (context) => AuthBloc(authRepository)),
-        BlocProvider(create: (_) => SplashBloc()),
-        BlocProvider(
-            create: (_) => SignInBloc(authRepository: AuthRepositoryImpl())),
-        BlocProvider(
-            create: (_) => SignUpBloc(authRepository: AuthRepositoryImpl())),
-        BlocProvider(create: (_) => SetupBloc()),
-        BlocProvider(create: (_) => ForgotPasswordBloc()),
-        BlocProvider(create: (_) => PersonalInfoCubit()..fetchUserData()),
-        BlocProvider(create: (_) => VolumeCubit()),
-        BlocProvider(create: (_) => FeelingSelectionBloc()),
-        BlocProvider(create: (_) => AverageDailyBloc()),
-        BlocProvider(create: (_) => CalendarBloc()),
-        BlocProvider(create: (_) => StreakCountBloc()),
-        BlocProvider(create: (context) => ConnectivityCubit()),
-      ],
-      child: ScreenUtilInit(
-        designSize: const Size(430, 932),
-        builder: (_, child) {
-          return BlocBuilder<ConnectivityCubit, ConnectivityStatus>(
-            builder: (context,connectivityState) {
-              return MaterialApp.router(
-                routerConfig: router,
-                debugShowCheckedModeBanner: false,
-                theme: AppTheme.light,
-                darkTheme: AppTheme.dark,
-                // themeMode: themeManager.materialThemeMode,
-                themeMode: ThemeMode.light,
-                builder: (context,child) {
-                  return ConnectivityWrapper(child: child ?? Container());
-                },
-              );
-            }
-          );
-        },
+    return RepositoryProvider(
+      create: (context) => DateRepository(),
+
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (context) => AuthBloc(authRepository)),
+          BlocProvider(create: (_) => SplashBloc()),
+          BlocProvider(
+              create: (_) => SignInBloc(authRepository: AuthRepositoryImpl())),
+          BlocProvider(
+              create: (_) => SignUpBloc(authRepository: AuthRepositoryImpl())),
+          BlocProvider(create: (_) => SetupBloc()),
+          BlocProvider(create: (_) => ForgotPasswordBloc()),
+          BlocProvider(create: (_) => PersonalInfoCubit()..fetchUserData()),
+          BlocProvider(create: (_) => VolumeCubit()),
+          BlocProvider(create: (_) => AverageDailyBloc()),
+          BlocProvider(create: (_) => CalendarBloc()),
+          BlocProvider(create: (_) => StreakCountBloc()),
+          BlocProvider(create: (context) => ConnectivityCubit()),
+          BlocProvider(create: (context) => AccountBloc()),
+          BlocProvider(create: (context) => DailyActivityBloc(
+            dateRepository: context.read<DateRepository>(),
+          )),
+          BlocProvider(create: (context) => FeelingSelectionBloc(
+            dateRepository: context.read<DateRepository>(),
+          )),
+
+        ],
+        child: ScreenUtilInit(
+          designSize: const Size(430, 932),
+          builder: (_, child) {
+            return BlocBuilder<ConnectivityCubit, ConnectivityStatus>(
+              builder: (context,connectivityState) {
+                return MaterialApp.router(
+                  routerConfig: router,
+                  debugShowCheckedModeBanner: false,
+                  theme: AppTheme.light,
+                  darkTheme: AppTheme.dark,
+                  // themeMode: themeManager.materialThemeMode,
+                  themeMode: ThemeMode.light,
+                  builder: (context,child) {
+                    return ConnectivityWrapper(child: child ?? Container());
+                  },
+                );
+              }
+            );
+          },
+        ),
       ),
     );
   }

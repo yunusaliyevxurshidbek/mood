@@ -35,3 +35,10 @@ class SaveSelectedEmojis extends DailyActivityEvent {
   @override
   List<Object> get props => [];
 }
+class DateSelected extends DailyActivityEvent {
+  final DateTime date;
+  const DateSelected(this.date);
+
+  @override
+  List<Object> get props => [date];
+}
