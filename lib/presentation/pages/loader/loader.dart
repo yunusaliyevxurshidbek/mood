@@ -49,7 +49,7 @@ class _LoaderState extends State<Loader> {
     if (name == null) {
       if (context.mounted) context.go("/setup");
     } else {
-      if (context.mounted) context.go("/");
+      if (context.mounted) context.go("/task_input");   //! /
     }
   }
 

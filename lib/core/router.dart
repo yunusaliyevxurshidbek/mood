@@ -6,6 +6,7 @@ import 'package:mood_tracker/presentation/pages/auth/success_auth.dart';
 import 'package:mood_tracker/presentation/pages/feeling_selection/feeling_selection_page.dart';
 import 'package:mood_tracker/presentation/pages/home/home.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/daily_activity.dart';
+import 'package:mood_tracker/task_input_screen.dart';
 import '../presentation/pages/account_security/account_security.dart';
 import '../presentation/pages/appearance/appearance.dart';
 import '../presentation/pages/auth/auth.dart';
@@ -210,5 +211,11 @@ final router = GoRouter(
       path: "/offline_mode",
       pageBuilder: (context, state) => const MaterialPage(child: OfflinePage()),
     ),
+    GoRoute(
+      name: "task_input",
+      path: "/task_input",
+      builder: (context, state) => TaskInputScreen(),
+    ),
+
   ],
 );

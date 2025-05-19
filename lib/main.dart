@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mood_tracker/presentation/blocs/account_security/deactivate_bloc.dart';
@@ -35,6 +36,8 @@ import 'core/services/theme_mode_type.dart';
 import 'data/repositories/date_repository.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
+
+const platform = MethodChannel('com.mood.mood_tracker/update_widget');
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
