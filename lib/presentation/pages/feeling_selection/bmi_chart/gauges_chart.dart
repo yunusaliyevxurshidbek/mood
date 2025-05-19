@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mood_tracker/core/constants/app_colors.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+const _widgetChannel = MethodChannel('com.mood.mood_tracker/widget');
+
 
 class BMIScreen extends StatefulWidget {
   final Function(String) onSelectedTextChanged;
@@ -47,6 +51,7 @@ class _BMIScreenState extends State<BMIScreen> {
     if (value < 34) return 3;
     return 4;
   }
+
 
   @override
   Widget build(BuildContext context) {

@@ -37,7 +37,7 @@ import 'data/repositories/date_repository.dart';
 import 'firebase_options.dart';
 import 'package:timezone/data/latest.dart' as tz;
 
-const platform = MethodChannel('com.mood.mood_tracker/update_widget');
+const _channel = MethodChannel('com.mood.mood_tracker/widget');
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
