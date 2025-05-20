@@ -20,46 +20,72 @@
             android:fontWeight="400"
             android:textColor="#FFFFFF"
             android:paddingBottom="4dp"/>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center">
 
-            <ImageView
-                android:id="@+id/img0"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
-                android:padding="4dp"
-                android:src="@drawable/ic_mood_bad"/>
+            <FrameLayout
+                android:id="@+id/cont0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="4dp">
+                <ImageView
+                    android:id="@+id/img0"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_mood_bad"/>
+            </FrameLayout>
 
-            <ImageView
-                android:id="@+id/img1"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
-                android:padding="4dp"
-                android:src="@drawable/ic_mood_notgood"/>
+            <FrameLayout
+                android:id="@+id/cont1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="4dp">
+                <ImageView
+                    android:id="@+id/img1"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_mood_notgood"/>
+            </FrameLayout>
 
-            <ImageView
-                android:id="@+id/img2"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
-                android:padding="4dp"
-                android:src="@drawable/ic_mood_okay"/>
+            <FrameLayout
+                android:id="@+id/cont2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="4dp">
+                <ImageView
+                    android:id="@+id/img2"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_mood_okay"/>
+            </FrameLayout>
 
-            <ImageView
-                android:id="@+id/img3"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
-                android:padding="4dp"
-                android:src="@drawable/ic_mood_good"/>
+            <FrameLayout
+                android:id="@+id/cont3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="4dp">
+                <ImageView
+                    android:id="@+id/img3"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_mood_good"/>
+            </FrameLayout>
 
-            <ImageView
-                android:id="@+id/img4"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
-                android:padding="4dp"
-                android:src="@drawable/ic_mood_great"/>
+            <FrameLayout
+                android:id="@+id/cont4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="4dp">
+                <ImageView
+                    android:id="@+id/img4"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_mood_great"/>
+            </FrameLayout>
 
         </LinearLayout>
     </LinearLayout>

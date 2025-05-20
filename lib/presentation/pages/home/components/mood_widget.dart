@@ -42,16 +42,16 @@ class MoodWidget extends StatelessWidget {
         return Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.8),
+            color: context.colors.onPrimary.withOpacity(0.8),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Column(
+            spacing: 10,
             children: [
-              Text(
+               Text(
                 "How do you feel today?",
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
+                style: GoogleFonts.urbanist(fontSize: 16.sp, fontWeight: FontWeight.w600),
               ),
-              const SizedBox(height: 12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: List.generate(5, (i) {
@@ -75,7 +75,7 @@ class MoodWidget extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: isSelected ? Colors.blue.shade100 : Colors.transparent,
+                        color: isSelected ? context.colors.primary.withOpacity(0.7) : Colors.transparent,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Column(
@@ -84,15 +84,6 @@ class MoodWidget extends StatelessWidget {
                             assets[i],
                             width: 40,
                             height: 40,
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            labels[i],
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: isSelected ? Colors.black : Colors.grey,
-                            ),
                           ),
                         ],
                       ),
