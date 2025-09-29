@@ -6,6 +6,7 @@ import 'package:mood_tracker/core/constants/app_colors.dart';
 import '../../../core/services/logout.dart';
 import '../account/components/subscription_banner.dart';
 import 'components/add_mood_btn.dart';
+import 'components/mock_mood_list_item.dart';
 import 'components/mood_list_item.dart';
 import 'components/mood_widget.dart';
 
@@ -65,6 +66,10 @@ class _HomeState extends State<Home> {
                   child: MoodWidget(),
                 ),
                 MoodListItem(),
+
+                SizedBox(height: 15,),
+
+                MockMoodListItem(),
               ],
             );
           }),

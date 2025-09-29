@@ -10,7 +10,6 @@ import 'package:mood_tracker/presentation/blocs/daily_activity/daily_activity_ev
 import 'package:mood_tracker/presentation/blocs/daily_activity/daily_activity_state.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/widgets/emojis_loaded.dart';
 import 'package:mood_tracker/presentation/pages/record_daily_activity/widgets/shimmer_loading.dart';
-
 import '../../blocs/feeling_seelction/feeling_selection_bloc.dart';
 import '../../blocs/feeling_seelction/feeling_selection_event.dart';
 
@@ -106,9 +105,6 @@ class _DailyActivityState extends State<DailyActivity> {
                     );
                   } else if (state is DailyActivityLoaded &&
                       state.saveError != null) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text("Error: ${state.saveError}")),
-                    );
                   }
                 },
                 builder: (context, state) {

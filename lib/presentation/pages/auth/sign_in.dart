@@ -93,10 +93,6 @@ class _SignInState extends State<SignIn> {
             try {
               await saveDeviceInfoToFirestore();
               LogService.i("Device info saved & Navigated to loader");
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                    content: Text(state.successMessage ?? "Login Successful!")),
-              );
               context.go("/loader");
             } catch (e) {
               LogService.e("Error: $e");

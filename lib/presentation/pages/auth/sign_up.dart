@@ -20,23 +20,83 @@ class SignUp extends StatelessWidget {
   final AuthRepository? authRepository;
   const SignUp({super.key, this.authRepository});
 
+  void _showErrorSnackBar(BuildContext context, String message) {
+    final theme = Theme.of(context);
+    final colors = context.colors; // siz ishlatayotgan color extension
+
+    final snack = SnackBar(
+      behavior: SnackBarBehavior.floating,
+      margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+      elevation: 8,
+      backgroundColor: colors.errorContainer, // sizning container rangi
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      duration: const Duration(seconds: 4),
+      content: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // Icon in a circle
+          Container(
+            height: 36,
+            width: 36,
+            decoration: BoxDecoration(
+              color: colors.error.withOpacity(0.12),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.error_outline,
+              color: colors.error,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 12),
+          // Message (wraps if long)
+          Expanded(
+            child: Text(
+              message,
+              style: GoogleFonts.urbanist(
+                fontWeight: FontWeight.w600,
+                color: colors.error,
+                fontSize: 14.sp,
+              ),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          // Optional close button
+          GestureDetector(
+            onTap: () => ScaffoldMessenger.of(context).hideCurrentSnackBar(),
+            child: Padding(
+              padding: const EdgeInsets.only(left: 12.0),
+              child: Icon(
+                Icons.close,
+                size: 20,
+                color: colors.error.withOpacity(0.9),
+              ),
+            ),
+          ),
+        ],
+      ),
+      action: SnackBarAction(
+        label: 'OK',
+        textColor: colors.error,
+        onPressed: () => ScaffoldMessenger.of(context).hideCurrentSnackBar(),
+      ),
+    );
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(snack);
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<SignUpBloc, SignUpState>(
       listener: (context, state) async {
         if (state.errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                state.errorMessage!,
-                style: GoogleFonts.urbanist(
-                    fontWeight: FontWeight.w600,
-                    color: context.colors.error,
-                    fontSize: 20.sp),
-              ),
-              backgroundColor: context.colors.errorContainer,
-            ),
-          );
+          _showErrorSnackBar(context, state.errorMessage!);
+
         }
         if (state.isSuccess) {
           try {

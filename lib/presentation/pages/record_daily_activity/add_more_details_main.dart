@@ -12,7 +12,7 @@ class AddMoreDetailsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => AddMoreDetailsBloc()..add(InitRecorderEvent()),
-      child: const AddMoreDetailsView(),
+      child:  AddMoreDetailsView(),
     );
   }
 }
